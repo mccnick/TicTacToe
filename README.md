@@ -1,16 +1,27 @@
-# React + Vite
+# blankeyy portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+React + Vite portfolio with Home, Live, and Hobbies pages. The Twitch API routes
+run as Vercel serverless functions so Twitch credentials stay on the server.
 
-Currently, two official plugins are available:
+## Run locally
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+1. Install dependencies with `npm install`.
+2. Copy `.env.example` to `.env.local` and add your Twitch application client ID
+   and client secret. The channel login defaults to `blankeyy`.
+3. Run `npm run dev:fullstack` and open the local URL printed by Vercel. This
+   uses the Vercel CLI (downloaded by `npx`) to serve the frontend and API
+   functions together. `npm run dev` starts only the Vite frontend.
 
-## React Compiler
+The Live page embeds the Twitch player and checks stream status and follower
+count through `/api/twitch-status` and `/api/twitch-followers`.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Build and deploy
 
-## Expanding the Oxlint configuration
+- `npm run build` builds the Vite site into `dist/`.
+- `npm run lint` runs Oxlint.
+- `npm run deploy` deploys to Vercel after the project is linked with `vercel`.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+For production, add `TWITCH_CLIENT_ID`, `TWITCH_CLIENT_SECRET`, and optionally
+`TWITCH_CHANNEL_LOGIN` to the Vercel project's environment variables, then
+deploy with `npm run deploy`. Never put Twitch credentials in frontend code or
+commit them to the repository.
