@@ -54,7 +54,7 @@ export async function getAppAccessToken() {
 
 export async function getTwitchUserId(accessToken) {
   const { clientId } = getCredentials()
-  const login = process.env.TWITCH_CHANNEL_LOGIN || 'blankeyy'
+  const login = process.env.TWITCH_CHANNEL_LOGIN || 'tarik'
   const url = new URL('https://api.twitch.tv/helix/users')
   url.searchParams.set('login', login)
 
