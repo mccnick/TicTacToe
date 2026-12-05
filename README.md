@@ -12,8 +12,8 @@ run as Vercel serverless functions so Twitch credentials stay on the server.
    uses the Vercel CLI (downloaded by `npx`) to serve the frontend and API
    functions together. `npm run dev` starts only the Vite frontend.
 
-The Live page is temporarily hardcoded to the `nickeh30` Twitch channel for
-testing. Its player, status, and follower count all target the same channel.
+The Live page's player, status, and follower count are hardcoded to the
+`blankeyy` Twitch channel.
 
 ## Build and deploy
 

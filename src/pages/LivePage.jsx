@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 
-const TWITCH_CHANNEL_LOGIN = 'nickeh30'
+const TWITCH_CHANNEL_LOGIN = 'blankeyy'
 
 function LivePage() {
   const [liveState, setLiveState] = useState('loading')
@@ -86,7 +86,7 @@ function LivePage() {
 
       <div className="twitch-player">
         <iframe
-          title="NickEh30 Twitch stream"
+          title="blankeyy Twitch stream"
           src={playerUrl}
           allowFullScreen
           loading="lazy"

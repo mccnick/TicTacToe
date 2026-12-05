@@ -3,7 +3,7 @@ let tokenCache = {
   expiresAt: 0,
 }
 
-const TWITCH_CHANNEL_LOGIN = 'nickeh30'
+const TWITCH_CHANNEL_LOGIN = 'blankeyy'
 
 function getCredentials() {
   const clientId = process.env.TWITCH_CLIENT_ID
