@@ -1,12 +1,14 @@
 import { useEffect, useMemo, useState } from 'react'
 
+const TWITCH_CHANNEL_LOGIN = 'nickeh30'
+
 function LivePage() {
   const [liveState, setLiveState] = useState('loading')
   const [followers, setFollowers] = useState(null)
   const [followerError, setFollowerError] = useState(false)
   const playerUrl = useMemo(() => {
     const url = new URL('https://player.twitch.tv/')
-    url.searchParams.set('channel', 'blankeyy')
+    url.searchParams.set('channel', TWITCH_CHANNEL_LOGIN)
     url.searchParams.set('parent', window.location.hostname)
     url.searchParams.set('autoplay', 'false')
     url.searchParams.set('muted', 'true')
@@ -84,7 +86,7 @@ function LivePage() {
 
       <div className="twitch-player">
         <iframe
-          title="blankeyy Twitch stream"
+          title="NickEh30 Twitch stream"
           src={playerUrl}
           allowFullScreen
           loading="lazy"
@@ -92,7 +94,7 @@ function LivePage() {
       </div>
       <a
         className="link-card highlight twitch-link"
-        href="https://www.twitch.tv/blankeyy"
+        href={`https://www.twitch.tv/${TWITCH_CHANNEL_LOGIN}`}
         target="_blank"
         rel="noreferrer"
       >

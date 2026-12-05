@@ -3,6 +3,8 @@ let tokenCache = {
   expiresAt: 0,
 }
 
+const TWITCH_CHANNEL_LOGIN = 'nickeh30'
+
 function getCredentials() {
   const clientId = process.env.TWITCH_CLIENT_ID
   const clientSecret = process.env.TWITCH_CLIENT_SECRET
@@ -54,9 +56,8 @@ export async function getAppAccessToken() {
 
 export async function getTwitchUserId(accessToken) {
   const { clientId } = getCredentials()
-  const login = process.env.TWITCH_CHANNEL_LOGIN || 'tarik'
   const url = new URL('https://api.twitch.tv/helix/users')
-  url.searchParams.set('login', login)
+  url.searchParams.set('login', TWITCH_CHANNEL_LOGIN)
 
   const response = await fetch(url, {
     headers: {
