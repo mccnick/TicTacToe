@@ -19,7 +19,7 @@ const hobbies = [
 function HobbiesPage() {
   return (
     <section className="page-panel">
-      <p className="eyebrow">A few things I enjoy</p>
+      <p className="eyebrow">Some of my</p>
       <h1 className="page-title">Hobbies</h1>
       <p className="page-intro">
         Outside of streaming, these are some of the things I spend my time on.

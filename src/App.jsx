@@ -1,13 +1,17 @@
 import { useEffect } from 'react'
 import { NavLink, Navigate, Route, Routes, useLocation } from 'react-router-dom'
 import './App.css'
+import AboutPage from './pages/AboutPage.jsx'
 import HobbiesPage from './pages/HobbiesPage.jsx'
 import HomePage from './pages/HomePage.jsx'
+import LinksPage from './pages/LinksPage.jsx'
 import LivePage from './pages/LivePage.jsx'
 import bgImage from './assets/Underoath.jpg'
 
 const pageTitles = {
   '/': 'Home',
+  '/about': 'About',
+  '/links': 'Links',
   '/live': 'Live',
   '/hobbies': 'Hobbies',
 }
@@ -34,6 +38,8 @@ function App() {
         </NavLink>
         <nav className="top-nav" aria-label="Main navigation">
           <NavLink to="/" end>Home</NavLink>
+          <NavLink to="/about">About</NavLink>
+          <NavLink to="/links">Links</NavLink>
           <NavLink to="/live">Live</NavLink>
           <NavLink to="/hobbies">Hobbies</NavLink>
         </nav>
@@ -42,6 +48,8 @@ function App() {
       <main className="page-content">
         <Routes>
           <Route path="/" element={<HomePage />} />
+          <Route path="/about" element={<AboutPage />} />
+          <Route path="/links" element={<LinksPage />} />
           <Route path="/live" element={<LivePage />} />
           <Route path="/hobbies" element={<HobbiesPage />} />
           <Route path="*" element={<Navigate to="/" replace />} />
