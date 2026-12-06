@@ -1,4 +1,4 @@
-import profilePic from '../assets/image.jpg'
+import profilePic from '../assets/nick_pfp.jpeg'
 
 const featuredCards = [
   {
