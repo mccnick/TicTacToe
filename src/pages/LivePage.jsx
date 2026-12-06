@@ -2,8 +2,7 @@ import { useEffect, useMemo, useState } from 'react'
 
 const TWITCH_CHANNEL_LOGIN = 'blankeyy'
 
-function LivePage() {
-  const [liveState, setLiveState] = useState('loading')
+function LivePage({ liveState }) {
   const [followers, setFollowers] = useState(null)
   const [followerError, setFollowerError] = useState(false)
   const playerUrl = useMemo(() => {
@@ -17,23 +16,6 @@ function LivePage() {
 
   useEffect(() => {
     let active = true
-
-    async function updateLiveStatus() {
-      try {
-        const response = await fetch('/api/twitch-status')
-        const data = await response.json()
-        if (!response.ok) {
-          throw new Error(data.error || 'Unable to fetch Twitch status')
-        }
-        if (active) {
-          setLiveState(data.isLive ? 'live' : 'offline')
-        }
-      } catch {
-        if (active) {
-          setLiveState('unavailable')
-        }
-      }
-    }
 
     async function loadFollowers() {
       try {
@@ -52,13 +34,10 @@ function LivePage() {
       }
     }
 
-    void updateLiveStatus()
     void loadFollowers()
-    const refresh = window.setInterval(updateLiveStatus, 60_000)
 
     return () => {
       active = false
-      window.clearInterval(refresh)
     }
   }, [])
 

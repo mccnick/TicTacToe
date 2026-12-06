@@ -124,6 +124,17 @@ a:focus-visible {
   transition: background 180ms ease, color 180ms ease;
 }
 
+.top-nav .live-nav-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.live-nav-link .status-dot {
+  width: 0.55rem;
+  height: 0.55rem;
+}
+
 .top-nav a:hover,
 .top-nav a[aria-current="page"] {
   background: rgba(255, 255, 255, 0.12);

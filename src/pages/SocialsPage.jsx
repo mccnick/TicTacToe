@@ -1,6 +1,6 @@
 import profilePic from '../assets/image.jpg'
 
-const links = [
+const featuredCards = [
   {
     href: 'https://www.twitch.tv/blankeyy',
     label: 'Watch me live on Twitch',
@@ -23,7 +23,7 @@ const socials = [
   { href: 'mailto:blankeyytv@outlook.com', label: 'Email' },
 ]
 
-function LinksPage() {
+function SocialsPage() {
   return (
     <div className="content-wrapper">
       <header className="profile-section">
@@ -35,7 +35,7 @@ function LinksPage() {
       </header>
 
       <section className="link-stack" aria-label="Featured links">
-        {links.map(({ href, label, highlight }) => (
+        {featuredCards.map(({ href, label, highlight }) => (
           <a
             key={href}
             href={href}
@@ -81,4 +81,4 @@ function LinksPage() {
   )
 }
 
-export default LinksPage
+export default SocialsPage
