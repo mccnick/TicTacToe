@@ -31,7 +31,6 @@ function SocialsPage() {
           <img src={profilePic} alt="blankeyy" className="avatar" />
         </div>
         <h1 className="username">@blankeyy</h1>
-        <p className="bio">Twitch streamer · Software engineer · VALORANT</p>
       </header>
 
       <section className="link-stack" aria-label="Featured links">
