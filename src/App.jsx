@@ -71,7 +71,7 @@ function App() {
 
       <header className="site-header">
         <NavLink className="brand" to="/" aria-label="blankeyy home">
-          blankeyy<span>.</span>
+          blankeyy<span></span>
         </NavLink>
         <nav className="top-nav" aria-label="Main navigation">
           <NavLink to="/" end>Home</NavLink>
