@@ -1,19 +1,24 @@
 const hobbies = [
   {
     title: 'Gaming',
-    description: 'Competitive games, late-night sessions, and sharing the best moments.',
+    description: 'Mostly competitive FPS games like VALORANT, Arc Raiders and Fortnite.',
     detail: 'Currently playing VALORANT',
   },
   {
     title: 'Music',
-    description: 'Always looking for something new to listen to, from heavy riffs to laid-back playlists.',
+    description: 'My fav genres are: Metalcore, Nu Metal, Shoegaze, Ambient, Rock, and EDM',
     detail: 'Listening on Spotify',
   },
   {
     title: 'Building things',
-    description: 'Learning, coding, and turning ideas into small projects.',
+    description: 'Literally. I built my own PC and desk setup, installed my own custom car stereo system, and much more during my engineering degree.',
     detail: 'Software engineering',
   },
+  {
+    title: 'Tattoos',
+    description: 'I am not a super artistic person, but I do enjoy expressing myself through tattoo artwork. I have 15 tattoos and counting.',
+    detail: 'Currently considering a new design',
+  }
 ]
 
 function HobbiesPage() {
@@ -22,7 +27,7 @@ function HobbiesPage() {
       <p className="eyebrow">Some of my</p>
       <h1 className="page-title">Hobbies</h1>
       <p className="page-intro">
-        Outside of streaming, these are some of the things I spend my time on.
+        Outside of streaming, of course...
       </p>
 
       <div className="hobby-grid">
@@ -30,7 +35,7 @@ function HobbiesPage() {
           <article className="hobby-card" key={title}>
             <h2>{title}</h2>
             <p>{description}</p>
-            <span>{detail}</span>
+            {/* <span>{detail}</span> */}
           </article>
         ))}
       </div>
