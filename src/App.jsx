@@ -19,6 +19,7 @@ const pageTitles = {
 function App() {
   const { pathname } = useLocation()
   const [liveState, setLiveState] = useState('loading')
+  const [menuOpen, setMenuOpen] = useState(false)
 
   useEffect(() => {
     document.title = `blankeyy | ${pageTitles[pathname] || 'Home'}`
@@ -53,6 +54,21 @@ function App() {
     }
   }, [])
 
+  useEffect(() => {
+    if (!menuOpen) {
+      return undefined
+    }
+
+    function closeOnEscape(event) {
+      if (event.key === 'Escape') {
+        setMenuOpen(false)
+      }
+    }
+
+    window.addEventListener('keydown', closeOnEscape)
+    return () => window.removeEventListener('keydown', closeOnEscape)
+  }, [menuOpen])
+
   const liveStatusDescription = {
     loading: 'Checking Twitch status',
     live: 'Streaming on Twitch now',
@@ -70,19 +86,36 @@ function App() {
       <div className="glow-orb" aria-hidden="true" />
 
       <header className="site-header">
+        <button
+          className="mobile-menu-toggle"
+          type="button"
+          aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+          aria-expanded={menuOpen}
+          aria-controls="primary-navigation"
+          onClick={() => setMenuOpen((open) => !open)}
+        >
+          <span />
+          <span />
+          <span />
+        </button>
         <NavLink className="brand" to="/" aria-label="blankeyy home">
           blankeyy<span></span>
         </NavLink>
-        <nav className="top-nav" aria-label="Main navigation">
-          <NavLink to="/" end>Home</NavLink>
-          <NavLink to="/about">About</NavLink>
-          <NavLink to="/socials">Socials</NavLink>
-          <NavLink to="/hobbies">Hobbies</NavLink>
+        <nav
+          className={`top-nav${menuOpen ? ' is-open' : ''}`}
+          id="primary-navigation"
+          aria-label="Main navigation"
+        >
+          <NavLink to="/" end onClick={() => setMenuOpen(false)}>Home</NavLink>
+          <NavLink to="/about" onClick={() => setMenuOpen(false)}>About</NavLink>
+          <NavLink to="/socials" onClick={() => setMenuOpen(false)}>Socials</NavLink>
+          <NavLink to="/hobbies" onClick={() => setMenuOpen(false)}>Hobbies</NavLink>
           <NavLink
             to="/live"
             className={`live-nav-link ${liveState === 'live' ? 'status-live' : 'status-offline'}`}
             aria-label={`Live: ${liveStatusDescription}`}
             title={liveStatusDescription}
+            onClick={() => setMenuOpen(false)}
           >
             <span className="status-dot" aria-hidden="true" />
             Live
