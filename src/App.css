@@ -291,10 +291,37 @@ a:focus-visible {
   color: rgba(255, 255, 255, 0.5);
 }
 
-.spotify-embed iframe {
+.spotify-embed iframe,
+.playlist-embed iframe {
   display: block;
+  width: 100%;
   border: 0;
   border-radius: 12px;
+}
+
+.playlist-embed iframe {
+  display: none;
+}
+
+.playlist-embed {
+  width: 100%;
+}
+
+.playlist-link-label {
+  margin: 0 0 0.65rem;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+}
+
+.playlist-link-label a {
+  color: var(--text-main);
+  font-weight: 650;
+  text-decoration-color: rgba(244, 244, 245, 0.5);
+  text-underline-offset: 3px;
+}
+
+.playlist-link-label a:hover {
+  color: #c4b5fd;
 }
 
 .page-panel {
@@ -541,6 +568,10 @@ a:focus-visible {
   .about-panel {
     grid-template-columns: 1fr;
     gap: 1.5rem;
+  }
+
+  .playlist-embed iframe {
+    display: block;
   }
 
   .about-photo {

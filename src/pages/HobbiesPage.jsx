@@ -4,7 +4,7 @@ const hobbies = [
     description: 'Mostly competitive FPS games like VALORANT, Arc Raiders, Fortnite, etc.',
   },
   {
-    title: 'Music',
+    title: 'Music/Playlists',
     description: 'My fav genres are: Metalcore, Nu Metal, Shoegaze, Ambient, Rock, and EDM',
   },
   {
@@ -27,11 +27,33 @@ function HobbiesPage() {
       </p>
 
       <div className="hobby-grid">
-        {hobbies.map(({ title, description, detail }) => (
+        {hobbies.map(({ title, description }) => (
           <article className="hobby-card" key={title}>
             <h2>{title}</h2>
             <p>{description}</p>
             {/* <span>{detail}</span> */}
+            {title === 'Music/Playlists' && (
+              <div className="playlist-embed">
+                <p className="playlist-link-label">
+                  Playlist:{' '}
+                  <a
+                    href="https://open.spotify.com/playlist/7F5x4y4ohjwDp0TWIWJPtd?si=e7cbe02c409643f0"
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    Nick&apos;s Favs
+                  </a>
+                </p>
+                <iframe
+                  title="Nick's Favs Spotify playlist"
+                  src="https://open.spotify.com/embed/playlist/7F5x4y4ohjwDp0TWIWJPtd?utm_source=generator&theme=0&si=63c7b22523c24d4c"
+                  width="100%"
+                  height="152"
+                  allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+                  loading="lazy"
+                />
+              </div>
+            )}
           </article>
         ))}
       </div>
