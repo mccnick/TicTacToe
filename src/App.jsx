@@ -22,6 +22,12 @@ function App() {
   const { pathname } = useLocation()
   const [liveState, setLiveState] = useState('loading')
   const [menuOpen, setMenuOpen] = useState(false)
+  const [homeAnimationKey, setHomeAnimationKey] = useState(0)
+
+  function navigateHome() {
+    setMenuOpen(false)
+    setHomeAnimationKey((key) => key + 1)
+  }
 
   useEffect(() => {
     document.title = `blankeyy | ${pageTitles[pathname] || 'Home'}`
@@ -100,7 +106,7 @@ function App() {
           <span />
           <span />
         </button>
-        <NavLink className="brand" to="/" aria-label="blankeyy home">
+        <NavLink className="brand" to="/" aria-label="blankeyy home" onClick={navigateHome}>
           blankeyy<span></span>
         </NavLink>
         <nav
@@ -118,7 +124,7 @@ function App() {
             <span className="status-dot" aria-hidden="true" />
             Live
           </NavLink>
-          <NavLink to="/" end onClick={() => setMenuOpen(false)}>Home</NavLink>
+          <NavLink to="/" end onClick={navigateHome}>Home</NavLink>
           <NavLink to="/about" onClick={() => setMenuOpen(false)}>About</NavLink>
           <NavLink to="/socials" onClick={() => setMenuOpen(false)}>Socials</NavLink>
           <NavLink to="/hobbies" onClick={() => setMenuOpen(false)}>Hobbies</NavLink>
@@ -128,7 +134,7 @@ function App() {
 
       <main className="page-content">
         <Routes>
-          <Route path="/" element={<HomePage />} />
+          <Route path="/" element={<HomePage key={homeAnimationKey} />} />
           <Route path="/about" element={<AboutPage />} />
           <Route path="/socials" element={<SocialsPage />} />
           <Route path="/live" element={<LivePage liveState={liveState} />} />

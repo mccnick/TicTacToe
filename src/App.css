@@ -67,6 +67,30 @@ a:focus-visible {
   }
 }
 
+.home-page {
+  display: grid;
+  width: 100%;
+  place-items: center;
+}
+
+.home-ascii {
+  max-width: 100%;
+  margin: 0;
+  overflow-x: auto;
+  color: var(--text-main);
+  font-family: Menlo, Consolas, "Liberation Mono", monospace;
+  font-size: clamp(0.55rem, 3.5vw, 1.4rem);
+  font-weight: 400;
+  font-variant-ligatures: none;
+  letter-spacing: 0;
+  line-height: 1;
+  white-space: pre;
+}
+
+.home-ascii-highlight {
+  color: #60CDFF;
+}
+
 .glow-orb {
   position: fixed;
   top: -300px;
