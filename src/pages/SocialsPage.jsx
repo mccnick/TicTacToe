@@ -15,7 +15,7 @@ const socials = [
   { href: 'https://x.com/blankeyytv', label: 'X' },
   { href: 'https://www.tiktok.com/@blankeyytv', label: 'TikTok' },
   { href: 'https://instagram.com/blvnke', label: 'Instagram' },
-  { href: 'https://medal.tv/u/blankeyy', label: 'Medal' },
+  { href: 'https://medal.tv/u/blankeyytv', label: 'Medal' },
   {
     href: 'https://open.spotify.com/user/7iosa6zosbstnzn6jxm1s0qqc',
     label: 'Spotify',
