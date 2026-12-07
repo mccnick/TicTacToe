@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import HomeLyrics from './HomeLyrics.jsx'
 
 const asciiLogo = [
   '   __   __          __',
@@ -153,15 +154,14 @@ function HomePage() {
     return () => window.clearInterval(interval)
   }, [isReversing, revealOrder])
 
-  if (!isVisible) {
-    return null
-  }
-
   return (
     <section className="home-page" aria-label="Home">
-      <pre className="home-ascii" role="img" aria-label="blankeyy">
-        {renderColoredLogo(displayLogo, colorPhase)}
-      </pre>
+      <HomeLyrics />
+      {isVisible && (
+        <pre className="home-ascii" role="img" aria-label="blankeyy">
+          {renderColoredLogo(displayLogo, colorPhase)}
+        </pre>
+      )}
     </section>
   )
 }

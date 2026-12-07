@@ -68,12 +68,42 @@ a:focus-visible {
 }
 
 .home-page {
+  position: relative;
   display: grid;
   width: 100%;
+  min-height: min(70vh, 720px);
   place-items: center;
 }
 
+.home-lyrics {
+  position: fixed;
+  top: 6rem;
+  bottom: 1.25rem;
+  left: clamp(1rem, 3vw, 2.5rem);
+  z-index: 0;
+  display: grid;
+  grid-auto-rows: minmax(0, 1fr);
+  width: min(22vw, 320px);
+  margin: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.home-lyrics-line {
+  align-self: center;
+  margin: 0;
+  overflow: hidden;
+  color: rgba(244, 244, 245, 0.62);
+  font-family: Menlo, Consolas, "Liberation Mono", monospace;
+  font-size: clamp(0.55rem, 0.9vw, 0.8rem);
+  letter-spacing: 0.04em;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
 .home-ascii {
+  position: relative;
+  z-index: 1;
   max-width: 100%;
   margin: 0;
   overflow-x: auto;
@@ -762,6 +792,10 @@ a:focus-visible {
 
   .page-content {
     padding: 1rem 0.75rem 2rem;
+  }
+
+  .home-lyrics {
+    display: none;
   }
 
   .content-wrapper {
