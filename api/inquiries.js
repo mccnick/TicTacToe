@@ -65,6 +65,10 @@ function isValidDate(value) {
   return !Number.isNaN(date.valueOf()) && date.toISOString().slice(0, 10) === value
 }
 
+function hasAtLeastTwoSentences(value) {
+  return (value.match(/[.!?]+(?=\s|$)/g) || []).length >= 2
+}
+
 export default async function handler(req, res) {
   res.setHeader('Cache-Control', 'no-store')
   if (req.method !== 'POST') {
@@ -114,6 +118,11 @@ export default async function handler(req, res) {
     !isValidDate(idealLaunchDate)
   ) {
     return res.status(400).json({ error: 'Please check the required inquiry fields.' })
+  }
+  if (!hasAtLeastTwoSentences(project)) {
+    return res.status(400).json({
+      error: 'Please describe your project in at least two complete sentences.',
+    })
   }
 
   const retryAfter = getRateLimitRetryAfter(getClientKey(req))

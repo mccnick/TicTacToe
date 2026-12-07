@@ -31,15 +31,23 @@ const initialForm = {
 const fallbackMessage =
   'Your inquiry could not be sent. Please try again or email blankeyy_tech@outlook.com.'
 
+function hasAtLeastTwoSentences(value) {
+  return (value.match(/[.!?]+(?=\s|$)/g) || []).length >= 2
+}
+
 function InquiriesPage() {
   const [form, setForm] = useState(initialForm)
   const [interestError, setInterestError] = useState('')
+  const [projectError, setProjectError] = useState('')
   const [notice, setNotice] = useState(null)
   const [isSending, setIsSending] = useState(false)
 
   function updateField(event) {
     const { name, value } = event.target
     setForm((current) => ({ ...current, [name]: value }))
+    if (name === 'project' && hasAtLeastTwoSentences(value)) {
+      setProjectError('')
+    }
   }
 
   function updateInterests(event) {
@@ -63,6 +71,11 @@ function InquiriesPage() {
       setInterestError('Choose at least one option.')
       return
     }
+    if (!hasAtLeastTwoSentences(form.project)) {
+      setProjectError('Please describe your project in at least two complete sentences.')
+      return
+    }
+    setProjectError('')
 
     setIsSending(true)
     try {
@@ -173,10 +186,11 @@ function InquiriesPage() {
           </label>
           <p className="inquiry-help" id="project-help">
             What do you stream, create, or do? What would you like your site to
-            help you with? A few sentences are plenty.
+            help you with? Please write at least two sentences.
           </p>
           <textarea
-            aria-describedby="project-help"
+            aria-describedby={projectError ? 'project-help project-error' : 'project-help'}
+            aria-invalid={Boolean(projectError)}
             id="inquiry-project"
             maxLength={5000}
             name="project"
@@ -185,6 +199,11 @@ function InquiriesPage() {
             rows={5}
             value={form.project}
           />
+          {projectError && (
+            <p className="inquiry-error" id="project-error" role="alert">
+              {projectError}
+            </p>
+          )}
         </div>
 
         <div className="inquiry-field">
