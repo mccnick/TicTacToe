@@ -108,11 +108,6 @@ function App() {
           id="primary-navigation"
           aria-label="Main navigation"
         >
-          <NavLink to="/" end onClick={() => setMenuOpen(false)}>Home</NavLink>
-          <NavLink to="/about" onClick={() => setMenuOpen(false)}>About</NavLink>
-          <NavLink to="/socials" onClick={() => setMenuOpen(false)}>Socials</NavLink>
-          <NavLink to="/hobbies" onClick={() => setMenuOpen(false)}>Hobbies</NavLink>
-          <NavLink to="/inquiries" onClick={() => setMenuOpen(false)}>Inquiries</NavLink>
           <NavLink
             to="/live"
             className={`live-nav-link ${liveState === 'live' ? 'status-live' : 'status-offline'}`}
@@ -123,6 +118,11 @@ function App() {
             <span className="status-dot" aria-hidden="true" />
             Live
           </NavLink>
+          <NavLink to="/" end onClick={() => setMenuOpen(false)}>Home</NavLink>
+          <NavLink to="/about" onClick={() => setMenuOpen(false)}>About</NavLink>
+          <NavLink to="/socials" onClick={() => setMenuOpen(false)}>Socials</NavLink>
+          <NavLink to="/hobbies" onClick={() => setMenuOpen(false)}>Hobbies</NavLink>
+          <NavLink to="/inquiries" onClick={() => setMenuOpen(false)}>Inquiries</NavLink>
         </nav>
       </header>
 
