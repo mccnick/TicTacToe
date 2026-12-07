@@ -101,6 +101,11 @@ export default async function handler(req, res) {
   if (company) {
     return res.status(400).json({ error: 'Invalid inquiry details.' })
   }
+  if (budget === 'Under $50') {
+    return res.status(400).json({
+      error: "Sorry, I don't do commissions under $50. Serious inquiries only please.",
+    })
+  }
   if (
     !handle ||
     handle.length > 80 ||

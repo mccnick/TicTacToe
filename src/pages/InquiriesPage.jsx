@@ -35,6 +35,9 @@ function hasAtLeastTwoSentences(value) {
   return (value.match(/[.!?]+(?=\s|$)/g) || []).length >= 2
 }
 
+const underMinimumBudgetMessage =
+  "Sorry, I don't do commissions under $50. Serious inquiries only please."
+
 function InquiriesPage() {
   const [form, setForm] = useState(initialForm)
   const [interestError, setInterestError] = useState('')
@@ -67,6 +70,9 @@ function InquiriesPage() {
     event.preventDefault()
     setNotice(null)
 
+    if (form.budget === 'Under $50') {
+      return
+    }
     if (form.interests.length === 0) {
       setInterestError('Choose at least one option.')
       return
@@ -211,6 +217,8 @@ function InquiriesPage() {
             Estimated project budget <span aria-hidden="true">*</span>
           </label>
           <select
+            aria-describedby={form.budget === 'Under $50' ? 'budget-error' : undefined}
+            aria-invalid={form.budget === 'Under $50'}
             id="inquiry-budget"
             name="budget"
             onChange={updateField}
@@ -222,6 +230,11 @@ function InquiriesPage() {
               <option key={option} value={option}>{option}</option>
             ))}
           </select>
+          {form.budget === 'Under $50' && (
+            <p className="inquiry-error" id="budget-error" role="alert">
+              {underMinimumBudgetMessage}
+            </p>
+          )}
         </div>
 
         <div className="inquiry-field">
@@ -269,7 +282,11 @@ function InquiriesPage() {
           </p>
         )}
 
-        <button className="link-card highlight inquiry-submit" disabled={isSending} type="submit">
+        <button
+          className="link-card highlight inquiry-submit"
+          disabled={isSending || form.budget === 'Under $50'}
+          type="submit"
+        >
           {isSending ? 'Sending…' : 'Send inquiry'}
         </button>
         <p className="inquiry-help">
