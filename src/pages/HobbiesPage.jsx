@@ -13,7 +13,7 @@ const hobbies = [
   },
   {
     title: 'Tattoos',
-    description: 'I have 15 tattoos and counting. I am not a super artistic person, but I do enjoy expressing myself through tattoo artwork.',
+    description: 'I have 15 tattoos and counting. I am not a super artistic person, but I do enjoy expressing myself through tattoo artwork. Fun fact, the background angel is tattooed on my arm!',
   }
 ]
 
