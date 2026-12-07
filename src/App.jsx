@@ -4,6 +4,7 @@ import './App.css'
 import AboutPage from './pages/AboutPage.jsx'
 import HobbiesPage from './pages/HobbiesPage.jsx'
 import HomePage from './pages/HomePage.jsx'
+import InquiriesPage from './pages/InquiriesPage.jsx'
 import LivePage from './pages/LivePage.jsx'
 import SocialsPage from './pages/SocialsPage.jsx'
 import bgImage from './assets/Underoath.jpg'
@@ -14,6 +15,7 @@ const pageTitles = {
   '/socials': 'Socials',
   '/live': 'Live',
   '/hobbies': 'Hobbies',
+  '/inquiries': 'Inquiries',
 }
 
 function App() {
@@ -110,6 +112,7 @@ function App() {
           <NavLink to="/about" onClick={() => setMenuOpen(false)}>About</NavLink>
           <NavLink to="/socials" onClick={() => setMenuOpen(false)}>Socials</NavLink>
           <NavLink to="/hobbies" onClick={() => setMenuOpen(false)}>Hobbies</NavLink>
+          <NavLink to="/inquiries" onClick={() => setMenuOpen(false)}>Inquiries</NavLink>
           <NavLink
             to="/live"
             className={`live-nav-link ${liveState === 'live' ? 'status-live' : 'status-offline'}`}
@@ -130,6 +133,7 @@ function App() {
           <Route path="/socials" element={<SocialsPage />} />
           <Route path="/live" element={<LivePage liveState={liveState} />} />
           <Route path="/hobbies" element={<HobbiesPage />} />
+          <Route path="/inquiries" element={<InquiriesPage />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </main>
