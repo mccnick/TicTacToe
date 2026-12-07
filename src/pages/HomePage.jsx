@@ -11,8 +11,6 @@ const asciiLogo = [
 const asciiCharacters = Array.from(asciiLogo)
 const scrambleSymbols = Array.from("!\"#$%&'()*+,-./:;<=>?@[\\]^`{|}~")
 const initialRandomizationTicks = Math.ceil(1000 / 55)
-const colorPhaseCount = 2
-const colorCycleCount = 3
 const middleUnderscoreStart = asciiLogo.indexOf('_____')
 const randomizedUnderscorePositions = new Set(
   Array.from({ length: 5 }, (_, index) => middleUnderscoreStart + index),
@@ -53,14 +51,6 @@ function createScrambleFrame(resolvedCount, revealOrder) {
   }).join('')
 }
 
-function renderColoredLogo(logo, phase) {
-  return (
-    <span className={phase === 1 ? 'home-ascii-highlight' : undefined}>
-      {logo}
-    </span>
-  )
-}
-
 function HomePage() {
   const [prefersReducedMotion] = useState(
     () => window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches ?? false,
@@ -77,7 +67,6 @@ function HomePage() {
   const [isRevealed, setIsRevealed] = useState(prefersReducedMotion)
   const [isReversing, setIsReversing] = useState(false)
   const [isVisible, setIsVisible] = useState(true)
-  const [colorPhase, setColorPhase] = useState(0)
 
   useEffect(() => {
     if (prefersReducedMotion) {
@@ -112,26 +101,9 @@ function HomePage() {
       return undefined
     }
 
-    let phase = 0
-    let completedCycles = 0
-    const interval = window.setInterval(() => {
-      if (phase === colorPhaseCount - 1) {
-        completedCycles += 1
-        if (completedCycles === colorCycleCount) {
-          setColorPhase(0)
-          setIsReversing(true)
-          window.clearInterval(interval)
-          return
-        }
-        phase = 0
-      } else {
-        phase += 1
-      }
+    const timeout = window.setTimeout(() => setIsReversing(true), 3500)
 
-      setColorPhase(phase)
-    }, 625)
-
-    return () => window.clearInterval(interval)
+    return () => window.clearTimeout(timeout)
   }, [isRevealed, isReversing, prefersReducedMotion])
 
   useEffect(() => {
@@ -140,15 +112,25 @@ function HomePage() {
     }
 
     let resolvedCount = randomizableCharacterPositions.length
+    let randomizationTicksRemaining = 0
     const interval = window.setInterval(() => {
-      if (resolvedCount === 0) {
-        setIsVisible(false)
-        window.clearInterval(interval)
+      if (resolvedCount > 0) {
+        resolvedCount = Math.max(resolvedCount - 2, 0)
+        setDisplayLogo(createScrambleFrame(resolvedCount, revealOrder))
+        if (resolvedCount === 0) {
+          randomizationTicksRemaining = initialRandomizationTicks
+        }
         return
       }
 
-      resolvedCount = Math.max(resolvedCount - 2, 0)
-      setDisplayLogo(createScrambleFrame(resolvedCount, revealOrder))
+      if (randomizationTicksRemaining > 0) {
+        randomizationTicksRemaining -= 1
+        setDisplayLogo(createScrambleFrame(0, revealOrder))
+        return
+      }
+
+      setIsVisible(false)
+      window.clearInterval(interval)
     }, 55)
 
     return () => window.clearInterval(interval)
@@ -159,7 +141,7 @@ function HomePage() {
       <HomeLyrics />
       {isVisible && (
         <pre className="home-ascii" role="img" aria-label="blankeyy">
-          {renderColoredLogo(displayLogo, colorPhase)}
+          {displayLogo}
         </pre>
       )}
     </section>

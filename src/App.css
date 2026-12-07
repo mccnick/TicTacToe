@@ -117,10 +117,6 @@ a:focus-visible {
   white-space: pre;
 }
 
-.home-ascii-highlight {
-  color: #60CDFF;
-}
-
 .glow-orb {
   position: fixed;
   top: -300px;
