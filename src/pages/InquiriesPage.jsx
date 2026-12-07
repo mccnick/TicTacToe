@@ -1,11 +1,10 @@
 import { useState } from 'react'
 
 const interestOptions = [
-  'Personal Porfolio',
-  'Community site',
+  'New website',
   'Redesign or updates',
-  'Custom/extensive features',
-  'Hosting only',
+  'Custom features',
+  'Hosting',
   'Ongoing maintenance',
   'Help figuring it out',
 ]
