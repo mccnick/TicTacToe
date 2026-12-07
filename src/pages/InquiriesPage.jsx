@@ -1,10 +1,11 @@
 import { useState } from 'react'
 
 const interestOptions = [
-  'New website',
+  'Personal Porfolio',
+  'Community site',
   'Redesign or updates',
-  'Custom features',
-  'Hosting',
+  'Custom/extensive features',
+  'Hosting only',
   'Ongoing maintenance',
   'Help figuring it out',
 ]
@@ -93,12 +94,12 @@ function InquiriesPage() {
 
   return (
     <section className="page-panel inquiries-panel">
-      <p className="eyebrow">Let’s work together</p>
+      <p className="eyebrow">Let’s collab 🤝</p>
       <h1 className="page-title">Inquiries</h1>
       <p className="page-intro">
-        Want a site for your stream, portfolio, or community? Tell me a little
-        about what you do and what you have in mind. I can build it, host it,
-        and help keep it up to date.
+        Want a custom website for your stream, portfolio, or community? Tell me
+        about what you do and what you have in mind. I can build it to your liking, host it,
+        and maintain it for one fixed price.
       </p>
 
       <form className="inquiry-form" onSubmit={sendInquiry} aria-busy={isSending}>
