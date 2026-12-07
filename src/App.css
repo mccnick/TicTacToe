@@ -89,15 +89,24 @@ a:focus-visible {
   pointer-events: none;
 }
 
+.home-lyrics-right {
+  right: clamp(1rem, 3vw, 2.5rem);
+  left: auto;
+}
+
+.home-lyrics-right .home-lyrics-line {
+  text-align: right;
+}
+
 .home-lyrics-line {
   align-self: center;
   margin: 0;
   overflow: hidden;
   color: rgba(244, 244, 245, 0.62);
   font-family: Menlo, Consolas, "Liberation Mono", monospace;
-  font-size: clamp(0.55rem, 0.9vw, 0.8rem);
+  font-size: clamp(0.35rem, min(0.75vw, 0.9vh), 0.65rem);
   letter-spacing: 0.04em;
-  line-height: 1.2;
+  line-height: 1;
   white-space: nowrap;
 }
 

@@ -1,4 +1,4 @@
-const lyricLines = [
+const leftLyricLines = [
   '5P71T MY M1ND',
   'W45T3 0F T1M3',
   '73FT 83H1ND',
@@ -65,83 +65,93 @@ const lyricLines = [
   '1F Y0U W3R3NT 4FR41D'
 ]
    
-/* const rightlyricLines = [
-  '',
-  '',
-  '',
-  '',
-  '',
-  '',
-  '',
-  '',
-  '',
-  '',
-  '',
-  '',
-  '',
-  '',
-  '',
-  '',
-  '',
-  '',
-  '',
-  '',
-  '',
-  '',
-  '',
-  '',
-  '',
-  '',
-  '',
-  '',
-  '',
-  '',
-  '',
-  '',
-  '',
-  '',
-  '',
-  '',
-  '',
-  '',
-  '',
-  '',
-  '',
-  '',
-  '',
-  '',
-  '',
-  '',
-  '',
-  '',
-  '',
-  '',
-  '',
-  '',
-  '',
-  '',
-  '',
-  '',
-  '',
-  '',
-  '',
-  '',
-  '',
-  '',
-  '',
-  '',
-  '',
-  '',
+const rightLyricLines = [
+  "N0W 1M RUNN1NG 4W4Y",
+  'C0MF0RT W41T5 WH3R3 1 W177 533K',
+  'H0W T0 FR33 4 71GHT F0R W33K5',
+  'C4N Y0U 533 M3 N0W',
+  "1V3 F4773N N34R TH3 3ND",
+  'C4N Y0U 533 M3 N0W',
+  'Y0U H07D TH3 3ND',
+  '5UCCUM8 T0 5H0CK 4ND F34R',
+  'T0 4 D4MN3D C71M4T3 DR4W1NG N34R',
+  '3XT3ND1NG 5H4D0W5 TH4T GR1P Y0UR M1ND',
+  'T0 WH15P3R 1T5 D0U8T 71K3 0N3 0F 4 K1ND',
+  '0N3 0F 4 K1ND',
+  'CU7TUR3 1N J30P4RDY',
+  '4 71N3 DR4WN 4ND F34TH3R1NG',
+  'CUT 4ND 5PR34D',
+  'F0RC3 F33D TH3 F4753 3G0',
+  '45 Y0U PH17050PH1Z3 4N 3N3MY',
+  'H477UC1N4T10N5 D15507V3',
+  '1NT0 TH3 F700R',
+  "TH3R3'5 N0 M34N1NG 4NYM0R3",
+  '1 533 Y0U 4R3',
+  'R34D1NG MY M1ND 84CK T0 M3',
+  '1T5 C734R Y0U 4R3 H3R3',
+  'WH175T 5H4R1NG TH3 54M3 41R',
+  '1 C4N D154PP34R',
+  'R34D1NG MY M1ND 84CK T0 M3',
+  '1T5 C734R Y0U 4R3 H3R3',
+  'WH175T 5H4R1NG TH3 54M3 41R',
+  '1 C4N D154PP34R',
+  '',
+  'TH15 8URN1NG 5C4RR3D',
+  'R3V3N4NT C4773D MY 835T',
+  '54Y5 N0 F4K1NG TH3 51CK',
+  'H4V3 N3V3R 833N 51CK3R',
+  'D0 Y0U 4CC3PT TH3 1NV1T4T10N',
+  '8URY1NG Y0UR H34D 1N TH3 5KY',
+  'Y0U 5P71T 50 C7053 T0 TH3 5UN',
+  '80D135 TR4N5F0RM',
+  '0TH3R5 TH3YR3 D0N3',
+  'CH451NG TH353 71N35 TH4T 1V3 DR4WN',
+  'MY P4T13NC3 15 TH1NN1NG',
+  '1M F4771NG 4P4RT 45 TH3 W0R7D 5T4R35',
+  'GR1NN1NG P4553D MY 0WN TH0UGHT5',
+  '1 C4NT 533',
+  '4 5TR4NG3R T0 Y0U',
+  'F4M1714R T0 M3',
+  'C4G3D W1TH TH15 F0R 50 70NG',
+  '5T3P 1NT0 MY 5TR3NGTH 4G41N',
+  '1 F337 TH4T C07D RU5H',
+  'W1TH 1NT3NT T0 K177',
+  'Y0U K1773D Y0UR537F',
+  '1 W45 0NC3 T00 R4W',
+  '5TR0NG3R N0W',
+  'MY 8700D RUN THR0UGH 477',
+  'WH173 MY 80DY5 P4553D 4R0UND',
+  'TH3 V01C35 W3R3 D34F3N1NG',
+  '1T5 477 MUCH QU13T3R N0W',
+  'M473V073NT P4T13NC3',
+  'H481T5 70C4T10N5',
+  '1 4850R8 1NT0 TH3 GR0UND',
+  'DU5T D0N3 G0N3 D0N3',
+  'TH15 8URN1NG 5C4RR3D',
+  'R3V3N4NT C4773D MY 835T',
+  '54Y5 N0 F4K1NG TH3 51CK',
+  'H4V3 N3V3R 833N 51CK3R',
+  'D0 Y0U 4CC3PT TH3 1NV1T4T10N',
+  '8URY1NG Y0UR H34D 1N TH3 5KY',
+  'Y0U 5P71T 50 C7053 T0 TH3 5UN',
+  '80D135 TR4N5F0RM',
+  '0TH3R5 TH3YR3 D0N3',
 ]
-  */
 
 function HomeLyrics() {
   return (
-    <aside className="home-lyrics" aria-label="Original lyric fragments">
-      {lyricLines.map((line) => (
-        <p className="home-lyrics-line" key={line}>{line}</p>
-      ))}
-    </aside>
+    <>
+      <aside className="home-lyrics" aria-label="Left lyric column">
+        {leftLyricLines.map((line, index) => (
+          <p className="home-lyrics-line" key={index}>{line}</p>
+        ))}
+      </aside>
+      <aside className="home-lyrics home-lyrics-right" aria-label="Right lyric column">
+        {rightLyricLines.map((line, index) => (
+          <p className="home-lyrics-line" key={index}>{line}</p>
+        ))}
+      </aside>
+    </>
   )
 }
 
