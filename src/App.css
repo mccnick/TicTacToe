@@ -116,9 +116,9 @@ a:focus-visible {
   max-width: 100%;
   margin: 0;
   overflow-x: auto;
-  color: var(--text-main);
+  color: rgba(244, 244, 245, 0.62);
   font-family: Menlo, Consolas, "Liberation Mono", monospace;
-  font-size: clamp(0.55rem, 3.5vw, 1.4rem);
+  font-size: clamp(0.5225rem, 3.325vw, 1.33rem);
   font-weight: 400;
   font-variant-ligatures: none;
   letter-spacing: 0;

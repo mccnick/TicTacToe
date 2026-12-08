@@ -66,9 +66,6 @@ function HomePage() {
       revealOrder,
     ),
   )
-  const [isRevealed, setIsRevealed] = useState(prefersReducedMotion)
-  const [isReversing, setIsReversing] = useState(false)
-  const [isVisible, setIsVisible] = useState(true)
 
   useEffect(() => {
     if (prefersReducedMotion) {
@@ -77,77 +74,44 @@ function HomePage() {
 
     let resolvedCount = 0
     let randomizationTicksRemaining = initialRandomizationTicks
-    const interval = window.setInterval(() => {
+    let revealInterval
+    const scrambleInterval = window.setInterval(() => {
       if (randomizationTicksRemaining > 0) {
         randomizationTicksRemaining -= 1
         setDisplayLogo(createScrambleFrame(0, revealOrder))
         return
       }
 
-      resolvedCount = Math.min(
-        resolvedCount + 2,
-        randomizableCharacterPositions.length,
-      )
-      setDisplayLogo(createScrambleFrame(resolvedCount, revealOrder))
-      if (resolvedCount === randomizableCharacterPositions.length) {
-        setIsRevealed(true)
-        window.clearInterval(interval)
-      }
-    }, 55)
-
-    return () => window.clearInterval(interval)
-  }, [prefersReducedMotion, revealOrder])
-
-  useEffect(() => {
-    if (!isRevealed || isReversing || prefersReducedMotion) {
-      return undefined
-    }
-
-    const timeout = window.setTimeout(() => setIsReversing(true), 3500)
-
-    return () => window.clearTimeout(timeout)
-  }, [isRevealed, isReversing, prefersReducedMotion])
-
-  useEffect(() => {
-    if (!isReversing) {
-      return undefined
-    }
-
-    let resolvedCount = randomizableCharacterPositions.length
-    let randomizationTicksRemaining = 0
-    const interval = window.setInterval(() => {
-      if (resolvedCount > 0) {
-        resolvedCount = Math.max(resolvedCount - 2, 0)
+      window.clearInterval(scrambleInterval)
+      revealInterval = window.setInterval(() => {
+        resolvedCount = Math.min(
+          resolvedCount + 1,
+          randomizableCharacterPositions.length,
+        )
         setDisplayLogo(createScrambleFrame(resolvedCount, revealOrder))
-        if (resolvedCount === 0) {
-          randomizationTicksRemaining = initialRandomizationTicks
+
+        if (resolvedCount === randomizableCharacterPositions.length) {
+          window.clearInterval(revealInterval)
         }
-        return
-      }
-
-      if (randomizationTicksRemaining > 0) {
-        randomizationTicksRemaining -= 1
-        setDisplayLogo(createScrambleFrame(0, revealOrder))
-        return
-      }
-
-      setIsVisible(false)
-      window.clearInterval(interval)
+      }, 85)
     }, 55)
 
-    return () => window.clearInterval(interval)
-  }, [isReversing, revealOrder])
+    return () => {
+      window.clearInterval(scrambleInterval)
+      if (revealInterval !== undefined) {
+        window.clearInterval(revealInterval)
+      }
+    }
+  }, [prefersReducedMotion, revealOrder])
 
   return (
     <section className="home-page" aria-label="Home">
       {WAVE_VORTEX_ENABLED && !prefersReducedMotion
         ? <WaveVortex />
         : <HomeLyrics />}
-      {isVisible && (
-        <pre className="home-ascii" role="img" aria-label="blankeyy">
-          {displayLogo}
-        </pre>
-      )}
+      <pre className="home-ascii" role="img" aria-label="blankeyy">
+        {displayLogo}
+      </pre>
     </section>
   )
 }

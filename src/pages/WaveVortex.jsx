@@ -181,12 +181,20 @@ function WaveVortex() {
       }
 
       const elapsed = (time - startTime) / 1000
-      const easedElapsed = elapsed - 0.75 * (1 - Math.exp(-elapsed))
+      const slowStartDuration = 1.5
+      const initialPhaseSpeed = 0.6
+      const timeAfterSlowStart = Math.max(0, elapsed - slowStartDuration)
+      const easedElapsed =
+        timeAfterSlowStart - 0.75 * (1 - Math.exp(-timeAfterSlowStart))
       const tail = Math.max(0, easedElapsed - 0.3)
-      const phase =
+      const startupPhase =
         30 * Math.min(easedElapsed, 0.3) +
         28.5 * (1 - Math.exp(-tail)) +
         1.5 * tail
+      const phase =
+        elapsed <= slowStartDuration
+          ? elapsed * initialPhaseSpeed
+          : slowStartDuration * initialPhaseSpeed + startupPhase
 
       for (const ring of rings.values()) {
         const target =
