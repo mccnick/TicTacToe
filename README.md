@@ -8,13 +8,22 @@ server.
 
 1. Install dependencies with `npm install`.
 2. Copy `.env.example` to `.env.local` and add your Twitch application client ID
-   and client secret, Resend API key, and inquiry sender address.
+   and client secret, Resend API key, inquiry sender address, and Spotify
+   credentials.
 3. Run `npm run dev:fullstack` and open the local URL printed by Vercel. This
    uses the Vercel CLI (downloaded by `npx`) to serve the frontend and API
    functions together. `npm run dev` starts only the Vite frontend.
 
 The Live page's player, status, and follower count are hardcoded to the
 `blankeyy` Twitch channel.
+
+The Spotify page polls the Spotify currently-playing API every 30 seconds. Set
+`SPOTIFY_CLIENT_ID`, `SPOTIFY_CLIENT_SECRET`, and `SPOTIFY_REFRESH_TOKEN` in
+`.env.local` and in Vercel's environment variables. Create a Spotify developer
+app and authorize it with the `user-read-currently-playing` scope to obtain a
+refresh token. Keep these values server-side; never add them to frontend code.
+The page also displays the supplied Wrapped images from 2026 through 2022 and
+the Nick's Favs playlist embed.
 
 The Inquiries form sends submissions to `blankeyy_tech@outlook.com` through
 Resend. Verify the `blankeyy.com` domain in Resend before using
@@ -30,6 +39,7 @@ is used as Reply-To.
 - `npm run deploy` deploys to Vercel after the project is linked with `vercel`.
 
 For production, add `TWITCH_CLIENT_ID`, `TWITCH_CLIENT_SECRET`,
-`RESEND_API_KEY`, and `INQUIRY_FROM_EMAIL` to the Vercel project's environment
-variables, then deploy with `npm run deploy`. Never put credentials in
-frontend code or commit them to the repository.
+`RESEND_API_KEY`, `INQUIRY_FROM_EMAIL`, `SPOTIFY_CLIENT_ID`,
+`SPOTIFY_CLIENT_SECRET`, and `SPOTIFY_REFRESH_TOKEN` to the Vercel project's
+environment variables, then deploy with `npm run deploy`. Never put
+credentials in frontend code or commit them to the repository.

@@ -7,6 +7,7 @@ import HomePage from './pages/HomePage.jsx'
 import InquiriesPage from './pages/InquiriesPage.jsx'
 import LivePage from './pages/LivePage.jsx'
 import SocialsPage from './pages/SocialsPage.jsx'
+import SpotifyPage from './pages/SpotifyPage.jsx'
 import bgImage from './assets/Underoath.jpg'
 
 const pageTitles = {
@@ -14,6 +15,7 @@ const pageTitles = {
   '/about': 'About',
   '/socials': 'Socials',
   '/live': 'Live',
+  '/spotify': 'Spotify',
   // '/hobbies': 'Hobbies',
   '/inquiries': 'Inquiries',
 }
@@ -127,6 +129,7 @@ function App() {
           <NavLink to="/" end onClick={navigateHome}>Home</NavLink>
           <NavLink to="/about" onClick={() => setMenuOpen(false)}>About</NavLink>
           <NavLink to="/socials" onClick={() => setMenuOpen(false)}>Socials</NavLink>
+          <NavLink to="/spotify" onClick={() => setMenuOpen(false)}>Spotify</NavLink>
           {/* <NavLink to="/hobbies" onClick={() => setMenuOpen(false)}>Hobbies</NavLink> */}
           <NavLink to="/inquiries" onClick={() => setMenuOpen(false)}>Inquiries</NavLink>
         </nav>
@@ -137,6 +140,7 @@ function App() {
           <Route path="/" element={<HomePage key={homeAnimationKey} />} />
           <Route path="/about" element={<AboutPage />} />
           <Route path="/socials" element={<SocialsPage />} />
+          <Route path="/spotify" element={<SpotifyPage />} />
           <Route path="/live" element={<LivePage liveState={liveState} />} />
           {/* <Route path="/hobbies" element={<HobbiesPage />} /> */}
           <Route path="/inquiries" element={<InquiriesPage />} />
