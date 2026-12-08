@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import HomeLyrics from './HomeLyrics.jsx'
+import WaveVortex from './WaveVortex.jsx'
 
 const asciiLogo = [
   '   __   __          __',
@@ -11,6 +12,7 @@ const asciiLogo = [
 const asciiCharacters = Array.from(asciiLogo)
 const scrambleSymbols = Array.from("!\"#$%&'()*+,-./:;<=>?@[\\]^`{|}~")
 const initialRandomizationTicks = Math.ceil(1000 / 55)
+const WAVE_VORTEX_ENABLED = true
 const middleUnderscoreStart = asciiLogo.indexOf('_____')
 const randomizedUnderscorePositions = new Set(
   Array.from({ length: 5 }, (_, index) => middleUnderscoreStart + index),
@@ -138,7 +140,9 @@ function HomePage() {
 
   return (
     <section className="home-page" aria-label="Home">
-      <HomeLyrics />
+      {WAVE_VORTEX_ENABLED && !prefersReducedMotion
+        ? <WaveVortex />
+        : <HomeLyrics />}
       {isVisible && (
         <pre className="home-ascii" role="img" aria-label="blankeyy">
           {displayLogo}
