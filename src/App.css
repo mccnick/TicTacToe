@@ -94,6 +94,13 @@ a:focus-visible {
   left: auto;
 }
 
+.home-lyrics-all {
+  right: clamp(1rem, 3vw, 2.5rem);
+  left: clamp(1rem, 3vw, 2.5rem);
+  width: auto;
+  text-align: center;
+}
+
 .home-lyrics-right .home-lyrics-line {
   text-align: right;
 }

@@ -1,14 +1,8 @@
 import { useEffect, useRef } from 'react'
-import { leftLyricLines, rightLyricLines } from './homeLyricLines.js'
+import { lyricLines } from './homeLyricLines.js'
 import './WaveVortex.css'
 
-const lyricRows = Array.from(
-  { length: Math.max(leftLyricLines.length, rightLyricLines.length) },
-  (_, index) =>
-    [leftLyricLines[index], rightLyricLines[index]]
-      .filter(Boolean)
-      .join('     '),
-)
+const lyricRows = lyricLines
 
 function createRowStream(line, columnCount) {
   const cycle = line ? `${line}   ` : ' '

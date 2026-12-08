@@ -1,20 +1,13 @@
-import { leftLyricLines, rightLyricLines } from './homeLyricLines.js'
+import { lyricLines } from './homeLyricLines.js'
 
 
 function HomeLyrics() {
   return (
-    <>
-      <aside className="home-lyrics" aria-label="Left lyric column">
-        {leftLyricLines.map((line, index) => (
-          <p className="home-lyrics-line" key={index}>{line}</p>
-        ))}
-      </aside>
-      <aside className="home-lyrics home-lyrics-right" aria-label="Right lyric column">
-        {rightLyricLines.map((line, index) => (
-          <p className="home-lyrics-line" key={index}>{line}</p>
-        ))}
-      </aside>
-    </>
+    <aside className="home-lyrics home-lyrics-all" aria-label="Lyrics">
+      {lyricLines.map((line, index) => (
+        <p className="home-lyrics-line" key={`${index}-${line}`}>{line}</p>
+      ))}
+    </aside>
   )
 }
 
