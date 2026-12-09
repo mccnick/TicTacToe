@@ -28,7 +28,12 @@ the Nick's Favs playlist embed.
 The landing page displays a total page-view counter backed by Upstash Redis. Create
 a Redis database in Upstash, then set `UPSTASH_REDIS_REST_URL` and
 `UPSTASH_REDIS_REST_TOKEN` in `.env.local` and in Vercel's environment
-variables. The counter records landing-page visits, not unique people.
+variables. Also set `PAGE_VIEW_HASH_SECRET` to a random secret (for example,
+generate one with `openssl rand -hex 32`). The counter records at most one
+landing-page view per IP address every 24 hours, using a temporary HMAC hash
+rather than storing the raw IP. This is not a count of unique people: visitors
+sharing an IP may count as one, and visitors using VPNs or changing networks may
+count more than once.
 
 The Inquiries form sends submissions to `blankeyy_tech@outlook.com` through
 Resend. Verify the `blankeyy.com` domain in Resend before using
@@ -46,6 +51,7 @@ is used as Reply-To.
 For production, add `TWITCH_CLIENT_ID`, `TWITCH_CLIENT_SECRET`,
 `RESEND_API_KEY`, `INQUIRY_FROM_EMAIL`, `SPOTIFY_CLIENT_ID`,
 `SPOTIFY_CLIENT_SECRET`, `SPOTIFY_REFRESH_TOKEN`,
-`UPSTASH_REDIS_REST_URL`, and `UPSTASH_REDIS_REST_TOKEN` to the Vercel
-project's environment variables, then deploy with `npm run deploy`. Never put
-credentials in frontend code or commit them to the repository.
+`UPSTASH_REDIS_REST_URL`, `UPSTASH_REDIS_REST_TOKEN`, and
+`PAGE_VIEW_HASH_SECRET` to the Vercel project's environment variables, then
+deploy with `npm run deploy`. Never put credentials in frontend code or commit
+them to the repository.
