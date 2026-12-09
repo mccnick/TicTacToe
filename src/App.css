@@ -82,6 +82,7 @@ a:focus-visible {
   z-index: 2;
   margin: 0;
   color: rgba(212, 212, 216, 0.62);
+  font-family: Arial, Helvetica, sans-serif;
   font-size: 0.54rem;
   font-weight: 700;
   text-align: right;
