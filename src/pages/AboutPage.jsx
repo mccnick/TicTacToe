@@ -19,13 +19,13 @@ function AboutPage() {
         </p>
 
         <section className="about-tech-stack" aria-labelledby="about-tech-heading">
-          <h2 id="about-tech-heading">How it&apos;s made</h2>
-          <p>I made this website to show off my sick skillz. It&apos;s built with:</p>
+          <p>I made this website to show off my sick skillz in a more personal way. Tech Stack:</p>
           <ul>
-            <li><strong>Frontend:</strong> React, React Router, Vite, and CSS</li>
-            <li><strong>Hosting:</strong> Vercel serverless functions</li>
-            <li><strong>APIs:</strong> Spotify, Twitch, and Resend</li>
-            <li><strong>View counter:</strong> Upstash Redis</li>
+            <li><strong>Frontend:</strong> React, React Router, Vite, CSS</li>
+            <li><strong>Backend/APIs:</strong> Javascript, Spotify, Twitch, Resend</li>
+            <li><strong>Hosting:</strong> Vercel, GitHub</li>
+            <li><strong>Database:</strong> Upstash Redis</li>
+            <li><strong>Art/Design:</strong>Underoath, Me</li>
           </ul>
         </section>
 
@@ -37,6 +37,7 @@ function AboutPage() {
           <span>Tattoos</span>
           <span>Snowboarding</span>
           <span>Traveling</span>
+          <span>Sneakerhead</span>
           <span>College/Pro Sports</span>
         </div>
       </div>
