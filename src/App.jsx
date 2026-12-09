@@ -11,7 +11,7 @@ import SpotifyPage from './pages/SpotifyPage.jsx'
 import bgImage from './assets/Underoath.jpg'
 
 const pageTitles = {
-  '/': 'Home',
+  '/': 'home',
   '/about': 'a b o u t',
   '/socials': 's o c i a l s',
   '/live': 'l i v e',
