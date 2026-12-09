@@ -75,6 +75,24 @@ a:focus-visible {
   place-items: center;
 }
 
+.home-view-count {
+  position: absolute;
+  right: 1rem;
+  bottom: 0.75rem;
+  z-index: 2;
+  margin: 0;
+  color: rgba(212, 212, 216, 0.62);
+  font-size: 0.54rem;
+  font-weight: 700;
+  text-align: right;
+  padding: 0.2rem 0.35rem;
+  border-radius: 0.2rem;
+  background: rgba(0, 0, 0, 0.65);
+  -webkit-text-stroke: 0.35px #000;
+  text-shadow: 0 0 2px #000;
+  pointer-events: none;
+}
+
 .home-lyrics {
   position: fixed;
   top: 6rem;
@@ -793,6 +811,38 @@ a:focus-visible {
 
 .about-copy .page-intro {
   margin-bottom: 0.9rem;
+}
+
+.about-tech-stack {
+  margin-top: 1.35rem;
+}
+
+.about-tech-stack h2 {
+  margin: 0 0 0.4rem;
+  color: var(--text-main);
+  font-size: 1rem;
+}
+
+.about-tech-stack p,
+.about-tech-stack li {
+  color: var(--text-muted);
+  font-size: 0.86rem;
+  line-height: 1.55;
+}
+
+.about-tech-stack p {
+  margin: 0 0 0.45rem;
+}
+
+.about-tech-stack ul {
+  display: grid;
+  gap: 0.25rem;
+  margin: 0;
+  padding-left: 1.15rem;
+}
+
+.about-tech-stack strong {
+  color: var(--text-main);
 }
 
 .about-note {

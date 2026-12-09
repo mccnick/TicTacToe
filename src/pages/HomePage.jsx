@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import HomeLyrics from './HomeLyrics.jsx'
 import WaveVortex from './WaveVortex.jsx'
 
@@ -54,6 +54,9 @@ function createScrambleFrame(resolvedCount, revealOrder) {
 }
 
 function HomePage() {
+  const [siteViews, setSiteViews] = useState(null)
+  const [viewCountUnavailable, setViewCountUnavailable] = useState(false)
+  const siteViewRequest = useRef(null)
   const [prefersReducedMotion] = useState(
     () => window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches ?? false,
   )
@@ -66,6 +69,35 @@ function HomePage() {
       revealOrder,
     ),
   )
+
+  useEffect(() => {
+    let active = true
+    siteViewRequest.current ??= fetch('/api/page-views', {
+      method: 'POST',
+      cache: 'no-store',
+    }).then(async (response) => {
+      const data = await response.json()
+      if (!response.ok) {
+        throw new Error(data.error || 'Unable to load the page view count.')
+      }
+      if (!Number.isSafeInteger(data.views)) {
+        throw new Error('The page view count response was invalid.')
+      }
+      return data.views
+    })
+
+    siteViewRequest.current
+      .then((count) => {
+        if (active) setSiteViews(count)
+      })
+      .catch(() => {
+        if (active) setViewCountUnavailable(true)
+      })
+
+    return () => {
+      active = false
+    }
+  }, [])
 
   useEffect(() => {
     if (prefersReducedMotion) {
@@ -112,6 +144,13 @@ function HomePage() {
       <pre className="home-ascii" role="img" aria-label="blankeyy">
         {displayLogo}
       </pre>
+      <p className="home-view-count" role="status" aria-live="polite">
+        {siteViews !== null
+          ? `${new Intl.NumberFormat().format(siteViews)} views`
+          : viewCountUnavailable
+            ? 'View count unavailable'
+            : 'Loading view count…'}
+      </p>
     </section>
   )
 }

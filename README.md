@@ -25,6 +25,11 @@ refresh token. Keep these values server-side; never add them to frontend code.
 The page also displays the supplied Wrapped images from 2026 through 2022 and
 the Nick's Favs playlist embed.
 
+The landing page displays a total page-view counter backed by Upstash Redis. Create
+a Redis database in Upstash, then set `UPSTASH_REDIS_REST_URL` and
+`UPSTASH_REDIS_REST_TOKEN` in `.env.local` and in Vercel's environment
+variables. The counter records landing-page visits, not unique people.
+
 The Inquiries form sends submissions to `blankeyy_tech@outlook.com` through
 Resend. Verify the `blankeyy.com` domain in Resend before using
 `inquiries@blankeyy.com` as the sender. Set `RESEND_API_KEY` and
@@ -40,6 +45,7 @@ is used as Reply-To.
 
 For production, add `TWITCH_CLIENT_ID`, `TWITCH_CLIENT_SECRET`,
 `RESEND_API_KEY`, `INQUIRY_FROM_EMAIL`, `SPOTIFY_CLIENT_ID`,
-`SPOTIFY_CLIENT_SECRET`, and `SPOTIFY_REFRESH_TOKEN` to the Vercel project's
-environment variables, then deploy with `npm run deploy`. Never put
+`SPOTIFY_CLIENT_SECRET`, `SPOTIFY_REFRESH_TOKEN`,
+`UPSTASH_REDIS_REST_URL`, and `UPSTASH_REDIS_REST_TOKEN` to the Vercel
+project's environment variables, then deploy with `npm run deploy`. Never put
 credentials in frontend code or commit them to the repository.
