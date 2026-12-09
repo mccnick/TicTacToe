@@ -1,5 +1,19 @@
 import profilePic from '../assets/nick_pfp.jpeg'
 
+const technologies = [
+  'React',
+  'React Router',
+  'Vite',
+  'CSS',
+  'JavaScript',
+  'Spotify API',
+  'Twitch API',
+  'Resend API',
+  'Vercel',
+  'GitHub',
+  'Upstash Redis',
+]
+
 function AboutPage() {
   return (
     <section className="page-panel about-panel">
@@ -18,16 +32,7 @@ function AboutPage() {
           music, working out, or diving into new/old hobbies!
         </p>
 
-        <section className="about-tech-stack" aria-labelledby="about-tech-heading">
-          <p>I made this website to show off my sick skillz in a more personal way. Tech Stack:</p>
-          <ul>
-            <li><strong>Frontend:</strong> React, React Router, Vite, CSS</li>
-            <li><strong>Backend/APIs:</strong> Javascript, Spotify, Twitch, Resend</li>
-            <li><strong>Hosting:</strong> Vercel, GitHub</li>
-            <li><strong>Database:</strong> Upstash Redis</li>
-            <li><strong>Art/Design:</strong>Underoath, Me</li>
-          </ul>
-        </section>
+
 
         <div className="about-interests" aria-label="A few things I enjoy">
           <span>Software Engineering</span>
@@ -40,6 +45,30 @@ function AboutPage() {
           <span>Sneakerhead</span>
           <span>College/Pro Sports</span>
         </div>
+
+        <section className="about-tech-stack" aria-labelledby="about-tech-heading">
+          <p>I made this website to show off my sick skillz in a more personal way.</p>
+          <p id="about-tech-heading">Tech Stack:</p>
+          <div
+            className="about-tech-marquee"
+            role="group"
+            aria-label="Technologies used on this website"
+          >
+            <div className="about-tech-marquee-track">
+              {[false, true].map((isDuplicate) => (
+                <ul
+                  key={isDuplicate ? 'duplicate' : 'primary'}
+                  className="about-tech-marquee-group"
+                  aria-hidden={isDuplicate ? 'true' : undefined}
+                >
+                  {technologies.map((technology) => (
+                    <li key={technology}>{technology}</li>
+                  ))}
+                </ul>
+              ))}
+            </div>
+          </div>
+        </section>
       </div>
     </section>
   )
