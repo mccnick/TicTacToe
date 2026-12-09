@@ -32,10 +32,7 @@ function AboutPage() {
           music, working out, or diving into new/old hobbies!
         </p>
 
-
-
         <div className="about-interests" aria-label="A few things I enjoy">
-          <span>Software Engineering</span>
           <span>VALORANT</span>
           <span>Metalcore Music</span>
           <span>Working out</span>

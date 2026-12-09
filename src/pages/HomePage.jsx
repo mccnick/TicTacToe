@@ -9,6 +9,7 @@ const asciiLogo = [
   '/_.__/_/\\_,_/_//_/_/\\_\\\\__/\\_, /\\_, /',
   '                          /___//___/',
 ].join('\n')
+const workInProgress = 'work in progress'
 const asciiCharacters = Array.from(asciiLogo)
 const scrambleSymbols = Array.from("!\"#$%&'()*+,-./:;<=>?@[\\]^`{|}~")
 const initialRandomizationTicks = Math.ceil(1000 / 55)
@@ -141,9 +142,27 @@ function HomePage() {
       {WAVE_VORTEX_ENABLED && !prefersReducedMotion
         ? <WaveVortex />
         : <HomeLyrics />}
-      <pre className="home-ascii" role="img" aria-label="blankeyy">
-        {displayLogo}
-      </pre>
+      <div className="home-logo-group">
+        <pre className="home-ascii" role="img" aria-label="blankeyy">
+          {displayLogo}
+        </pre>
+        <p className="home-work-in-progress">
+          {Array.from(workInProgress).map((character, index) => {
+            const lettersToRight = Array.from(workInProgress.slice(index + 1))
+              .filter((letter) => letter !== ' ')
+              .length
+
+            return (
+              <span
+                key={index}
+                style={{ animationDelay: `${6 + lettersToRight * 0.52}s` }}
+              >
+                {character}
+              </span>
+            )
+          })}
+        </p>
+      </div>
       <p className="home-view-count" role="status" aria-live="polite">
         {siteViews !== null
           ? `${new Intl.NumberFormat().format(siteViews)} views`

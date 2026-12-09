@@ -136,6 +136,46 @@ a:focus-visible {
   white-space: nowrap;
 }
 
+.home-logo-group {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  max-width: 100%;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  pointer-events: none;
+}
+
+.home-work-in-progress {
+  perspective: 650px;
+  margin: 0;
+  color: rgba(244, 244, 245, 0.62);
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-align: center;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.8);
+  white-space: pre;
+}
+
+.home-work-in-progress span {
+  display: inline-block;
+  transform: rotateY(180deg);
+  animation: home-work-in-progress-flip 420ms cubic-bezier(0.2, 0.75, 0.2, 1);
+  animation-iteration-count: 1;
+  animation-fill-mode: both;
+}
+
+@keyframes home-work-in-progress-flip {
+  from {
+    transform: rotateY(180deg);
+  }
+
+  to {
+    transform: rotateY(0deg);
+  }
+}
+
 .home-ascii {
   position: relative;
   z-index: 1;
@@ -1175,5 +1215,10 @@ a:focus-visible {
 
   .about-tech-marquee-group[aria-hidden="true"] {
     display: none;
+  }
+
+  .home-work-in-progress span {
+    animation: none !important;
+    transform: none;
   }
 }
