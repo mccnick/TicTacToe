@@ -12,12 +12,12 @@ import bgImage from './assets/Underoath.jpg'
 
 const pageTitles = {
   '/': 'Home',
-  '/about': 'About',
-  '/socials': 'Socials',
-  '/live': 'Live',
-  '/spotify': 'Spotify',
-  // '/hobbies': 'Hobbies',
-  '/inquiries': 'Inquiries',
+  '/about': 'a b o u t',
+  '/socials': 's o c i a l s',
+  '/live': 'l i v e',
+  '/spotify': 's p o t i f y',
+  // '/hobbies': 'h o b b i e s',
+  '/inquiries': 'i n q u i r i e s',
 }
 
 function App() {
