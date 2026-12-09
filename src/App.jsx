@@ -11,7 +11,6 @@ import SpotifyPage from './pages/SpotifyPage.jsx'
 import bgImage from './assets/Underoath.jpg'
 
 const pageTitles = {
-  '/': 'h o m e',
   '/about': 'a b o u t',
   '/socials': 's o c i a l s',
   '/live': 'l i v e',
@@ -32,7 +31,9 @@ function App() {
   }
 
   useEffect(() => {
-    document.title = `b l a n k e y y // ${pageTitles[pathname] || 'h o m e'}`
+    document.title = pathname === '/'
+      ? 'b l a n k e y y'
+      : `b l a n k e y y // ${pageTitles[pathname] || 'h o m e'}`
   }, [pathname])
 
   useEffect(() => {
