@@ -32,7 +32,7 @@ function App() {
   }
 
   useEffect(() => {
-    document.title = `blankeyy | ${pageTitles[pathname] || 'Home'}`
+    document.title = `b l a n k e y y | ${pageTitles[pathname] || 'Home'}`
   }, [pathname])
 
   useEffect(() => {
