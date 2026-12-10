@@ -52,10 +52,12 @@ a:focus-visible {
 }
 
 .rotating-sun {
+  position: relative;
+  top: 24px;
   display: block;
   width: min(100vmin, 100vw);
   height: auto;
-  filter: grayscale(1) brightness(0.68);
+  filter: grayscale(1) brightness(0.58);
   animation: sun-rotation 120s linear infinite;
 }
 
@@ -170,11 +172,12 @@ a:focus-visible {
   overflow: hidden;
   color: rgba(244, 244, 245, 0.62);
   font-family: Menlo, Consolas, "Liberation Mono", monospace;
-  font-size: clamp(0.5225rem, 3.325vw, 1.33rem);
+  font-size: clamp(0.3552rem, 2.261vw, 0.9044rem);
   font-weight: 400;
   font-variant-ligatures: none;
   letter-spacing: 0;
   line-height: 1;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.8);
   white-space: pre;
 }
 
@@ -1065,6 +1068,10 @@ a:focus-visible {
 }
 
 @media (max-width: 640px) {
+  .rotating-sun {
+    top: 17px;
+  }
+
   .site-header {
     width: min(100% - 1.5rem, 1100px);
     padding: 1rem 0;
