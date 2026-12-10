@@ -8,7 +8,7 @@ import InquiriesPage from './pages/InquiriesPage.jsx'
 import LivePage from './pages/LivePage.jsx'
 import SocialsPage from './pages/SocialsPage.jsx'
 import SpotifyPage from './pages/SpotifyPage.jsx'
-import bgImage from './assets/Underoath.jpg'
+import sunImage from './assets/sun.jpeg'
 
 const pageTitles = {
   '/about': 'a b o u t',
@@ -91,9 +91,10 @@ function App() {
     <div className="app-container">
       <div
         className="image-background"
-        style={{ backgroundImage: `url(${bgImage})` }}
         aria-hidden="true"
-      />
+      >
+        <img className="rotating-sun" src={sunImage} alt="" />
+      </div>
       <div className="glow-orb" aria-hidden="true" />
 
       <header className="site-header">

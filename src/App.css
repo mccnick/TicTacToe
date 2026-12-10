@@ -12,7 +12,7 @@
 }
 
 body {
-  background: #050507;
+  background: #000;
   color: var(--text-main);
   font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   min-width: 320px;
@@ -38,32 +38,30 @@ a:focus-visible {
   min-height: 100vh;
   overflow: hidden;
   isolation: isolate;
-  background: #050507;
+  background: #000;
 }
 
 .image-background {
   position: fixed;
   inset: 0;
   z-index: -2;
-  background-position: center;
-  background-size: cover;
-  animation: background-drift 45s ease-in-out infinite alternate;
+  display: grid;
+  overflow: hidden;
+  place-items: center;
+  background: #000;
 }
 
-.image-background::after {
-  position: absolute;
-  inset: 0;
-  background: rgba(5, 5, 7, 0.55);
-  content: "";
+.rotating-sun {
+  display: block;
+  width: min(100vmin, 100vw);
+  height: auto;
+  filter: grayscale(1) brightness(0.68);
+  animation: sun-rotation 120s linear infinite;
 }
 
-@keyframes background-drift {
-  from {
-    transform: scale(1);
-  }
-
+@keyframes sun-rotation {
   to {
-    transform: scale(1.08);
+    transform: rotate(360deg);
   }
 }
 
@@ -1208,5 +1206,9 @@ a:focus-visible {
   .home-work-in-progress span {
     transition: none !important;
     transform: none !important;
+  }
+
+  .rotating-sun {
+    animation: none !important;
   }
 }
