@@ -6,6 +6,7 @@ import AboutPage from './pages/AboutPage.jsx'
 import HomePage from './pages/HomePage.jsx'
 import InquiriesPage from './pages/InquiriesPage.jsx'
 import LivePage from './pages/LivePage.jsx'
+import MatrixEffect from './pages/MatrixEffect.jsx'
 import SocialsPage from './pages/SocialsPage.jsx'
 import SpotifyPage from './pages/SpotifyPage.jsx'
 import sunImage from './assets/sun.jpeg'
@@ -96,6 +97,7 @@ function App() {
         <img className="rotating-sun" src={sunImage} alt="" />
       </div>
       <div className="glow-orb" aria-hidden="true" />
+      {pathname !== '/' && <MatrixEffect />}
 
       <header className="site-header">
         <button
