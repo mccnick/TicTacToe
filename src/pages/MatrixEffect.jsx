@@ -14,6 +14,7 @@ const theColors = [
 ]
 const flickerSymbols = Array.from('!@#$%^&*()-_=+[]{};:,.<>?/\\|~')
 const maxStripLength = 120
+const flickersPerStrip = 3
 const minFallSpeed = 60 // 31.25
 const maxFallSpeed = 75
 
@@ -69,9 +70,7 @@ function MatrixEffect() {
           stripLength: Math.min(maxStripLength, lyricText.length - 1),
           characterIndex: Math.floor(Math.random() * lyricText.length),
           characterProgress: 0,
-          flickerIndex: -1,
-          flickerSymbol: '',
-          flickerUntil: 0,
+          flickers: [],
           nextFlickerAt: performance.now() + 300 + Math.random() * 1800,
         })
       }
@@ -111,13 +110,13 @@ function MatrixEffect() {
         const lyricText = lyricTexts[strip.lyricIndex]
         context.font = `${strip.fontSize}px Menlo, Consolas, monospace`
 
-        if (strip.flickerIndex >= 0 && now >= strip.flickerUntil) {
-          strip.flickerIndex = -1
-          strip.flickerSymbol = ''
+        const hadFlickers = strip.flickers.length > 0
+        strip.flickers = strip.flickers.filter((flicker) => now < flicker.until)
+        if (hadFlickers && strip.flickers.length === 0) {
           strip.nextFlickerAt = now + 450 + Math.random() * 1350
         }
 
-        if (strip.flickerIndex < 0 && now >= strip.nextFlickerAt) {
+        if (strip.flickers.length === 0 && now >= strip.nextFlickerAt) {
           const eligibleIndexes = []
           for (let index = 0; index <= strip.stripLength; index += 1) {
             const offset = strip.stripLength - index
@@ -129,13 +128,17 @@ function MatrixEffect() {
             }
           }
 
-          if (eligibleIndexes.length > 0) {
-            strip.flickerIndex =
-              eligibleIndexes[Math.floor(Math.random() * eligibleIndexes.length)]
-            strip.flickerSymbol =
-              flickerSymbols[Math.floor(Math.random() * flickerSymbols.length)]
-            strip.flickerUntil = now + 70
-          }
+          strip.flickers = Array.from(
+            { length: Math.min(flickersPerStrip, eligibleIndexes.length) },
+            () => {
+              const selectedIndex = Math.floor(Math.random() * eligibleIndexes.length)
+              const [index] = eligibleIndexes.splice(selectedIndex, 1)
+              const symbol = flickerSymbols[
+                Math.floor(Math.random() * flickerSymbols.length)
+              ]
+              return { index, symbol, until: now + 70 }
+            },
+          )
         }
 
         for (let index = 0; index <= strip.stripLength; index += 1) {
@@ -148,9 +151,8 @@ function MatrixEffect() {
           context.fillStyle = isLeadingCharacter ? '#fff' : theColors[colorIndex]
           context.shadowColor = '#fff'
           context.shadowBlur = isLeadingCharacter ? strip.fontSize * 0.75 : 0
-          const character = index === strip.flickerIndex
-            ? strip.flickerSymbol
-            : lyricText[characterIndex]
+          const flicker = strip.flickers.find((item) => item.index === index)
+          const character = flicker?.symbol ?? lyricText[characterIndex]
           context.fillText(
             character,
             strip.x,
@@ -173,8 +175,7 @@ function MatrixEffect() {
           strip.lyricIndex = getNextLyricIndex(strip)
           strip.characterIndex = Math.floor(Math.random() * lyricTexts[strip.lyricIndex].length)
           strip.characterProgress = 0
-          strip.flickerIndex = -1
-          strip.flickerSymbol = ''
+          strip.flickers = []
           strip.nextFlickerAt = now + 300 + Math.random() * 1800
         }
       })
