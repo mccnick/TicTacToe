@@ -13,7 +13,9 @@ const theColors = [
   'rgba(196, 181, 253, 0.32)',
 ]
 const flickerSymbols = Array.from('!@#$%^&*()-_=+[]{};:,.<>?/\\|~')
-const stripLength = 12
+const maxStripLength = 120
+const minFallSpeed = 60 // 31.25
+const maxFallSpeed = 75
 
 function MatrixEffect() {
   const canvasRef = useRef(null)
@@ -38,6 +40,8 @@ function MatrixEffect() {
     let height = 0
     let strips = []
     let nextLyricIndex = 0
+    let animationFrameId
+    let lastFrameTime = null
 
     function resizeCanvas() {
       const pixelRatio = window.devicePixelRatio || 1
@@ -59,9 +63,10 @@ function MatrixEffect() {
         strips.push({
           x: ((index + 0.5) * width) / stripCount,
           y: Math.floor(Math.random() * height),
-          speed: Math.random() * 2.1 + 1,
+          speed: Math.random() * (maxFallSpeed - minFallSpeed) + minFallSpeed,
           fontSize: Math.max(10, Math.min(16, width / 100)),
           lyricIndex,
+          stripLength: Math.min(maxStripLength, lyricText.length - 1),
           characterIndex: Math.floor(Math.random() * lyricText.length),
           characterProgress: 0,
           flickerIndex: -1,
@@ -70,6 +75,7 @@ function MatrixEffect() {
           nextFlickerAt: performance.now() + 300 + Math.random() * 1800,
         })
       }
+      lastFrameTime = null
     }
 
     function getNextLyricIndex(stripToReplace) {
@@ -90,8 +96,12 @@ function MatrixEffect() {
       return stripToReplace?.lyricIndex ?? 0
     }
 
-    function draw() {
-      const now = performance.now()
+    function draw(timestamp) {
+      const deltaTime = lastFrameTime === null
+        ? 0
+        : Math.min(timestamp - lastFrameTime, 50)
+      lastFrameTime = timestamp
+      const now = timestamp
       context.clearRect(0, 0, width, height)
       context.globalCompositeOperation = 'source-over'
       context.textBaseline = 'top'
@@ -109,8 +119,8 @@ function MatrixEffect() {
 
         if (strip.flickerIndex < 0 && now >= strip.nextFlickerAt) {
           const eligibleIndexes = []
-          for (let index = 0; index <= stripLength; index += 1) {
-            const offset = stripLength - index
+          for (let index = 0; index <= strip.stripLength; index += 1) {
+            const offset = strip.stripLength - index
             const characterIndex =
               ((strip.characterIndex - offset) % lyricText.length + lyricText.length) %
               lyricText.length
@@ -128,13 +138,16 @@ function MatrixEffect() {
           }
         }
 
-        for (let index = 0; index <= stripLength; index += 1) {
-          const offset = stripLength - index
+        for (let index = 0; index <= strip.stripLength; index += 1) {
+          const offset = strip.stripLength - index
           const characterIndex =
             ((strip.characterIndex - offset) % lyricText.length + lyricText.length) %
             lyricText.length
           const colorIndex = Math.min(theColors.length - 1, Math.floor(offset / 3))
-          context.fillStyle = theColors[colorIndex]
+          const isLeadingCharacter = index === strip.stripLength
+          context.fillStyle = isLeadingCharacter ? '#fff' : theColors[colorIndex]
+          context.shadowColor = '#fff'
+          context.shadowBlur = isLeadingCharacter ? strip.fontSize * 0.75 : 0
           const character = index === strip.flickerIndex
             ? strip.flickerSymbol
             : lyricText[characterIndex]
@@ -144,17 +157,19 @@ function MatrixEffect() {
             strip.y - offset * strip.fontSize,
           )
         }
+        context.shadowBlur = 0
 
-        strip.y += strip.speed
-        strip.characterProgress += strip.speed
+        const distance = strip.speed * deltaTime / 1000
+        strip.y += distance
+        strip.characterProgress += distance
         const characterSteps = Math.floor(strip.characterProgress / strip.fontSize)
         if (characterSteps > 0) {
           strip.characterIndex = (strip.characterIndex + characterSteps) % lyricText.length
           strip.characterProgress -= characterSteps * strip.fontSize
         }
 
-        if (strip.y > height + stripLength * strip.fontSize) {
-          strip.y = -stripLength * strip.fontSize
+        if (strip.y > height + strip.stripLength * strip.fontSize) {
+          strip.y = 0
           strip.lyricIndex = getNextLyricIndex(strip)
           strip.characterIndex = Math.floor(Math.random() * lyricTexts[strip.lyricIndex].length)
           strip.characterProgress = 0
@@ -163,14 +178,16 @@ function MatrixEffect() {
           strip.nextFlickerAt = now + 300 + Math.random() * 1800
         }
       })
+
+      animationFrameId = window.requestAnimationFrame(draw)
     }
 
     resizeCanvas()
-    const timer = window.setInterval(draw, 80)
+    animationFrameId = window.requestAnimationFrame(draw)
     window.addEventListener('resize', resizeCanvas)
 
     return () => {
-      window.clearInterval(timer)
+      window.cancelAnimationFrame(animationFrameId)
       window.removeEventListener('resize', resizeCanvas)
     }
   }, [])
