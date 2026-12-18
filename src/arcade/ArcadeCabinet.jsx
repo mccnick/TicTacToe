@@ -4,7 +4,6 @@ import { GAMES } from './games/index.js'
 import { createInputHub, KEY_BINDINGS } from './input.js'
 import { BootScreen, CodeScreen, GameOverScreen, MenuScreen, NameScreen } from './screens.jsx'
 import { isMuted, setMuted, sfx, unlockAudio } from './sound.js'
-import { isUnlocked } from './unlock.js'
 
 function isTypingTarget(target) {
   return target instanceof HTMLElement &&
@@ -79,10 +78,7 @@ function ArcadeCabinet() {
     setActiveGameId(null)
   }
 
-  const finishBoot = useCallback(() => {
-    const next = isUnlocked() ? 'name' : 'code'
-    setPhase((current) => (current === 'boot' ? next : current))
-  }, [])
+  const finishBoot = useCallback(() => setPhase((current) => (current === 'boot' ? 'code' : current)), [])
 
   const finishUnlock = useCallback(() => setPhase((current) => (current === 'code' ? 'name' : current)), [])
 

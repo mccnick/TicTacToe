@@ -38,7 +38,7 @@ count more than once.
 The Arcade page (**Blankeyy's Arcade**) is a retro cabinet: the screen stays dark
 until players press the **POWER** button under the controls, a spinning green sun
 loads the system, and a free "paywall" asks for a six-letter code hidden in the
-site's leetspeak (↓ shows a hint; once solved, the device remembers it). Players
+site's leetspeak every time the arcade powers on (↓ shows a hint). Players
 then enter a name and pick a game from the menu (2048, Astro Blaster,
 Block Drop, Snake, Neon Racer, Paddle Duel, and Sudoku). After a game over, the
 score is saved to an Upstash Redis leaderboard through `/api/arcade-leaderboard`

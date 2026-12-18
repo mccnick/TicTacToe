@@ -3,7 +3,7 @@ import sunImage from '../assets/sun.jpeg'
 import { DIRECTIONS, KEY_BINDINGS } from './input.js'
 import { NAME_MAX_LENGTH, NAME_PATTERN, sanitizeNameInput, submitScore } from './leaderboard.js'
 import { sfx } from './sound.js'
-import { rememberUnlock, sanitizeCodeInput, UNLOCK_CODE, UNLOCK_HINT } from './unlock.js'
+import { sanitizeCodeInput, UNLOCK_CODE, UNLOCK_HINT } from './unlock.js'
 
 const NAME_STORAGE_KEY = 'blankeyy-arcade-name'
 const BOOT_DURATION_MS = 3000
@@ -64,7 +64,6 @@ export function CodeScreen({ input, onUnlock }) {
   function check(value) {
     if (granted) return
     if (value === UNLOCK_CODE) {
-      rememberUnlock()
       sfx.milestone()
       setStatus('granted')
       return

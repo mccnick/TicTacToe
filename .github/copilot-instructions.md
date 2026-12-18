@@ -14,8 +14,7 @@ Any change touching the Arcade (`src/arcade/`, `src/pages/ArcadePage.jsx`, or
 3. Walk the full flow: dark screen → **POWER** button (below the controls) →
    spinning-sun loading screen → INSERT CODE screen (the answer is
    `UNLOCK_CODE` in `src/arcade/unlock.js`, any case; check a wrong code, ↓ for
-   the hint, and that solving it skips the screen next time; remove
-   `blankeyy-arcade-unlocked` from localStorage to see it again) → enter name →
+   the hint, and that it is asked again after every power-on) → enter name →
    menu (scroll with up/down, select with A/Enter) → play each game → game over
    → leaderboard → A to replay / B to return to the menu.
 4. Check every input method: keyboard (arrows/WASD, Enter/Space/Z = A,
