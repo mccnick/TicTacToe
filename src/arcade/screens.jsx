@@ -1,10 +1,13 @@
 import { useEffect, useRef, useState } from 'react'
 import sunImage from '../assets/sun.jpeg'
+import { DIRECTIONS, KEY_BINDINGS } from './input.js'
 import { NAME_MAX_LENGTH, NAME_PATTERN, sanitizeNameInput, submitScore } from './leaderboard.js'
 import { sfx } from './sound.js'
+import { rememberUnlock, sanitizeCodeInput, UNLOCK_CODE, UNLOCK_HINT } from './unlock.js'
 
 const NAME_STORAGE_KEY = 'blankeyy-arcade-name'
-const BOOT_DURATION_MS = 2500
+const BOOT_DURATION_MS = 3000
+const UNLOCK_DELAY_MS = 1100
 
 function useButtons(input, handlers) {
   const handlersRef = useRef(handlers)
@@ -47,6 +50,121 @@ export function BootScreen({ input, onDone }) {
         <span className="arcade-cursor" aria-hidden="true" />
       </p>
     </div>
+  )
+}
+
+export function CodeScreen({ input, onUnlock }) {
+  const [code, setCode] = useState('')
+  const [status, setStatus] = useState('')
+  const [failures, setFailures] = useState(0)
+  const [hintShown, setHintShown] = useState(false)
+  const inputRef = useRef(null)
+  const granted = status === 'granted'
+
+  function check(value) {
+    if (granted) return
+    if (value === UNLOCK_CODE) {
+      rememberUnlock()
+      sfx.milestone()
+      setStatus('granted')
+      return
+    }
+    sfx.error()
+    setFailures((count) => count + 1)
+    if (value.length === UNLOCK_CODE.length) {
+      setStatus('denied')
+      setCode('')
+    }
+    inputRef.current?.focus()
+  }
+
+  function showHint(show) {
+    if (granted || show === hintShown) return
+    sfx.move()
+    setHintShown(show)
+  }
+
+  useButtons(input, { a: () => check(code), down: () => showHint(true), up: () => showHint(false) })
+
+  useEffect(() => {
+    inputRef.current?.focus({ preventScroll: true })
+    return () => DIRECTIONS.forEach((button) => input.hold('code', button, false))
+  }, [input])
+
+  useEffect(() => {
+    if (!granted) return undefined
+    const timeout = window.setTimeout(onUnlock, UNLOCK_DELAY_MS)
+    return () => window.clearTimeout(timeout)
+  }, [granted, onUnlock])
+
+  // The cabinet ignores keys typed into fields, so pass arrows on to light up the D-pad and reveal the hint.
+  function forwardArrow(event, held) {
+    if (!event.key.startsWith('Arrow')) return
+    event.preventDefault()
+    input.hold('code', KEY_BINDINGS[event.key], held)
+  }
+
+  let title = 'INSERT CODE'
+  if (granted) title = 'ACCESS GRANTED'
+  else if (status === 'denied') title = 'ACCESS DENIED'
+
+  return (
+    <form
+      className="arcade-screen-center arcade-code"
+      onSubmit={(event) => {
+        event.preventDefault()
+        check(code)
+      }}
+    >
+      <p className={`arcade-title-small${status === 'denied' ? ' arcade-blink' : ''}`} role="status">
+        {title}
+      </p>
+      <label className="arcade-name-field" onClick={() => inputRef.current?.focus()}>
+        <span>CODE:</span>
+        <span key={failures} className={`arcade-code-slots${failures ? ' is-shaking' : ''}`} aria-hidden="true">
+          {Array.from({ length: UNLOCK_CODE.length }, (_, index) => {
+            let slot = <span className="arcade-name-blanks">_</span>
+            if (index < code.length) slot = code[index]
+            else if (index === code.length && !granted) slot = <span className="arcade-cursor" />
+            return (
+              <span key={index} className="arcade-code-slot">
+                {slot}
+              </span>
+            )
+          })}
+        </span>
+        <input
+          ref={inputRef}
+          className="arcade-name-input"
+          value={code}
+          maxLength={UNLOCK_CODE.length}
+          readOnly={granted}
+          autoComplete="off"
+          autoCorrect="off"
+          autoCapitalize="characters"
+          spellCheck="false"
+          aria-label="Code"
+          enterKeyHint="go"
+          onKeyDown={(event) => forwardArrow(event, true)}
+          onKeyUp={(event) => forwardArrow(event, false)}
+          onChange={(event) => {
+            const next = sanitizeCodeInput(event.target.value)
+            if (next !== code) sfx.type()
+            setCode(next)
+            setStatus('')
+            if (next.length === UNLOCK_CODE.length) check(next)
+          }}
+        />
+      </label>
+      <button
+        type="button"
+        className={`arcade-code-hint${hintShown ? ' is-shown' : ''}`}
+        onMouseDown={(event) => event.preventDefault()}
+        onClick={() => showHint(!hintShown)}
+      >
+        {hintShown ? UNLOCK_HINT : '▼ HINT'}
+      </button>
+    </form>
   )
 }
 

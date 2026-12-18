@@ -12,9 +12,12 @@ Any change touching the Arcade (`src/arcade/`, `src/pages/ArcadePage.jsx`, or
    - `npm run dev:fullstack` (Vercel CLI, needs `UPSTASH_REDIS_REST_URL` and
      `UPSTASH_REDIS_REST_TOKEN` in `.env.local`) when testing the leaderboard.
 3. Walk the full flow: dark screen → **POWER** button (below the controls) →
-   spinning-sun loading screen → enter name → menu (scroll with
-   up/down, select with A/Enter) → play each game → game over → leaderboard
-   → A to replay / B to return to the menu.
+   spinning-sun loading screen → INSERT CODE screen (the answer is
+   `UNLOCK_CODE` in `src/arcade/unlock.js`, any case; check a wrong code, ↓ for
+   the hint, and that solving it skips the screen next time; remove
+   `blankeyy-arcade-unlocked` from localStorage to see it again) → enter name →
+   menu (scroll with up/down, select with A/Enter) → play each game → game over
+   → leaderboard → A to replay / B to return to the menu.
 4. Check every input method: keyboard (arrows/WASD, Enter/Space/Z = A,
    Esc/Backspace/X = B), on-screen D-pad, joystick, and A/B buttons.
 5. Check mobile: use a narrow viewport/device emulation and confirm 2048 swipes,

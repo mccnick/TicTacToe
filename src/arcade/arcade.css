@@ -201,7 +201,7 @@
   height: 50cqw;
   overflow: visible;
   filter: drop-shadow(0 0 3px rgba(77, 255, 122, 0.8)) drop-shadow(0 0 14px rgba(77, 255, 122, 0.35));
-  animation: arcade-spin 1s linear infinite;
+  animation: arcade-spin 1.5s linear infinite;
 }
 
 .arcade-name-field {
@@ -228,6 +228,47 @@
   border: 0;
   font-size: 16px;
   caret-color: transparent;
+}
+
+.arcade-code-slots {
+  display: flex;
+  gap: 0.3em;
+}
+
+.arcade-code-slots.is-shaking {
+  animation: arcade-shake 0.35s linear;
+}
+
+.arcade-code-slot {
+  width: 0.55em;
+  text-align: center;
+}
+
+.arcade-code-slot .arcade-cursor {
+  margin-left: 0;
+}
+
+.arcade-code-hint {
+  padding: 1cqw 2cqw;
+  border: 0;
+  background: none;
+  color: var(--crt-green-dim);
+  font-family: inherit;
+  font-size: 5.6cqw;
+  letter-spacing: 0.08em;
+  text-shadow: inherit;
+  cursor: pointer;
+}
+
+.arcade-code-hint:hover,
+.arcade-code-hint:focus-visible {
+  color: var(--crt-green);
+  outline: none;
+}
+
+.arcade-code-hint.is-shown {
+  color: #a6e3ff;
+  text-shadow: 0 0 6px rgba(96, 205, 255, 0.8);
 }
 
 .arcade-menu {
@@ -762,6 +803,18 @@
 @keyframes arcade-spin {
   to {
     transform: rotate(360deg);
+  }
+}
+
+@keyframes arcade-shake {
+  20%,
+  60% {
+    transform: translateX(-0.2em);
+  }
+
+  40%,
+  80% {
+    transform: translateX(0.2em);
   }
 }
 

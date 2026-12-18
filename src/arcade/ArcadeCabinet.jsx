@@ -2,8 +2,9 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import { ActionButtons, DPad, Joystick } from './Controls.jsx'
 import { GAMES } from './games/index.js'
 import { createInputHub, KEY_BINDINGS } from './input.js'
-import { BootScreen, GameOverScreen, MenuScreen, NameScreen } from './screens.jsx'
+import { BootScreen, CodeScreen, GameOverScreen, MenuScreen, NameScreen } from './screens.jsx'
 import { isMuted, setMuted, sfx, unlockAudio } from './sound.js'
+import { isUnlocked } from './unlock.js'
 
 function isTypingTarget(target) {
   return target instanceof HTMLElement &&
@@ -78,7 +79,12 @@ function ArcadeCabinet() {
     setActiveGameId(null)
   }
 
-  const finishBoot = useCallback(() => setPhase((current) => (current === 'boot' ? 'name' : current)), [])
+  const finishBoot = useCallback(() => {
+    const next = isUnlocked() ? 'name' : 'code'
+    setPhase((current) => (current === 'boot' ? next : current))
+  }, [])
+
+  const finishUnlock = useCallback(() => setPhase((current) => (current === 'code' ? 'name' : current)), [])
 
   const handleGameOver = useCallback((score, heading = '') => {
     if (!heading) sfx.gameOver()
@@ -112,6 +118,8 @@ function ArcadeCabinet() {
   let screen = null
   if (phase === 'boot') {
     screen = <BootScreen input={input} onDone={finishBoot} />
+  } else if (phase === 'code') {
+    screen = <CodeScreen input={input} onUnlock={finishUnlock} />
   } else if (phase === 'name') {
     screen = (
       <NameScreen
