@@ -35,8 +35,9 @@ rather than storing the raw IP. This is not a count of unique people: visitors
 sharing an IP may count as one, and visitors using VPNs or changing networks may
 count more than once.
 
-The Arcade page (**Blankeyy's Arcade**) is a retro cabinet: players press
-**Power On**, enter a name, then pick a game from the menu (2048, Astro Blaster,
+The Arcade page (**Blankeyy's Arcade**) is a retro cabinet: the screen stays dark
+until players press the **POWER** button under the controls, a spinning green sun
+loads the system, then players enter a name and pick a game from the menu (2048, Astro Blaster,
 Block Drop, Snake, Neon Racer, Paddle Duel, and Sudoku). After a game over, the
 score is saved to an Upstash Redis leaderboard through `/api/arcade-leaderboard`
 using the same `UPSTASH_REDIS_REST_URL` and `UPSTASH_REDIS_REST_TOKEN`. Names are

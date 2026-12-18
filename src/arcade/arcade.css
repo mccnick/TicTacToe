@@ -85,13 +85,11 @@
 }
 
 .arcade-screen::before {
-  background: repeating-linear-gradient(
-    to bottom,
-    rgba(0, 0, 0, 0.28) 0,
-    rgba(0, 0, 0, 0.28) 1px,
-    transparent 1px,
-    transparent 3px
-  );
+  /* Scanlines plus faint columns so the screen reads as a grid of phosphor pixels. */
+  background:
+    linear-gradient(rgba(0, 0, 0, 0.28) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 0, 0, 0.2) 1px, transparent 1px);
+  background-size: 3px 3px;
   animation: arcade-flicker 4s steps(2) infinite;
 }
 
@@ -100,8 +98,18 @@
   border-radius: inherit;
 }
 
+.arcade-screen:focus {
+  outline: none;
+}
+
 .arcade-phase-off {
-  background: #020302;
+  background:
+    linear-gradient(155deg, rgba(255, 255, 255, 0.05), transparent 45%),
+    #020302;
+}
+
+.arcade-phase-off::before {
+  display: none;
 }
 
 .arcade-screen-content {
@@ -183,47 +191,17 @@
   animation: arcade-blink 1s steps(1) infinite;
 }
 
-.arcade-power-on {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4em;
-  padding: 0.3em 0.9em;
-  border: 2px solid var(--crt-green);
-  border-radius: 0.2em;
-  background: transparent;
-  color: var(--crt-green);
-  font-family: inherit;
-  font-size: 10cqw;
-  letter-spacing: 0.08em;
-  text-shadow: inherit;
-  box-shadow: 0 0 10px rgba(77, 255, 122, 0.35), inset 0 0 10px rgba(77, 255, 122, 0.2);
-  cursor: pointer;
-  animation: arcade-pulse 1.6s ease-in-out infinite;
-}
-
-.arcade-power-on:hover,
-.arcade-power-on:focus-visible {
-  background: var(--crt-green);
-  color: #031007;
-  text-shadow: none;
-  outline: none;
-}
-
-.arcade-power-icon {
-  font-family: system-ui, sans-serif;
-  font-size: 0.8em;
-}
-
-.arcade-power-off .arcade-title-small {
-  color: var(--crt-green-faint);
-  text-shadow: none;
-}
-
 .arcade-boot {
-  display: flex;
-  flex-direction: column;
-  gap: 1.5cqw;
-  font-size: 6cqw;
+  gap: 8cqw;
+  letter-spacing: 0.12em;
+}
+
+.arcade-boot-sun {
+  width: 50cqw;
+  height: 50cqw;
+  overflow: visible;
+  filter: drop-shadow(0 0 3px rgba(77, 255, 122, 0.8)) drop-shadow(0 0 14px rgba(77, 255, 122, 0.35));
+  animation: arcade-spin 1s linear infinite;
 }
 
 .arcade-name-field {
@@ -763,6 +741,12 @@
   box-shadow: 0 0 8px var(--crt-green);
 }
 
+.arcade-power-button:not(.is-active) {
+  border-color: rgba(96, 205, 255, 0.55);
+  color: #e4e4e7;
+  animation: arcade-pulse 1.6s ease-in-out infinite;
+}
+
 @keyframes arcade-blink {
   50% {
     opacity: 0;
@@ -771,7 +755,13 @@
 
 @keyframes arcade-pulse {
   50% {
-    box-shadow: 0 0 22px rgba(77, 255, 122, 0.6), inset 0 0 14px rgba(77, 255, 122, 0.35);
+    box-shadow: 0 0 14px rgba(96, 205, 255, 0.55);
+  }
+}
+
+@keyframes arcade-spin {
+  to {
+    transform: rotate(360deg);
   }
 }
 

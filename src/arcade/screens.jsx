@@ -1,16 +1,10 @@
 import { useEffect, useRef, useState } from 'react'
+import sunImage from '../assets/sun.jpeg'
 import { NAME_MAX_LENGTH, NAME_PATTERN, sanitizeNameInput, submitScore } from './leaderboard.js'
 import { sfx } from './sound.js'
 
 const NAME_STORAGE_KEY = 'blankeyy-arcade-name'
-const BOOT_LINES = [
-  "BLANKEYY'S ARCADE SYSTEM V1.1",
-  '(C) BLANKEYY',
-  'MEMORY CHECK ........ OK',
-  'SOUND CHIP .......... OK',
-  'CONTROLS ............ OK',
-  'CREDITS ....... FREE PLAY',
-]
+const BOOT_DURATION_MS = 2500
 
 function useButtons(input, handlers) {
   const handlersRef = useRef(handlers)
@@ -28,40 +22,28 @@ function readStoredName() {
   }
 }
 
-export function PowerOffScreen({ onPowerOn }) {
-  return (
-    <div className="arcade-screen-center arcade-power-off">
-      <p className="arcade-title-small">BLANKEYY'S ARCADE</p>
-      <button type="button" className="arcade-power-on" onClick={onPowerOn}>
-        <span className="arcade-power-icon" aria-hidden="true">⏻</span>
-        POWER ON
-      </button>
-      <p className="arcade-dim">INSERT NO COIN · FREE PLAY</p>
-    </div>
-  )
-}
-
 export function BootScreen({ input, onDone }) {
-  const [visibleLines, setVisibleLines] = useState(0)
-
   useButtons(input, { a: onDone })
 
   useEffect(() => {
-    if (visibleLines > BOOT_LINES.length) {
-      onDone()
-      return undefined
-    }
-    const timeout = window.setTimeout(
-      () => setVisibleLines((count) => count + 1),
-      visibleLines === BOOT_LINES.length ? 700 : 260,
-    )
+    const timeout = window.setTimeout(onDone, BOOT_DURATION_MS)
     return () => window.clearTimeout(timeout)
-  }, [visibleLines, onDone])
+  }, [onDone])
 
   return (
-    <div className="arcade-boot">
-      {BOOT_LINES.slice(0, visibleLines).map((line) => <p key={line}>{line}</p>)}
+    <div className="arcade-screen-center arcade-boot" role="status">
+      <svg className="arcade-boot-sun" viewBox="0 0 100 100" aria-hidden="true">
+        <filter id="arcade-phosphor" colorInterpolationFilters="sRGB">
+          {/* Paint the sun CRT green (#4dff7a) and turn its black background transparent. */}
+          <feColorMatrix
+            type="matrix"
+            values="0 0 0 0 0.302  0 0 0 0 1  0 0 0 0 0.478  0.255 0.858 0.087 0 0"
+          />
+        </filter>
+        <image href={sunImage} width="100" height="100" filter="url(#arcade-phosphor)" />
+      </svg>
       <p>
+        LOADING
         <span className="arcade-cursor" aria-hidden="true" />
       </p>
     </div>

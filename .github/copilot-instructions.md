@@ -11,7 +11,8 @@ Any change touching the Arcade (`src/arcade/`, `src/pages/ArcadePage.jsx`, or
      OFFLINE" because Vite does not serve `/api`).
    - `npm run dev:fullstack` (Vercel CLI, needs `UPSTASH_REDIS_REST_URL` and
      `UPSTASH_REDIS_REST_TOKEN` in `.env.local`) when testing the leaderboard.
-3. Walk the full flow: **Power On** → boot → enter name → menu (scroll with
+3. Walk the full flow: dark screen → **POWER** button (below the controls) →
+   spinning-sun loading screen → enter name → menu (scroll with
    up/down, select with A/Enter) → play each game → game over → leaderboard
    → A to replay / B to return to the menu.
 4. Check every input method: keyboard (arrows/WASD, Enter/Space/Z = A,

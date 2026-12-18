@@ -1,8 +1,8 @@
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { ActionButtons, DPad, Joystick } from './Controls.jsx'
 import { GAMES } from './games/index.js'
 import { createInputHub, KEY_BINDINGS } from './input.js'
-import { BootScreen, GameOverScreen, MenuScreen, NameScreen, PowerOffScreen } from './screens.jsx'
+import { BootScreen, GameOverScreen, MenuScreen, NameScreen } from './screens.jsx'
 import { isMuted, setMuted, sfx, unlockAudio } from './sound.js'
 
 function isTypingTarget(target) {
@@ -20,6 +20,7 @@ function ArcadeCabinet() {
   const [finalHeading, setFinalHeading] = useState('')
   const [runId, setRunId] = useState(0)
   const [muted, setMutedState] = useState(isMuted)
+  const screenRef = useRef(null)
 
   const activeGame = GAMES.find((game) => game.id === activeGameId)
   const poweredOn = phase !== 'off'
@@ -67,6 +68,8 @@ function ArcadeCabinet() {
     unlockAudio()
     sfx.power()
     setPhase('boot')
+    // Leave the POWER button so Enter/Space reach the arcade instead of switching it straight off.
+    screenRef.current?.focus({ preventScroll: true })
   }
 
   function powerOff() {
@@ -106,10 +109,8 @@ function ArcadeCabinet() {
     setMutedState(!muted)
   }
 
-  let screen
-  if (phase === 'off') {
-    screen = <PowerOffScreen onPowerOn={powerOn} />
-  } else if (phase === 'boot') {
+  let screen = null
+  if (phase === 'boot') {
     screen = <BootScreen input={input} onDone={finishBoot} />
   } else if (phase === 'name') {
     screen = (
@@ -161,7 +162,7 @@ function ArcadeCabinet() {
       </div>
 
       <div className="arcade-bezel">
-        <div className={`arcade-screen arcade-phase-${phase}`}>
+        <div ref={screenRef} tabIndex={-1} className={`arcade-screen arcade-phase-${phase}`}>
           <div className="arcade-screen-content">{screen}</div>
         </div>
       </div>
@@ -175,7 +176,7 @@ function ArcadeCabinet() {
       <div className="arcade-panel-footer">
         <button
           type="button"
-          className={`arcade-small-button${poweredOn ? ' is-active' : ''}`}
+          className={`arcade-small-button arcade-power-button${poweredOn ? ' is-active' : ''}`}
           onClick={poweredOn ? powerOff : powerOn}
           aria-pressed={poweredOn}
         >
