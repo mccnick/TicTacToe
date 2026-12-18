@@ -130,7 +130,6 @@ function App() {
             <span className="status-dot" aria-hidden="true" />
             Live
           </NavLink>
-          <NavLink to="/" end onClick={navigateHome}>Home</NavLink>
           <NavLink to="/about" onClick={() => setMenuOpen(false)}>About</NavLink>
           <NavLink to="/socials" onClick={() => setMenuOpen(false)}>Socials</NavLink>
           <NavLink to="/spotify" onClick={() => setMenuOpen(false)}>Spotify</NavLink>
