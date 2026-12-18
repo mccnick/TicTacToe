@@ -17,6 +17,7 @@ function ArcadeCabinet() {
   const [menuIndex, setMenuIndex] = useState(0)
   const [activeGameId, setActiveGameId] = useState(null)
   const [finalScore, setFinalScore] = useState(0)
+  const [finalHeading, setFinalHeading] = useState('')
   const [runId, setRunId] = useState(0)
   const [muted, setMutedState] = useState(isMuted)
 
@@ -76,9 +77,10 @@ function ArcadeCabinet() {
 
   const finishBoot = useCallback(() => setPhase((current) => (current === 'boot' ? 'name' : current)), [])
 
-  const handleGameOver = useCallback((score) => {
-    sfx.gameOver()
+  const handleGameOver = useCallback((score, heading = '') => {
+    if (!heading) sfx.gameOver()
     setFinalScore(score)
+    setFinalHeading(heading)
     setPhase('gameover')
   }, [])
 
@@ -141,6 +143,7 @@ function ArcadeCabinet() {
         game={activeGame}
         playerName={playerName}
         score={finalScore}
+        heading={finalHeading}
         onReplay={() => startGame(activeGame.id)}
         onMenu={() => {
           sfx.back()
@@ -153,7 +156,7 @@ function ArcadeCabinet() {
   return (
     <div className={`arcade-cabinet${poweredOn ? ' is-on' : ''}`}>
       <div className="arcade-marquee">
-        <span>BLANKEYY</span>
+        <span>BLANKEYY'S</span>
         <span>ARCADE</span>
       </div>
 

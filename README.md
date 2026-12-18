@@ -35,13 +35,19 @@ rather than storing the raw IP. This is not a count of unique people: visitors
 sharing an IP may count as one, and visitors using VPNs or changing networks may
 count more than once.
 
-The Arcade page is a retro cabinet: players press **Power On**, enter a name,
-then pick a game from the menu (2048 and Astro Blaster). After a game over, the
+The Arcade page (**Blankeyy's Arcade**) is a retro cabinet: players press
+**Power On**, enter a name, then pick a game from the menu (2048, Astro Blaster,
+Block Drop, and Sudoku). After a game over, the
 score is saved to an Upstash Redis leaderboard through `/api/arcade-leaderboard`
 using the same `UPSTASH_REDIS_REST_URL` and `UPSTASH_REDIS_REST_TOKEN`. Names are
 case-insensitive, and submitting an existing name replaces its previous score.
 In Astro Blaster, six shots within two seconds trigger a 1.5-second cooldown,
-shown by a red ship tip and a `COOLDOWN` warning.
+shown by a red ship tip and a `COOLDOWN` warning. Every 20 seconds a level line
+descends; when it reaches the ship the level (and rock speed) goes up and a
+bonus is awarded. Block Drop is a falling-block line-clearing game (▲ rotate,
+▼ soft drop, A hard drop). Sudoku lets players pick Easy/Medium/Hard; puzzles come
+from the free [Dosuku API](https://sudoku-api.vercel.app/), with an offline
+generator as a fallback. Faster solves on harder levels score more.
 Scores are submitted by the browser, so they are not tamper-proof.
 
 The Inquiries form sends submissions to `blankeyy_tech@outlook.com` through

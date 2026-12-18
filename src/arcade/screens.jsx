@@ -4,7 +4,7 @@ import { sfx } from './sound.js'
 
 const NAME_STORAGE_KEY = 'blankeyy-arcade-name'
 const BOOT_LINES = [
-  'BLANKEYY ARCADE SYSTEM V1.0',
+  "BLANKEYY'S ARCADE SYSTEM V1.1",
   '(C) BLANKEYY',
   'MEMORY CHECK ........ OK',
   'SOUND CHIP .......... OK',
@@ -31,7 +31,7 @@ function readStoredName() {
 export function PowerOffScreen({ onPowerOn }) {
   return (
     <div className="arcade-screen-center arcade-power-off">
-      <p className="arcade-title-small">BLANKEYY ARCADE</p>
+      <p className="arcade-title-small">BLANKEYY'S ARCADE</p>
       <button type="button" className="arcade-power-on" onClick={onPowerOn}>
         <span className="arcade-power-icon" aria-hidden="true">⏻</span>
         POWER ON
@@ -167,7 +167,7 @@ export function MenuScreen({ input, games, playerName, selectedIndex, onSelectIn
 
   return (
     <div className="arcade-menu">
-      <h2 className="arcade-title">BLANKEYY<br />ARCADE</h2>
+      <h2 className="arcade-title">BLANKEYY'S<br />ARCADE</h2>
       <p className="arcade-dim">PLAYER: {playerName}</p>
       <ul ref={listRef} className="arcade-menu-list" role="listbox" aria-label="Select a game">
         {items.map((item, index) => (
@@ -194,7 +194,7 @@ export function MenuScreen({ input, games, playerName, selectedIndex, onSelectIn
   )
 }
 
-export function GameOverScreen({ input, game, playerName, score, onReplay, onMenu }) {
+export function GameOverScreen({ input, game, playerName, score, heading, onReplay, onMenu }) {
   const [leaderboard, setLeaderboard] = useState({ status: 'loading' })
   const [acceptingInput, setAcceptingInput] = useState(false)
 
@@ -220,7 +220,7 @@ export function GameOverScreen({ input, game, playerName, score, onReplay, onMen
 
   return (
     <div className="arcade-gameover">
-      <h2 className="arcade-title arcade-blink">GAME OVER</h2>
+      <h2 className="arcade-title arcade-blink">{heading || 'GAME OVER'}</h2>
       <p>{playerName} · {score.toLocaleString()} PTS</p>
       <h3 className="arcade-subtitle">{game.title} HIGH SCORES</h3>
       {leaderboard.status === 'loading' && <p className="arcade-dim">SAVING SCORE<span className="arcade-cursor" /></p>}

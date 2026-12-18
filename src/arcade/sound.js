@@ -109,6 +109,25 @@ export const sfx = {
     noise({ duration: 0.6, volume: 0.18 })
     tone({ frequency: 200, endFrequency: 40, duration: 0.6, type: 'sawtooth', volume: 0.06 })
   },
+  levelUp() {
+    ;[392, 523, 659, 784].forEach((frequency, index) => {
+      tone({ frequency, duration: 0.08, delay: index * 0.07, volume: 0.05 })
+    })
+  },
+  rotate() {
+    tone({ frequency: 760, duration: 0.04, volume: 0.035 })
+  },
+  lock() {
+    tone({ frequency: 180, endFrequency: 120, duration: 0.07, type: 'triangle', volume: 0.09 })
+  },
+  lineClear(lines = 1) {
+    for (let index = 0; index < lines; index += 1) {
+      tone({ frequency: 523 + index * 130, duration: 0.09, delay: index * 0.06, volume: 0.05 })
+    }
+  },
+  place() {
+    tone({ frequency: 880, duration: 0.05, type: 'triangle', volume: 0.06 })
+  },
   gameOver() {
     ;[392, 330, 262, 196].forEach((frequency, index) => {
       tone({ frequency, duration: 0.22, delay: index * 0.2, type: 'triangle', volume: 0.09 })

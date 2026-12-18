@@ -426,6 +426,129 @@
   font-size: 4.4cqw;
 }
 
+/* Block Drop */
+.arcade-canvas-game {
+  display: flex;
+  height: 100%;
+  flex-direction: column;
+  align-items: center;
+  margin: -3cqw;
+}
+
+.arcade-game-canvas {
+  display: block;
+  min-height: 0;
+  max-width: 100%;
+  flex: 1;
+  touch-action: none;
+}
+
+.blockdrop-canvas {
+  aspect-ratio: 246 / 320;
+}
+
+.arcade-canvas-game .arcade-hint {
+  padding-top: 1cqw;
+  font-size: 4.4cqw;
+}
+
+/* Sudoku */
+.sudoku-difficulty .arcade-menu-list {
+  width: 100%;
+  flex: 0 1 auto;
+}
+
+.sudoku {
+  display: flex;
+  height: 100%;
+  flex-direction: column;
+  align-items: center;
+  gap: 2cqw;
+}
+
+.sudoku .arcade-hud {
+  width: 100%;
+  font-size: 5.5cqw;
+}
+
+.sudoku-grid {
+  display: grid;
+  width: min(100%, 64cqh);
+  aspect-ratio: 1;
+  grid-template-columns: repeat(9, minmax(0, 1fr));
+  grid-template-rows: repeat(9, minmax(0, 1fr));
+  border: 2px solid var(--crt-green);
+  touch-action: none;
+}
+
+.sudoku-cell {
+  display: grid;
+  min-width: 0;
+  min-height: 0;
+  place-items: center;
+  border-right: 1px solid var(--crt-green-faint);
+  border-bottom: 1px solid var(--crt-green-faint);
+  color: #a6ffbe;
+  cursor: pointer;
+  font-size: 6cqw;
+  line-height: 1;
+}
+
+.sudoku-cell.is-given {
+  color: var(--crt-green);
+  text-shadow: 0 0 6px var(--crt-green);
+}
+
+.sudoku-cell.box-right {
+  border-right: 2px solid var(--crt-green-dim);
+}
+
+.sudoku-cell.box-bottom {
+  border-bottom: 2px solid var(--crt-green-dim);
+}
+
+.sudoku-cell.is-same {
+  background: rgba(77, 255, 122, 0.1);
+}
+
+.sudoku-cell.is-cursor {
+  background: rgba(77, 255, 122, 0.3);
+  outline: 1px solid var(--crt-green);
+  outline-offset: -2px;
+}
+
+.sudoku-cell.is-conflict {
+  color: #ff5656;
+  text-shadow: 0 0 6px rgba(255, 86, 86, 0.7);
+}
+
+.sudoku-pad {
+  display: grid;
+  width: min(100%, 64cqh);
+  grid-template-columns: repeat(10, minmax(0, 1fr));
+  gap: 1cqw;
+}
+
+.sudoku-pad-button {
+  padding: 1cqw 0;
+  border: 1px solid var(--crt-green-dim);
+  background: transparent;
+  color: var(--crt-green);
+  cursor: pointer;
+  font: inherit;
+  font-size: 5.5cqw;
+  line-height: 1;
+  touch-action: manipulation;
+}
+
+.sudoku-pad-button:active {
+  background: rgba(77, 255, 122, 0.25);
+}
+
+.sudoku .arcade-hint {
+  font-size: 4cqw;
+}
+
 /* Control panel */
 .arcade-panel {
   display: grid;

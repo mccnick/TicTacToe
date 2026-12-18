@@ -17,7 +17,8 @@ Any change touching the Arcade (`src/arcade/`, `src/pages/ArcadePage.jsx`, or
 4. Check every input method: keyboard (arrows/WASD, Enter/Space/Z = A,
    Esc/Backspace/X = B), on-screen D-pad, joystick, and A/B buttons.
 5. Check mobile: use a narrow viewport/device emulation and confirm 2048 swipes,
-   Astro Blaster touch-to-steer, and that the page does not scroll while playing.
+   Astro Blaster touch-to-steer, Block Drop tap/drag/swipe, the Sudoku number
+   pad, and that the page does not scroll while playing.
 6. Confirm sound effects play (no music) and the SOUND toggle mutes them.
 
 ## Arcade conventions
@@ -26,7 +27,12 @@ Any change touching the Arcade (`src/arcade/`, `src/pages/ArcadePage.jsx`, or
   `src/arcade/games/index.js`. A game receives `{ input, onGameOver }`: subscribe
   to `input.subscribe(button => ...)` for presses (`up`, `down`, `left`,
   `right`, `a`, `b`) and read `input.isHeld(button)` / `input.horizontal()` for
-  continuous movement. Call `onGameOver(score)` exactly once.
+  continuous movement. Call `onGameOver(score)` exactly once (optionally
+  `onGameOver(score, heading)` to replace the `GAME OVER` heading, e.g.
+  `PUZZLE SOLVED`).
+- Sudoku puzzles come from the Dosuku API (`src/arcade/games/sudokuPuzzles.js`),
+  which ignores the requested difficulty, so blanks are adjusted to match the
+  chosen level; keep the offline generator fallback working.
 - Every new game id must also be added to `GAMES` in `api/arcade-leaderboard.js`.
 - Leaderboards are Upstash Redis sorted sets keyed `arcade:leaderboard:<game>`;
   submitting a name that already exists overwrites its previous score.

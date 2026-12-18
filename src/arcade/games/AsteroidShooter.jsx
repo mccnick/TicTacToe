@@ -13,6 +13,10 @@ const OVERHEAT_WINDOW = 2
 const OVERHEAT_DURATION = 1.5
 const START_LIVES = 3
 const INVULNERABLE_SECONDS = 2
+const LEVEL_DURATION = 20
+const LEVEL_LINE_SPEED = 55
+const LEVEL_BONUS = 250
+const LEVEL_BANNER_SECONDS = 1.8
 const GREEN = '#4dff7a'
 const RED = '#ff5656'
 const ROCK_TYPES = {
@@ -59,6 +63,11 @@ function createGame() {
     nextShotAt: 0,
     recentShots: [],
     invulnerable: 1,
+    level: 1,
+    levelTimer: LEVEL_DURATION,
+    levelLine: null,
+    levelBanner: LEVEL_BANNER_SECONDS,
+    levelBonus: 0,
     deadTimer: null,
     pointer: null,
   }
@@ -159,7 +168,7 @@ function AsteroidShooter({ input, onGameOver }) {
 
     function update(dt) {
       game.elapsed += dt
-      const difficulty = Math.min(game.elapsed / 30, 4)
+      const difficulty = Math.min((game.level - 1) * 0.6, 5)
 
       for (const star of game.stars) {
         star.y += star.speed * dt
@@ -180,6 +189,23 @@ function AsteroidShooter({ input, onGameOver }) {
 
         if (input.isHeld('a') || game.pointer !== null) fire()
         game.invulnerable = Math.max(0, game.invulnerable - dt)
+
+        game.levelBanner = Math.max(0, game.levelBanner - dt)
+        if (game.levelLine) {
+          game.levelLine.y += LEVEL_LINE_SPEED * dt
+          if (game.levelLine.y >= SHIP_Y) {
+            game.level = game.levelLine.level
+            game.levelBonus = LEVEL_BONUS * (game.level - 1)
+            game.score += game.levelBonus
+            game.levelLine = null
+            game.levelTimer = LEVEL_DURATION
+            game.levelBanner = LEVEL_BANNER_SECONDS
+            sfx.levelUp()
+          }
+        } else {
+          game.levelTimer -= dt
+          if (game.levelTimer <= 0) game.levelLine = { y: 0, level: game.level + 1 }
+        }
       } else {
         game.deadTimer -= dt
       }
@@ -287,6 +313,24 @@ function AsteroidShooter({ input, onGameOver }) {
 
       for (const bullet of game.bullets) context.fillRect(bullet.x - 1, bullet.y - 5, 2, 8)
 
+      if (game.levelLine) {
+        const { y, level } = game.levelLine
+        context.save()
+        context.setLineDash([6, 5])
+        context.beginPath()
+        context.moveTo(0, y)
+        context.lineTo(WIDTH, y)
+        context.stroke()
+        context.restore()
+        context.save()
+        context.shadowBlur = 0
+        context.font = '14px VT323, monospace'
+        context.textAlign = 'center'
+        context.textBaseline = 'bottom'
+        context.fillText(`LEVEL ${level}`, WIDTH / 2, y - 3)
+        context.restore()
+      }
+
       for (const particle of game.particles) {
         context.globalAlpha = Math.max(particle.life, 0)
         context.fillRect(particle.x, particle.y, 2, 2)
@@ -301,6 +345,18 @@ function AsteroidShooter({ input, onGameOver }) {
       context.font = '18px VT323, monospace'
       context.textBaseline = 'top'
       context.fillText(`SCORE ${String(game.score).padStart(6, '0')}`, 8, 6)
+      context.fillText(`LEVEL ${game.level}`, 8, 24)
+      if (game.levelBanner > 0 && game.deadTimer === null && Math.floor(game.levelBanner * 6) % 2 === 0) {
+        context.save()
+        context.textAlign = 'center'
+        context.font = '32px VT323, monospace'
+        context.fillText(`LEVEL ${game.level}`, WIDTH / 2, HEIGHT / 2 - 28)
+        if (game.levelBonus) {
+          context.font = '18px VT323, monospace'
+          context.fillText(`BONUS +${game.levelBonus}`, WIDTH / 2, HEIGHT / 2 + 8)
+        }
+        context.restore()
+      }
       for (let life = 0; life < game.lives; life += 1) {
         drawShip(context, WIDTH - 14 - life * 18, 16, 0.6)
       }
