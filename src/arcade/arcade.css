@@ -3,7 +3,7 @@
   --crt-green-dim: rgba(77, 255, 122, 0.55);
   --crt-green-faint: rgba(77, 255, 122, 0.14);
   --crt-bg: #020b04;
-  --cabinet-accent: #8b5cf6;
+  --cabinet-accent: #60cdff;
   display: grid;
   width: 100%;
   place-items: center;
@@ -16,13 +16,13 @@
   flex-direction: column;
   gap: 0.85rem;
   padding: 0.9rem 0.9rem 1rem;
-  border: 1px solid rgba(139, 92, 246, 0.45);
+  border: 1px solid rgba(96, 205, 255, 0.45);
   border-radius: 1.1rem 1.1rem 0.8rem 0.8rem;
   background:
-    linear-gradient(180deg, rgba(139, 92, 246, 0.12), transparent 30%),
-    linear-gradient(160deg, #141018, #08070a 60%);
+    linear-gradient(180deg, rgba(96, 205, 255, 0.12), transparent 30%),
+    linear-gradient(160deg, #10151a, #08070a 60%);
   box-shadow:
-    0 0 40px rgba(139, 92, 246, 0.18),
+    0 0 40px rgba(96, 205, 255, 0.18),
     inset 0 1px 0 rgba(255, 255, 255, 0.08);
   font-family: VT323, Menlo, Consolas, monospace;
   user-select: none;
@@ -50,8 +50,8 @@
 }
 
 .arcade-marquee span:last-child {
-  color: #c4b5fd;
-  text-shadow: 0 0 8px rgba(139, 92, 246, 0.8);
+  color: #a6e3ff;
+  text-shadow: 0 0 8px rgba(96, 205, 255, 0.8);
 }
 
 .arcade-bezel {
@@ -149,10 +149,10 @@
 
 .arcade-subtitle {
   margin-top: 4cqw !important;
-  color: #c4b5fd;
+  color: #a6e3ff;
   font-size: 6.5cqw;
   text-align: center;
-  text-shadow: 0 0 6px rgba(139, 92, 246, 0.8);
+  text-shadow: 0 0 6px rgba(96, 205, 255, 0.8);
 }
 
 .arcade-dim {
@@ -428,7 +428,7 @@
   gap: 0.5rem;
   padding: 0.85rem 0.6rem;
   border-radius: 0.8rem;
-  background: linear-gradient(180deg, #19161f, #0c0b0f);
+  background: linear-gradient(180deg, #151a1f, #0c0b0f);
   box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.8);
   touch-action: none;
 }
@@ -496,9 +496,10 @@
 }
 
 .arcade-dpad-center {
+  position: relative;
+  z-index: 1;
   grid-area: 2 / 2;
   background: #2a2a31;
-  box-shadow: 0 3px 0 #0b0b0d;
 }
 
 .arcade-joystick {
@@ -532,8 +533,8 @@
   width: 40px;
   height: 40px;
   border-radius: 50%;
-  background: radial-gradient(circle at 35% 30%, #e9d5ff, var(--cabinet-accent) 45%, #4c1d95);
-  box-shadow: 0 6px 10px rgba(0, 0, 0, 0.7), 0 0 14px rgba(139, 92, 246, 0.45);
+  background: radial-gradient(circle at 35% 30%, #e0f6ff, var(--cabinet-accent) 45%, #0b5a80);
+  box-shadow: 0 6px 10px rgba(0, 0, 0, 0.7), 0 0 14px rgba(96, 205, 255, 0.45);
   transition: transform 140ms ease-out;
 }
 
@@ -577,8 +578,8 @@
 }
 
 .arcade-action-b {
-  background: radial-gradient(circle at 35% 30%, #d8b4fe, #7c3aed 60%);
-  color: #2e1065;
+  background: radial-gradient(circle at 35% 30%, #c2eeff, #60cdff 60%);
+  color: #06283a;
 }
 
 .arcade-dpad-button:disabled,
