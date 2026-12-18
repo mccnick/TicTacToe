@@ -1,8 +1,8 @@
 import { useEffect, useRef } from 'react'
-import { lyricLines } from './homeLyricLines.js'
+import { getHomeLyricLines } from './homeLyricLines.js'
 import './WaveVortex.css'
 
-const lyricRows = lyricLines
+const lyricRows = getHomeLyricLines()
 
 function createRowStream(line, columnCount) {
   const cycle = line ? `${line}   ` : ' '

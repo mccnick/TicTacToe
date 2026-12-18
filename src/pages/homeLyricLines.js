@@ -85,3 +85,7 @@ export const lyricLines = [
   'Y0U 5P71T 50 C7053 T0 TH3 5UN ',
   '80D135 TR4N5F0RM 0TH3R5 TH3YR3 D0N3 ',
 ]
+
+export function getHomeLyricLines() {
+  return lyricLines.map((line) => line.endsWith(' ') ? line.slice(0, -1) : line)
+}
