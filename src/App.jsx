@@ -3,6 +3,7 @@ import { NavLink, Navigate, Route, Routes, useLocation } from 'react-router-dom'
 import './App.css'
 import AboutPage from './pages/AboutPage.jsx'
 // import HobbiesPage from './pages/HobbiesPage.jsx'
+import ArcadePage from './pages/ArcadePage.jsx'
 import HomePage from './pages/HomePage.jsx'
 import InquiriesPage from './pages/InquiriesPage.jsx'
 import LivePage from './pages/LivePage.jsx'
@@ -12,6 +13,7 @@ import SpotifyPage from './pages/SpotifyPage.jsx'
 import sunImage from './assets/sun.jpeg'
 
 const pageTitles = {
+  '/arcade': 'a r c a d e',
   '/about': 'a b o u t',
   '/socials': 's o c i a l s',
   '/live': 'l i v e',
@@ -130,6 +132,7 @@ function App() {
             <span className="status-dot" aria-hidden="true" />
             Live
           </NavLink>
+          <NavLink to="/arcade" onClick={() => setMenuOpen(false)}>Arcade</NavLink>
           <NavLink to="/about" onClick={() => setMenuOpen(false)}>About</NavLink>
           <NavLink to="/socials" onClick={() => setMenuOpen(false)}>Socials</NavLink>
           <NavLink to="/spotify" onClick={() => setMenuOpen(false)}>Spotify</NavLink>
@@ -141,6 +144,7 @@ function App() {
       <main className="page-content">
         <Routes>
           <Route path="/" element={<HomePage key={homeAnimationKey} />} />
+          <Route path="/arcade" element={<ArcadePage />} />
           <Route path="/about" element={<AboutPage />} />
           <Route path="/socials" element={<SocialsPage />} />
           <Route path="/spotify" element={<SpotifyPage />} />
