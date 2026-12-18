@@ -132,10 +132,10 @@ function App() {
             <span className="status-dot" aria-hidden="true" />
             Live
           </NavLink>
-          <NavLink to="/arcade" onClick={() => setMenuOpen(false)}>Arcade</NavLink>
           <NavLink to="/about" onClick={() => setMenuOpen(false)}>About</NavLink>
           <NavLink to="/socials" onClick={() => setMenuOpen(false)}>Socials</NavLink>
           <NavLink to="/spotify" onClick={() => setMenuOpen(false)}>Spotify</NavLink>
+          <NavLink to="/arcade" onClick={() => setMenuOpen(false)}>Arcade</NavLink>
           {/* <NavLink to="/hobbies" onClick={() => setMenuOpen(false)}>Hobbies</NavLink> */}
           <NavLink to="/inquiries" onClick={() => setMenuOpen(false)}>Inquiries</NavLink>
         </nav>
