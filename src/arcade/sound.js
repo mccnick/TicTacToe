@@ -129,12 +129,21 @@ export const sfx = {
     tone({ frequency: 880, duration: 0.05, type: 'triangle', volume: 0.06 })
   },
   eat() {
-    tone({ frequency: 620, endFrequency: 900, duration: 0.06, volume: 0.05 })
+    tone({ frequency: 520, endFrequency: 1040, duration: 0.09, volume: 0.08 })
+    tone({ frequency: 1040, duration: 0.05, delay: 0.08, type: 'triangle', volume: 0.07 })
   },
   golden() {
-    ;[784, 988, 1319].forEach((frequency, index) => {
-      tone({ frequency, duration: 0.07, delay: index * 0.05, volume: 0.05 })
+    ;[784, 988, 1175, 1568].forEach((frequency, index) => {
+      tone({ frequency, duration: 0.1, delay: index * 0.06, volume: 0.08 })
     })
+    tone({ frequency: 2093, duration: 0.25, delay: 0.24, type: 'triangle', volume: 0.07 })
+  },
+  goldenSpawn() {
+    tone({ frequency: 1568, duration: 0.06, type: 'triangle', volume: 0.06 })
+    tone({ frequency: 2093, duration: 0.09, delay: 0.07, type: 'triangle', volume: 0.06 })
+  },
+  goldenGone() {
+    tone({ frequency: 700, endFrequency: 350, duration: 0.18, type: 'triangle', volume: 0.06 })
   },
   paddle() {
     tone({ frequency: 480, duration: 0.05, volume: 0.06 })

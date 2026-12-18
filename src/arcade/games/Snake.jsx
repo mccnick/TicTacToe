@@ -92,15 +92,20 @@ function Snake({ input, onGameOver }) {
       else game.grow -= 1
 
       if (game.food && next.x === game.food.x && next.y === game.food.y) {
+        const previousLevel = level()
         game.eaten += 1
-        game.score += 10 * level()
+        game.score += 10 * previousLevel
         game.grow += 1
         game.food = null
-        sfx.eat()
+        if (level() > previousLevel) sfx.levelUp()
+        else sfx.eat()
         game.food = freeCell()
         if (!game.golden && Math.random() < GOLDEN_CHANCE) {
           const cell = freeCell()
-          if (cell) game.golden = { ...cell, timer: GOLDEN_SECONDS }
+          if (cell) {
+            game.golden = { ...cell, timer: GOLDEN_SECONDS }
+            sfx.goldenSpawn()
+          }
         }
       } else if (game.golden && next.x === game.golden.x && next.y === game.golden.y) {
         game.score += 50 * level()
@@ -150,7 +155,10 @@ function Snake({ input, onGameOver }) {
       }
       if (game.golden) {
         game.golden.timer -= dt
-        if (game.golden.timer <= 0) game.golden = null
+        if (game.golden.timer <= 0) {
+          game.golden = null
+          sfx.goldenGone()
+        }
       }
       const interval = Math.max(MIN_INTERVAL, START_INTERVAL - game.eaten * SPEED_STEP)
       game.stepTimer += dt
