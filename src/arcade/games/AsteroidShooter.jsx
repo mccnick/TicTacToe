@@ -7,10 +7,14 @@ const SHIP_Y = HEIGHT - 34
 const SHIP_RADIUS = 10
 const SHIP_SPEED = 230
 const BULLET_SPEED = 440
-const FIRE_COOLDOWN = 0.2
+const SHOT_INTERVAL = 0.2
+const OVERHEAT_SHOTS = 6
+const OVERHEAT_WINDOW = 2
+const OVERHEAT_DURATION = 1.5
 const START_LIVES = 3
 const INVULNERABLE_SECONDS = 2
 const GREEN = '#4dff7a'
+const RED = '#ff5656'
 const ROCK_TYPES = {
   large: { radius: 26, points: 20, splitInto: 'medium' },
   medium: { radius: 16, points: 50, splitInto: 'small' },
@@ -52,7 +56,8 @@ function createGame() {
     lives: START_LIVES,
     elapsed: 0,
     spawnTimer: 0.6,
-    fireTimer: 0,
+    nextShotAt: 0,
+    recentShots: [],
     invulnerable: 1,
     deadTimer: null,
     pointer: null,
@@ -73,7 +78,7 @@ function burst(game, x, y, count, speed) {
   }
 }
 
-function drawShip(context, x, y, scale = 1) {
+function drawShip(context, x, y, scale = 1, overheated = false) {
   context.beginPath()
   context.moveTo(x, y - 12 * scale)
   context.lineTo(x + 10 * scale, y + 9 * scale)
@@ -82,6 +87,18 @@ function drawShip(context, x, y, scale = 1) {
   context.lineTo(x - 10 * scale, y + 9 * scale)
   context.closePath()
   context.stroke()
+
+  if (overheated) {
+    context.save()
+    context.strokeStyle = RED
+    context.shadowColor = RED
+    context.beginPath()
+    context.moveTo(x - 4 * scale, y - 3.6 * scale)
+    context.lineTo(x, y - 12 * scale)
+    context.lineTo(x + 4 * scale, y - 3.6 * scale)
+    context.stroke()
+    context.restore()
+  }
 }
 
 function AsteroidShooter({ input, onGameOver }) {
@@ -99,12 +116,21 @@ function AsteroidShooter({ input, onGameOver }) {
     let frame = 0
     let lastTime = performance.now()
     let finished = false
+    let overheatedUntil = 0
 
     function fire() {
-      if (game.deadTimer !== null || game.fireTimer > 0) return
-      game.fireTimer = FIRE_COOLDOWN
+      const { elapsed } = game
+      if (game.deadTimer !== null || elapsed < game.nextShotAt || elapsed < overheatedUntil) return
+      game.nextShotAt = elapsed + SHOT_INTERVAL
       game.bullets.push({ x: game.shipX, y: SHIP_Y - 12 })
       sfx.shoot()
+
+      game.recentShots = game.recentShots.filter((shotAt) => elapsed - shotAt <= OVERHEAT_WINDOW)
+      game.recentShots.push(elapsed)
+      if (game.recentShots.length === OVERHEAT_SHOTS) {
+        overheatedUntil = elapsed + OVERHEAT_DURATION
+        game.recentShots.length = 0
+      }
     }
 
     const unsubscribe = input.subscribe((button) => {
@@ -152,7 +178,6 @@ function AsteroidShooter({ input, onGameOver }) {
         }
         game.shipX = Math.max(14, Math.min(WIDTH - 14, game.shipX))
 
-        game.fireTimer = Math.max(0, game.fireTimer - dt)
         if (input.isHeld('a') || game.pointer !== null) fire()
         game.invulnerable = Math.max(0, game.invulnerable - dt)
       } else {
@@ -269,7 +294,8 @@ function AsteroidShooter({ input, onGameOver }) {
       context.globalAlpha = 1
 
       const blinking = game.invulnerable > 0 && Math.floor(game.invulnerable * 10) % 2 === 0
-      if (game.deadTimer === null && !blinking) drawShip(context, game.shipX, SHIP_Y)
+      const overheated = game.deadTimer === null && game.elapsed < overheatedUntil
+      if (game.deadTimer === null && !blinking) drawShip(context, game.shipX, SHIP_Y, 1, overheated)
 
       context.shadowBlur = 0
       context.font = '18px VT323, monospace'
@@ -277,6 +303,13 @@ function AsteroidShooter({ input, onGameOver }) {
       context.fillText(`SCORE ${String(game.score).padStart(6, '0')}`, 8, 6)
       for (let life = 0; life < game.lives; life += 1) {
         drawShip(context, WIDTH - 14 - life * 18, 16, 0.6)
+      }
+      if (overheated) {
+        context.save()
+        context.fillStyle = RED
+        context.textAlign = 'center'
+        context.fillText('COOLDOWN', WIDTH / 2, HEIGHT - 21)
+        context.restore()
       }
     }
 

@@ -40,6 +40,8 @@ then pick a game from the menu (2048 and Astro Blaster). After a game over, the
 score is saved to an Upstash Redis leaderboard through `/api/arcade-leaderboard`
 using the same `UPSTASH_REDIS_REST_URL` and `UPSTASH_REDIS_REST_TOKEN`. Names are
 case-insensitive, and submitting an existing name replaces its previous score.
+In Astro Blaster, six shots within two seconds trigger a 1.5-second cooldown,
+shown by a red ship tip and a `COOLDOWN` warning.
 Scores are submitted by the browser, so they are not tamper-proof.
 
 The Inquiries form sends submissions to `blankeyy_tech@outlook.com` through
