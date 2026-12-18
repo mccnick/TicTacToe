@@ -158,10 +158,11 @@ export function MenuScreen({ input, games, playerName, selectedIndex, onSelectIn
     const list = listRef.current
     const selected = list?.children[selectedIndex]
     if (!selected) return
-    if (selected.offsetTop < list.scrollTop) {
-      list.scrollTop = selected.offsetTop
-    } else if (selected.offsetTop + selected.offsetHeight > list.scrollTop + list.clientHeight) {
-      list.scrollTop = selected.offsetTop + selected.offsetHeight - list.clientHeight
+    const top = selected.getBoundingClientRect().top - list.getBoundingClientRect().top + list.scrollTop
+    if (top < list.scrollTop) {
+      list.scrollTop = top
+    } else if (top + selected.offsetHeight > list.scrollTop + list.clientHeight) {
+      list.scrollTop = top + selected.offsetHeight - list.clientHeight
     }
   }, [selectedIndex])
 
@@ -182,10 +183,7 @@ export function MenuScreen({ input, games, playerName, selectedIndex, onSelectIn
             }}
           >
             <span className="arcade-menu-pointer" aria-hidden="true">{index === selectedIndex ? '▶' : ' '}</span>
-            <span>
-              {item.title}
-              {item.blurb && <small>{item.blurb}</small>}
-            </span>
+            <span>{item.title}</span>
           </li>
         ))}
       </ul>

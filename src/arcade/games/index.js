@@ -8,11 +8,11 @@ import Sudoku from './Sudoku.jsx'
 
 // Add new games here; `id` must also be allowed in api/arcade-leaderboard.js.
 export const GAMES = [
-  { id: '2048', title: '2048', blurb: 'SLIDE + MERGE TILES', component: Game2048 },
-  { id: 'asteroids', title: 'ASTRO BLASTER', blurb: 'SHOOT THE FALLING ROCKS', component: AsteroidShooter },
-  { id: 'blockdrop', title: 'BLOCK DROP', blurb: 'STACK + CLEAR LINES', component: BlockDrop },
-  { id: 'snake', title: 'SNAKE', blurb: 'EAT · GROW · GO FOR GOLD', component: Snake },
-  { id: 'neonracer', title: 'NEON RACER', blurb: 'DODGE TRAFFIC · HOLD A BOOST', component: NeonRacer },
-  { id: 'paddleduel', title: 'PADDLE DUEL', blurb: 'BEAT THE CPU', component: PaddleDuel },
-  { id: 'sudoku', title: 'SUDOKU', blurb: 'EASY · MEDIUM · HARD', component: Sudoku },
+  { id: '2048', title: '2048', component: Game2048 },
+  { id: 'asteroids', title: 'ASTRO BLASTER', component: AsteroidShooter },
+  { id: 'blockdrop', title: 'BLOCK DROP', component: BlockDrop },
+  { id: 'snake', title: 'SNAKE', component: Snake },
+  { id: 'neonracer', title: 'NEON RACER', component: NeonRacer },
+  { id: 'paddleduel', title: 'PADDLE DUEL', component: PaddleDuel },
+  { id: 'sudoku', title: 'SUDOKU', component: Sudoku },
 ]

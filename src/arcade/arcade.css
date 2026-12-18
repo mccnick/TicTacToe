@@ -279,12 +279,6 @@
   cursor: pointer;
 }
 
-.arcade-menu-list li small {
-  display: block;
-  color: var(--crt-green-dim);
-  font-size: 0.6em;
-}
-
 .arcade-menu-list li.is-selected {
   background: var(--crt-green-faint);
 }
@@ -464,6 +458,12 @@
 .sudoku-difficulty .arcade-menu-list {
   width: 100%;
   flex: 0 1 auto;
+}
+
+.sudoku-difficulty .arcade-menu-list li small {
+  display: block;
+  color: var(--crt-green-dim);
+  font-size: 0.6em;
 }
 
 .sudoku {
