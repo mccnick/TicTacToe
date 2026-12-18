@@ -17,8 +17,8 @@ Any change touching the Arcade (`src/arcade/`, `src/pages/ArcadePage.jsx`, or
 4. Check every input method: keyboard (arrows/WASD, Enter/Space/Z = A,
    Esc/Backspace/X = B), on-screen D-pad, joystick, and A/B buttons.
 5. Check mobile: use a narrow viewport/device emulation and confirm 2048 swipes,
-   Astro Blaster touch-to-steer, Block Drop tap/drag/swipe, the Sudoku number
-   pad, and that the page does not scroll while playing.
+   Astro Blaster touch-to-steer, Block Drop tap/drag/swipe, Snake swipes,
+   Neon Racer/Paddle Duel drag-to-steer, the Sudoku number pad, and that the page does not scroll while playing.
 6. Confirm sound effects play (no music) and the SOUND toggle mutes them.
 
 ## Arcade conventions
@@ -33,6 +33,9 @@ Any change touching the Arcade (`src/arcade/`, `src/pages/ArcadePage.jsx`, or
 - Sudoku puzzles come from the Dosuku API (`src/arcade/games/sudokuPuzzles.js`),
   which ignores the requested difficulty, so blanks are adjusted to match the
   chosen level; keep the offline generator fallback working.
+- Canvas games share helpers in `src/arcade/games/canvasKit.js` (`setupCanvas`,
+  `startLoop`, `toCanvasPoint`, `drawBanner`) and use a 256x320 canvas with
+  the `arcade-game-canvas arcade-canvas-portrait` classes.
 - Every new game id must also be added to `GAMES` in `api/arcade-leaderboard.js`.
 - Leaderboards are Upstash Redis sorted sets keyed `arcade:leaderboard:<game>`;
   submitting a name that already exists overwrites its previous score.

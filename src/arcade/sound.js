@@ -128,6 +128,33 @@ export const sfx = {
   place() {
     tone({ frequency: 880, duration: 0.05, type: 'triangle', volume: 0.06 })
   },
+  eat() {
+    tone({ frequency: 620, endFrequency: 900, duration: 0.06, volume: 0.05 })
+  },
+  golden() {
+    ;[784, 988, 1319].forEach((frequency, index) => {
+      tone({ frequency, duration: 0.07, delay: index * 0.05, volume: 0.05 })
+    })
+  },
+  paddle() {
+    tone({ frequency: 480, duration: 0.05, volume: 0.06 })
+  },
+  wall() {
+    tone({ frequency: 240, duration: 0.04, volume: 0.05 })
+  },
+  point(won = true) {
+    tone({ frequency: won ? 660 : 200, endFrequency: won ? 990 : 120, duration: 0.2, volume: 0.06 })
+  },
+  pickup() {
+    tone({ frequency: 520, endFrequency: 1040, duration: 0.12, type: 'triangle', volume: 0.08 })
+  },
+  nearMiss() {
+    tone({ frequency: 1100, endFrequency: 1500, duration: 0.08, volume: 0.035 })
+  },
+  shield() {
+    noise({ duration: 0.2, volume: 0.08 })
+    tone({ frequency: 300, endFrequency: 600, duration: 0.2, type: 'triangle', volume: 0.07 })
+  },
   gameOver() {
     ;[392, 330, 262, 196].forEach((frequency, index) => {
       tone({ frequency, duration: 0.22, delay: index * 0.2, type: 'triangle', volume: 0.09 })

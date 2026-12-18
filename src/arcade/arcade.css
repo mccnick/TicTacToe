@@ -447,6 +447,14 @@
   aspect-ratio: 246 / 320;
 }
 
+.arcade-canvas-portrait {
+  aspect-ratio: 256 / 320;
+}
+
+.arcade-hint-gold {
+  color: #ffd84d;
+}
+
 .arcade-canvas-game .arcade-hint {
   padding-top: 1cqw;
   font-size: 4.4cqw;

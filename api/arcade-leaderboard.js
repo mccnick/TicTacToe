@@ -1,4 +1,4 @@
-const GAMES = new Set(['2048', 'asteroids', 'blockdrop', 'sudoku'])
+const GAMES = new Set(['2048', 'asteroids', 'blockdrop', 'sudoku', 'snake', 'neonracer', 'paddleduel'])
 const LEADERBOARD_SIZE = 10
 const MAX_SCORE = 100_000_000
 const NAME_PATTERN = /^[A-Z0-9_-](?:[A-Z0-9 _-]{0,10}[A-Z0-9_-])?$/

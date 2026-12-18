@@ -37,7 +37,7 @@ count more than once.
 
 The Arcade page (**Blankeyy's Arcade**) is a retro cabinet: players press
 **Power On**, enter a name, then pick a game from the menu (2048, Astro Blaster,
-Block Drop, and Sudoku). After a game over, the
+Block Drop, Snake, Neon Racer, Paddle Duel, and Sudoku). After a game over, the
 score is saved to an Upstash Redis leaderboard through `/api/arcade-leaderboard`
 using the same `UPSTASH_REDIS_REST_URL` and `UPSTASH_REDIS_REST_TOKEN`. Names are
 case-insensitive, and submitting an existing name replaces its previous score.
@@ -48,6 +48,10 @@ bonus is awarded. Block Drop is a falling-block line-clearing game (▲ rotate,
 ▼ soft drop, A hard drop). Sudoku lets players pick Easy/Medium/Hard; puzzles come
 from the free [Dosuku API](https://sudoku-api.vercel.app/), with an offline
 generator as a fallback. Faster solves on harder levels score more.
+Snake speeds up as it grows, and rare golden food is worth bonus points. Neon
+Racer is an endless top-down highway: dodge traffic, grab fuel, Shield, and x2
+pickups, earn near-miss bonuses, and hold A to boost (it burns fuel faster).
+Paddle Duel is first-to-7 against the CPU; winning adds a bonus.
 Scores are submitted by the browser, so they are not tamper-proof.
 
 The Inquiries form sends submissions to `blankeyy_tech@outlook.com` through
