@@ -3,6 +3,7 @@ export const DIRECTIONS = ['up', 'down', 'left', 'right']
 // Shared input state for the keyboard, D-pad, joystick and action buttons.
 export function createInputHub() {
   const listeners = new Set()
+  const heldListeners = new Set()
   const heldBySource = new Map()
   const axis = { x: 0, y: 0 }
 
@@ -13,12 +14,20 @@ export function createInputHub() {
     return false
   }
 
+  function notifyHeldChange() {
+    Array.from(heldListeners).forEach((listener) => listener())
+  }
+
   return {
     axis,
     isHeld,
     subscribe(listener) {
       listeners.add(listener)
       return () => listeners.delete(listener)
+    },
+    subscribeHeld(listener) {
+      heldListeners.add(listener)
+      return () => heldListeners.delete(listener)
     },
     press(button) {
       Array.from(listeners).forEach((listener) => listener(button))
@@ -28,9 +37,10 @@ export function createInputHub() {
       const sourceHeld = heldBySource.get(source)
       if (held && !sourceHeld.has(button)) {
         sourceHeld.add(button)
+        notifyHeldChange()
         this.press(button)
-      } else if (!held) {
-        sourceHeld.delete(button)
+      } else if (!held && sourceHeld.delete(button)) {
+        notifyHeldChange()
       }
     },
     horizontal() {
@@ -43,6 +53,7 @@ export function createInputHub() {
       heldBySource.clear()
       axis.x = 0
       axis.y = 0
+      notifyHeldChange()
     },
   }
 }

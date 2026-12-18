@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react'
+import { useCallback, useRef, useState, useSyncExternalStore } from 'react'
 import { DIRECTIONS } from './input.js'
 
 const JOYSTICK_TRAVEL = 24
@@ -32,10 +32,14 @@ function useHoldHandlers(input, source, button, disabled) {
 
 function HoldButton({ input, source, button, className, label, children, disabled }) {
   const handlers = useHoldHandlers(input, source, button, disabled)
+  const pressed = useSyncExternalStore(
+    input.subscribeHeld,
+    useCallback(() => input.isHeld(button), [input, button]),
+  )
   return (
     <button
       type="button"
-      className={className}
+      className={`${className}${pressed && !disabled ? ' is-pressed' : ''}`}
       aria-label={label}
       disabled={disabled}
       onContextMenu={(event) => event.preventDefault()}
