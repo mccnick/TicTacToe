@@ -1,6 +1,6 @@
 # blankeyy portfolio
 
-React + Vite portfolio with Home, About, Socials, Hobbies, Live, and Inquiries
+React + Vite portfolio with Home, About, Socials, Spotify, Arcade, Live, and Inquiries
 pages. API routes run as Vercel serverless functions so credentials stay on the
 server.
 
@@ -34,6 +34,13 @@ landing-page view per IP address every 24 hours, using a temporary HMAC hash
 rather than storing the raw IP. This is not a count of unique people: visitors
 sharing an IP may count as one, and visitors using VPNs or changing networks may
 count more than once.
+
+The Arcade page is a retro cabinet: players press **Power On**, enter a name,
+then pick a game from the menu (2048 and Astro Blaster). After a game over, the
+score is saved to an Upstash Redis leaderboard through `/api/arcade-leaderboard`
+using the same `UPSTASH_REDIS_REST_URL` and `UPSTASH_REDIS_REST_TOKEN`. Names are
+case-insensitive, and submitting an existing name replaces its previous score.
+Scores are submitted by the browser, so they are not tamper-proof.
 
 The Inquiries form sends submissions to `blankeyy_tech@outlook.com` through
 Resend. Verify the `blankeyy.com` domain in Resend before using

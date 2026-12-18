@@ -1,0 +1,679 @@
+.arcade-page {
+  --crt-green: #4dff7a;
+  --crt-green-dim: rgba(77, 255, 122, 0.55);
+  --crt-green-faint: rgba(77, 255, 122, 0.14);
+  --crt-bg: #020b04;
+  --cabinet-accent: #8b5cf6;
+  display: grid;
+  width: 100%;
+  place-items: center;
+}
+
+.arcade-cabinet {
+  display: flex;
+  width: min(100%, 440px, calc((100svh - 330px) * 0.8 + 48px));
+  min-width: 288px;
+  flex-direction: column;
+  gap: 0.85rem;
+  padding: 0.9rem 0.9rem 1rem;
+  border: 1px solid rgba(139, 92, 246, 0.45);
+  border-radius: 1.1rem 1.1rem 0.8rem 0.8rem;
+  background:
+    linear-gradient(180deg, rgba(139, 92, 246, 0.12), transparent 30%),
+    linear-gradient(160deg, #141018, #08070a 60%);
+  box-shadow:
+    0 0 40px rgba(139, 92, 246, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  font-family: VT323, Menlo, Consolas, monospace;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.arcade-marquee {
+  display: flex;
+  justify-content: center;
+  gap: 0.6em;
+  padding: 0.3rem 0.5rem;
+  border-radius: 0.5rem;
+  background: #000;
+  color: var(--crt-green-dim);
+  font-size: clamp(1.4rem, 6vw, 1.9rem);
+  letter-spacing: 0.25em;
+  text-shadow: 0 0 6px rgba(77, 255, 122, 0.3);
+  transition: color 400ms, text-shadow 400ms;
+}
+
+.arcade-cabinet.is-on .arcade-marquee {
+  color: var(--crt-green);
+  text-shadow: 0 0 6px var(--crt-green), 0 0 18px rgba(77, 255, 122, 0.6);
+}
+
+.arcade-marquee span:last-child {
+  color: #c4b5fd;
+  text-shadow: 0 0 8px rgba(139, 92, 246, 0.8);
+}
+
+.arcade-bezel {
+  padding: 0.7rem;
+  border-radius: 0.9rem;
+  background: linear-gradient(145deg, #1c1c22, #050506);
+  box-shadow: inset 0 0 18px #000;
+}
+
+.arcade-screen {
+  position: relative;
+  container-type: size;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border-radius: 0.8rem / 1rem;
+  background: radial-gradient(ellipse at center, #06180b 0%, var(--crt-bg) 70%, #000 100%);
+  color: var(--crt-green);
+  font-size: 7.2cqw;
+  line-height: 1.1;
+  text-shadow: 0 0 4px rgba(77, 255, 122, 0.8), 0 0 12px rgba(77, 255, 122, 0.3);
+  text-transform: uppercase;
+}
+
+.arcade-screen::before,
+.arcade-screen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.arcade-screen::before {
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.28) 0,
+    rgba(0, 0, 0, 0.28) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+  animation: arcade-flicker 4s steps(2) infinite;
+}
+
+.arcade-screen::after {
+  box-shadow: inset 0 0 60px rgba(0, 0, 0, 0.9);
+  border-radius: inherit;
+}
+
+.arcade-phase-off {
+  background: #020302;
+}
+
+.arcade-screen-content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  height: 100%;
+  flex-direction: column;
+  padding: 5cqw;
+  animation: arcade-turn-on 380ms ease-out;
+}
+
+.arcade-phase-off .arcade-screen-content {
+  animation: none;
+}
+
+.arcade-screen p,
+.arcade-screen h2,
+.arcade-screen h3 {
+  margin: 0;
+  font-weight: 400;
+}
+
+.arcade-screen-center {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6cqw;
+  text-align: center;
+}
+
+.arcade-title {
+  font-size: 13cqw;
+  line-height: 0.95;
+  letter-spacing: 0.08em;
+  text-align: center;
+}
+
+.arcade-title-small {
+  font-size: 9cqw;
+  letter-spacing: 0.1em;
+}
+
+.arcade-subtitle {
+  margin-top: 4cqw !important;
+  color: #c4b5fd;
+  font-size: 6.5cqw;
+  text-align: center;
+  text-shadow: 0 0 6px rgba(139, 92, 246, 0.8);
+}
+
+.arcade-dim {
+  color: var(--crt-green-dim);
+  font-size: 5.6cqw;
+}
+
+.arcade-hint {
+  margin-top: auto !important;
+  padding-top: 2cqw;
+  color: var(--crt-green-dim);
+  font-size: 5cqw;
+  text-align: center;
+}
+
+.arcade-cursor {
+  display: inline-block;
+  width: 0.55em;
+  height: 0.95em;
+  margin-left: 0.08em;
+  background: var(--crt-green);
+  box-shadow: 0 0 6px var(--crt-green);
+  vertical-align: -0.12em;
+  animation: arcade-blink 1s steps(1) infinite;
+}
+
+.arcade-blink {
+  animation: arcade-blink 1s steps(1) infinite;
+}
+
+.arcade-power-on {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  padding: 0.3em 0.9em;
+  border: 2px solid var(--crt-green);
+  border-radius: 0.2em;
+  background: transparent;
+  color: var(--crt-green);
+  font-family: inherit;
+  font-size: 10cqw;
+  letter-spacing: 0.08em;
+  text-shadow: inherit;
+  box-shadow: 0 0 10px rgba(77, 255, 122, 0.35), inset 0 0 10px rgba(77, 255, 122, 0.2);
+  cursor: pointer;
+  animation: arcade-pulse 1.6s ease-in-out infinite;
+}
+
+.arcade-power-on:hover,
+.arcade-power-on:focus-visible {
+  background: var(--crt-green);
+  color: #031007;
+  text-shadow: none;
+  outline: none;
+}
+
+.arcade-power-icon {
+  font-family: system-ui, sans-serif;
+  font-size: 0.8em;
+}
+
+.arcade-power-off .arcade-title-small {
+  color: var(--crt-green-faint);
+  text-shadow: none;
+}
+
+.arcade-boot {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5cqw;
+  font-size: 6cqw;
+}
+
+.arcade-name-field {
+  position: relative;
+  display: flex;
+  gap: 0.4em;
+  font-size: 9cqw;
+  cursor: text;
+}
+
+.arcade-name-value {
+  white-space: pre;
+}
+
+.arcade-name-blanks {
+  color: var(--crt-green-dim);
+}
+
+.arcade-name-input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  opacity: 0;
+  border: 0;
+  font-size: 16px;
+  caret-color: transparent;
+}
+
+.arcade-menu {
+  display: flex;
+  height: 100%;
+  flex-direction: column;
+  align-items: center;
+  gap: 2.5cqw;
+}
+
+.arcade-menu-list {
+  width: 100%;
+  min-height: 0;
+  flex: 1;
+  margin: 2cqw 0 0;
+  padding: 0;
+  overflow-y: auto;
+  list-style: none;
+  scrollbar-width: none;
+}
+
+.arcade-menu-list li {
+  display: flex;
+  gap: 0.4em;
+  padding: 1.5cqw 2cqw;
+  font-size: 8cqw;
+  cursor: pointer;
+}
+
+.arcade-menu-list li small {
+  display: block;
+  color: var(--crt-green-dim);
+  font-size: 0.6em;
+}
+
+.arcade-menu-list li.is-selected {
+  background: var(--crt-green-faint);
+}
+
+.arcade-menu-list li.is-selected .arcade-menu-pointer {
+  animation: arcade-blink 0.8s steps(1) infinite;
+}
+
+.arcade-menu-pointer {
+  width: 0.8em;
+  flex-shrink: 0;
+}
+
+.arcade-gameover {
+  display: flex;
+  height: 100%;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5cqw;
+  font-size: 6.5cqw;
+}
+
+.arcade-leaderboard {
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 5.6cqw;
+}
+
+.arcade-leaderboard li {
+  display: grid;
+  grid-template-columns: 3ch 1fr auto;
+  gap: 0.6em;
+  padding: 0 2cqw;
+}
+
+.arcade-leaderboard li.is-player {
+  background: var(--crt-green);
+  color: var(--crt-bg);
+  text-shadow: none;
+  animation: arcade-blink 1.2s steps(1) 3;
+}
+
+.arcade-hud {
+  display: flex;
+  justify-content: space-between;
+  font-size: 6.5cqw;
+}
+
+/* 2048 */
+.g2048 {
+  display: flex;
+  height: 100%;
+  flex-direction: column;
+  align-items: center;
+  gap: 3cqw;
+}
+
+.g2048 .arcade-hud {
+  width: 100%;
+}
+
+.g2048-board {
+  display: grid;
+  width: min(100%, 72cqh);
+  aspect-ratio: 1;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2cqw;
+  padding: 2cqw;
+  border: 1px solid var(--crt-green-dim);
+  touch-action: none;
+}
+
+.g2048-cell {
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--crt-green-faint);
+  font-size: 9cqw;
+}
+
+.g2048-cell:not(:empty) {
+  border-color: var(--crt-green-dim);
+  background: rgba(77, 255, 122, 0.08);
+}
+
+.g2048-v128,
+.g2048-v256,
+.g2048-v512 {
+  font-size: 7.5cqw;
+  background: rgba(77, 255, 122, 0.2) !important;
+}
+
+.g2048-v1024,
+.g2048-v2048,
+.g2048-v4096 {
+  font-size: 6.5cqw;
+  background: var(--crt-green) !important;
+  color: var(--crt-bg);
+  text-shadow: none;
+}
+
+.g2048-cell.is-new {
+  animation: g2048-pop 160ms ease-out;
+}
+
+.g2048-cell.is-merged {
+  animation: g2048-merge 180ms ease-out;
+}
+
+/* Asteroid shooter */
+.asteroids {
+  display: flex;
+  height: 100%;
+  flex-direction: column;
+  align-items: center;
+  margin: -3cqw;
+}
+
+.asteroids-canvas {
+  display: block;
+  min-height: 0;
+  max-width: 100%;
+  flex: 1;
+  aspect-ratio: 320 / 420;
+  border: 1px solid var(--crt-green-faint);
+  touch-action: none;
+  cursor: crosshair;
+}
+
+.asteroids .arcade-hint {
+  padding-top: 1cqw;
+  font-size: 4.4cqw;
+}
+
+/* Control panel */
+.arcade-panel {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.85rem 0.6rem;
+  border-radius: 0.8rem;
+  background: linear-gradient(180deg, #19161f, #0c0b0f);
+  box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.8);
+  touch-action: none;
+}
+
+.arcade-dpad {
+  position: relative;
+  display: grid;
+  width: 96px;
+  height: 96px;
+  grid-template: repeat(3, 1fr) / repeat(3, 1fr);
+  justify-self: start;
+}
+
+.arcade-dpad-button,
+.arcade-action-button {
+  border: 0;
+  color: #a1a1aa;
+  cursor: pointer;
+  touch-action: none;
+  -webkit-touch-callout: none;
+}
+
+.arcade-dpad-button {
+  background: #2a2a31;
+  font-size: 0.65rem;
+  box-shadow: 0 3px 0 #0b0b0d;
+}
+
+.arcade-dpad-button:active:not(:disabled),
+.arcade-action-button:active:not(:disabled) {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 #0b0b0d;
+}
+
+.arcade-dpad-up {
+  grid-area: 1 / 2;
+  border-radius: 4px 4px 0 0;
+}
+
+.arcade-dpad-down {
+  grid-area: 3 / 2;
+  border-radius: 0 0 4px 4px;
+}
+
+.arcade-dpad-left {
+  grid-area: 2 / 1;
+  border-radius: 4px 0 0 4px;
+}
+
+.arcade-dpad-right {
+  grid-area: 2 / 3;
+  border-radius: 0 4px 4px 0;
+}
+
+.arcade-dpad-center {
+  grid-area: 2 / 2;
+  background: #2a2a31;
+  box-shadow: 0 3px 0 #0b0b0d;
+}
+
+.arcade-joystick {
+  position: relative;
+  display: grid;
+  width: 84px;
+  height: 84px;
+  place-items: center;
+  border-radius: 50%;
+  background: radial-gradient(circle, #050506 35%, #232329 36%, #121215 70%);
+  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.9), 0 1px 0 rgba(255, 255, 255, 0.06);
+  cursor: grab;
+  touch-action: none;
+}
+
+.arcade-joystick.is-disabled {
+  cursor: default;
+  opacity: 0.6;
+}
+
+.arcade-joystick-gate {
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #3f3f46;
+}
+
+.arcade-joystick-knob {
+  position: relative;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #e9d5ff, var(--cabinet-accent) 45%, #4c1d95);
+  box-shadow: 0 6px 10px rgba(0, 0, 0, 0.7), 0 0 14px rgba(139, 92, 246, 0.45);
+  transition: transform 140ms ease-out;
+}
+
+.arcade-joystick-knob.is-dragging {
+  transition: none;
+}
+
+.arcade-actions {
+  display: flex;
+  justify-self: end;
+  align-items: flex-end;
+  gap: 0.6rem;
+}
+
+.arcade-action {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+  color: #71717a;
+  font-size: 0.7rem;
+  letter-spacing: 0.06em;
+}
+
+.arcade-action:last-child {
+  margin-bottom: 1.1rem;
+}
+
+.arcade-action-button {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  font-family: inherit;
+  font-size: 1.3rem;
+  box-shadow: 0 4px 0 #0b0b0d;
+}
+
+.arcade-action-a {
+  background: radial-gradient(circle at 35% 30%, #86efac, #16a34a 60%);
+  color: #052e16;
+}
+
+.arcade-action-b {
+  background: radial-gradient(circle at 35% 30%, #d8b4fe, #7c3aed 60%);
+  color: #2e1065;
+}
+
+.arcade-dpad-button:disabled,
+.arcade-action-button:disabled {
+  cursor: default;
+  filter: saturate(0.3) brightness(0.7);
+}
+
+.arcade-panel-footer {
+  display: flex;
+  justify-content: center;
+  gap: 0.75rem;
+}
+
+.arcade-small-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.25rem 0.8rem;
+  border: 1px solid #3f3f46;
+  border-radius: 999px;
+  background: #0d0d10;
+  color: #a1a1aa;
+  font-family: inherit;
+  font-size: 1rem;
+  letter-spacing: 0.1em;
+  cursor: pointer;
+}
+
+.arcade-small-button:hover {
+  border-color: var(--cabinet-accent);
+  color: #e4e4e7;
+}
+
+.arcade-led {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #3f1d1d;
+}
+
+.arcade-small-button.is-active .arcade-led {
+  background: var(--crt-green);
+  box-shadow: 0 0 8px var(--crt-green);
+}
+
+@keyframes arcade-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+@keyframes arcade-pulse {
+  50% {
+    box-shadow: 0 0 22px rgba(77, 255, 122, 0.6), inset 0 0 14px rgba(77, 255, 122, 0.35);
+  }
+}
+
+@keyframes arcade-flicker {
+  50% {
+    opacity: 0.85;
+  }
+}
+
+@keyframes arcade-turn-on {
+  from {
+    transform: scaleY(0.02);
+    filter: brightness(3);
+  }
+  60% {
+    transform: scaleY(1);
+  }
+  to {
+    filter: brightness(1);
+  }
+}
+
+@keyframes g2048-pop {
+  from {
+    transform: scale(0.4);
+    opacity: 0;
+  }
+}
+
+@keyframes g2048-merge {
+  50% {
+    transform: scale(1.15);
+  }
+}
+
+@media (max-width: 380px) {
+  .arcade-cabinet {
+    padding: 0.6rem;
+  }
+
+  .arcade-dpad {
+    width: 84px;
+    height: 84px;
+  }
+
+  .arcade-joystick {
+    width: 72px;
+    height: 72px;
+  }
+
+  .arcade-action-button {
+    width: 40px;
+    height: 40px;
+  }
+}
