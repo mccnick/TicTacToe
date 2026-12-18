@@ -1,6 +1,6 @@
 # blankeyy portfolio
 
-React + Vite portfolio with Home, About, Socials, Hobbies, Live, and Inquiries
+React + Vite portfolio with Home, About, Socials, Spotify, Arcade, Live, and Inquiries
 pages. API routes run as Vercel serverless functions so credentials stay on the
 server.
 
@@ -34,6 +34,28 @@ landing-page view per IP address every 24 hours, using a temporary HMAC hash
 rather than storing the raw IP. This is not a count of unique people: visitors
 sharing an IP may count as one, and visitors using VPNs or changing networks may
 count more than once.
+
+The Arcade page (**Blankeyy's Arcade**) is a retro cabinet: the screen stays dark
+until players press the **POWER** button under the controls, a spinning green sun
+loads the system, and a free "paywall" asks for a six-letter code hidden in the
+site's leetspeak every time the arcade powers on (↓ shows a hint). Players
+then enter a name and pick a game from the menu (2048, Astro Blaster,
+Block Drop, Snake, Neon Racer, Paddle Duel, and Sudoku). After a game over, the
+score is saved to an Upstash Redis leaderboard through `/api/arcade-leaderboard`
+using the same `UPSTASH_REDIS_REST_URL` and `UPSTASH_REDIS_REST_TOKEN`. Names are
+case-insensitive, and submitting an existing name replaces its previous score.
+In Astro Blaster, six shots within two seconds trigger a 1.5-second cooldown,
+shown by a red ship tip and a `COOLDOWN` warning. Every 20 seconds a level line
+descends; when it reaches the ship the level (and rock speed) goes up and a
+bonus is awarded. Block Drop is a falling-block line-clearing game (▲ rotate,
+▼ soft drop, A hard drop). Sudoku lets players pick Easy/Medium/Hard; puzzles come
+from the free [Dosuku API](https://sudoku-api.vercel.app/), with an offline
+generator as a fallback. Faster solves on harder levels score more.
+Snake speeds up as it grows, and rare golden food is worth bonus points. Neon
+Racer is an endless top-down highway: dodge traffic, grab fuel, Shield, and x2
+pickups, earn near-miss bonuses, and hold A to boost (it burns fuel faster).
+Paddle Duel is first-to-7 against the CPU; winning adds a bonus.
+Scores are submitted by the browser, so they are not tamper-proof.
 
 The Inquiries form sends submissions to `blankeyy_tech@outlook.com` through
 Resend. Verify the `blankeyy.com` domain in Resend before using
