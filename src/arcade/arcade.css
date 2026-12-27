@@ -259,7 +259,10 @@
   font-family: inherit;
   font-size: 5.6cqw;
   letter-spacing: 0.08em;
+  line-height: 1.3;
   text-shadow: inherit;
+  text-transform: inherit;
+  white-space: pre-line;
   cursor: pointer;
 }
 
