@@ -1,7 +1,7 @@
 # blankeyy portfolio
 
-React + Vite portfolio with Home, About, Socials, Spotify, Arcade, Live, and Inquiries
-pages. API routes run as Vercel serverless functions so credentials stay on the
+React + Vite portfolio with Home, About, Socials, Spotify, Arcade, Visualizer, Live, and
+Inquiries pages. API routes run as Vercel serverless functions so credentials stay on the
 server.
 
 ## Run locally
@@ -56,6 +56,15 @@ Racer is an endless top-down highway: dodge traffic, grab fuel, Shield, and x2
 pickups, earn near-miss bonuses, and hold A to boost (it burns fuel faster).
 Paddle Duel is first-to-7 against the CPU; winning adds a bonus.
 Scores are submitted by the browser, so they are not tamper-proof.
+
+The Visualizer page (`/visualizer`) animates algorithms step by step, with play,
+pause, step, scrub, and speed controls. It covers grid pathfinding (BFS, DFS,
+Dijkstra, A*, greedy best-first), sorting (bubble, selection, insertion, merge,
+quick, heap), weighted graphs (Dijkstra, BFS, DFS, Prim), and data structures
+(stack, queue, binary search tree). Link straight to a section with `?view=` set to
+`pathfinding`, `sorting`, `graphs`, or `structures`. The code lives in
+`src/visualizer/`: each algorithm in the plain `.js` modules returns its full list
+of steps up front, and the components only draw the current step.
 
 The Inquiries form sends submissions to `blankeyy_tech@outlook.com` through
 Resend. Verify the `blankeyy.com` domain in Resend before using

@@ -69,7 +69,6 @@
   border-radius: 0.8rem / 1rem;
   background: radial-gradient(ellipse at center, #06180b 0%, var(--crt-bg) 70%, #000 100%);
   color: var(--crt-green);
-  font-size: 7.2cqw;
   line-height: 1.1;
   text-shadow: 0 0 4px rgba(77, 255, 122, 0.8), 0 0 12px rgba(77, 255, 122, 0.3);
   text-transform: uppercase;
@@ -119,6 +118,8 @@
   height: 100%;
   flex-direction: column;
   padding: 5cqw;
+  /* Must not move to .arcade-screen: a container's own cqw units resolve against the viewport. */
+  font-size: 7.2cqw;
   animation: arcade-turn-on 380ms ease-out;
 }
 
@@ -193,7 +194,9 @@
 
 .arcade-boot {
   gap: 8cqw;
+  font-size: 12cqw;
   letter-spacing: 0.12em;
+  white-space: nowrap;
 }
 
 .arcade-boot-sun {

@@ -10,10 +10,12 @@ import LivePage from './pages/LivePage.jsx'
 import MatrixEffect from './pages/MatrixEffect.jsx'
 import SocialsPage from './pages/SocialsPage.jsx'
 import SpotifyPage from './pages/SpotifyPage.jsx'
+import VisualizerPage from './pages/VisualizerPage.jsx'
 import sunImage from './assets/sun.jpeg'
 
 const pageTitles = {
   '/arcade': 'a r c a d e',
+  '/visualizer': 'v i s u a l i z e r',
   '/about': 'a b o u t',
   '/socials': 's o c i a l s',
   '/live': 'l i v e',
@@ -136,6 +138,7 @@ function App() {
           <NavLink to="/socials" onClick={() => setMenuOpen(false)}>Socials</NavLink>
           <NavLink to="/spotify" onClick={() => setMenuOpen(false)}>Spotify</NavLink>
           <NavLink to="/arcade" onClick={() => setMenuOpen(false)}>Arcade</NavLink>
+          <NavLink to="/visualizer" onClick={() => setMenuOpen(false)}>Visualizer</NavLink>
           {/* <NavLink to="/hobbies" onClick={() => setMenuOpen(false)}>Hobbies</NavLink> */}
           <NavLink to="/inquiries" onClick={() => setMenuOpen(false)}>Inquiries</NavLink>
         </nav>
@@ -145,6 +148,7 @@ function App() {
         <Routes>
           <Route path="/" element={<HomePage key={homeAnimationKey} />} />
           <Route path="/arcade" element={<ArcadePage />} />
+          <Route path="/visualizer" element={<VisualizerPage />} />
           <Route path="/about" element={<AboutPage />} />
           <Route path="/socials" element={<SocialsPage />} />
           <Route path="/spotify" element={<SpotifyPage />} />

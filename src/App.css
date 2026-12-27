@@ -1076,6 +1076,17 @@ a:focus-visible {
   margin-top: 1rem;
 }
 
+@media (min-width: 641px) and (max-width: 780px) {
+  .top-nav {
+    gap: 0.15rem;
+  }
+
+  .top-nav a {
+    padding-inline: 0.55rem;
+    font-size: 0.85rem;
+  }
+}
+
 @media (max-width: 640px) {
   .rotating-sun {
     top: 17px;
