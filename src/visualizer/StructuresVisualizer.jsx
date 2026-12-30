@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { AlgorithmInfo, OptionPills, PlaybackControls, StatusLine } from './shared.jsx'
+import { AlgorithmInfo, OptionPills, StatusLine, Workspace } from './shared.jsx'
 import {
   createRandomTree,
   insertSteps,
@@ -84,7 +84,7 @@ function ValueInput({ id, value, onChange }) {
   )
 }
 
-function LinearStructure({ kind }) {
+function LinearStructure({ kind, picker, info }) {
   const isStack = kind === 'stack'
   const [state, setState] = useState(() => ({
     items: [12, 47, 8].map((value, id) => ({ id, value })),
@@ -147,22 +147,27 @@ function LinearStructure({ kind }) {
   }
 
   return (
-    <>
-      <form className="viz-toolbar viz-actions" onSubmit={add}>
-        <ValueInput id={`viz-${kind}-value`} value={text} onChange={setText} />
-        <button type="submit" className="viz-button is-primary">{words.add}</button>
-        <button type="button" className="viz-button" disabled={!nextOut} onClick={remove}>{words.remove}</button>
-        <button type="button" className="viz-button" disabled={!nextOut} onClick={peek}>Peek</button>
-        <button
-          type="button"
-          className="viz-button"
-          disabled={!nextOut}
-          onClick={() => update({ items: [], note: `The ${kind} is empty.` })}
-        >
-          Clear
-        </button>
-      </form>
-
+    <Workspace
+      picker={picker}
+      tools={(
+        <form className="viz-toolbar viz-actions" onSubmit={add}>
+          <ValueInput id={`viz-${kind}-value`} value={text} onChange={setText} />
+          <button type="submit" className="viz-button is-primary">{words.add}</button>
+          <button type="button" className="viz-button" disabled={!nextOut} onClick={remove}>{words.remove}</button>
+          <button type="button" className="viz-button" disabled={!nextOut} onClick={peek}>Peek</button>
+          <button
+            type="button"
+            className="viz-button"
+            disabled={!nextOut}
+            onClick={() => update({ items: [], note: `The ${kind} is empty.` })}
+          >
+            Clear
+          </button>
+        </form>
+      )}
+      footer={<StatusLine>{note}</StatusLine>}
+      info={<AlgorithmInfo algorithm={info} />}
+    >
       <div className={`viz-linear is-${kind}`}>
         <ol aria-label={isStack ? 'Stack, bottom to top' : 'Queue, front to back'}>
           {items.map((item) => (
@@ -177,8 +182,7 @@ function LinearStructure({ kind }) {
           {removed && <>Removed <strong key={removed.id}>{removed.value}</strong></>}
         </p>
       </div>
-      <StatusLine>{note}</StatusLine>
-    </>
+    </Workspace>
   )
 }
 
@@ -237,7 +241,7 @@ function restingSteps(tree, note) {
   return [{ tree, path: [], line: -1, note }]
 }
 
-function TreeStructure({ info }) {
+function TreeStructure({ picker, info }) {
   const [tree, setTree] = useState(createRandomTree)
   const [mode, setMode] = useState('search')
   const [steps, setSteps] = useState(() => (
@@ -281,8 +285,10 @@ function TreeStructure({ info }) {
   }
 
   return (
-    <div className="viz-layout">
-      <div className="viz-stage">
+    <Workspace
+      picker={picker}
+      playback={steps.length > 1 ? playback : null}
+      tools={(
         <form className="viz-toolbar viz-actions" onSubmit={insert}>
           <ValueInput id="viz-tree-value" value={text} onChange={setText} />
           <button type="submit" className="viz-button is-primary">Insert</button>
@@ -310,34 +316,25 @@ function TreeStructure({ info }) {
           </button>
           <button type="button" className="viz-button" onClick={() => rest(null, 'The tree is empty.')}>Clear</button>
         </form>
-        <TreeDiagram step={step} />
-        <StatusLine playing={playback.playing}>{step.note}</StatusLine>
-        {steps.length > 1 && <PlaybackControls playback={playback} />}
-      </div>
-      <AlgorithmInfo algorithm={{ ...info, code: TREE_CODE[mode] }} activeLine={step.line} />
-    </div>
+      )}
+      footer={<StatusLine playing={playback.playing}>{step.note}</StatusLine>}
+      info={<AlgorithmInfo algorithm={{ ...info, code: TREE_CODE[mode] }} activeLine={step.line} />}
+    >
+      <TreeDiagram step={step} />
+    </Workspace>
   )
 }
 
 function StructuresVisualizer() {
   const [structureId, setStructureId] = useState('stack')
   const info = STRUCTURES.find(({ id }) => id === structureId)
-
-  return (
-    <div className="viz-structures">
-      <OptionPills label="Data structure" options={STRUCTURES} value={structureId} onChange={setStructureId} />
-      {structureId === 'tree' ? (
-        <TreeStructure info={info} />
-      ) : (
-        <div className="viz-layout">
-          <div className="viz-stage">
-            <LinearStructure key={structureId} kind={structureId} />
-          </div>
-          <AlgorithmInfo algorithm={info} />
-        </div>
-      )}
-    </div>
+  const picker = (
+    <OptionPills label="Data structure" options={STRUCTURES} value={structureId} onChange={setStructureId} />
   )
+
+  return structureId === 'tree'
+    ? <TreeStructure picker={picker} info={info} />
+    : <LinearStructure key={structureId} kind={structureId} picker={picker} info={info} />
 }
 
 export default StructuresVisualizer

@@ -68,7 +68,7 @@ export const GRAPH_ALGORITHMS = [
       '  node = remove the cheapest to connect',
       '  for each neighbor outside the tree:',
       '    look at the edge weight',
-      '    if it is cheaper than before: update it',
+      '    if cheaper than before: update it',
     ],
   },
 ]

@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react'
-import { AlgorithmInfo, Legend, OptionPills, PlaybackControls, Stats, StatusLine } from './shared.jsx'
+import { AlgorithmInfo, Legend, OptionPills, Stats, StatusLine, Workspace } from './shared.jsx'
 import { createValues, MAX_SIZE, MIN_SIZE, parseValues, PRESETS, SORT_ALGORITHMS, sortSteps } from './sorting.js'
 import { usePlayback } from './usePlayback.js'
 
@@ -57,8 +57,9 @@ function SortingVisualizer() {
   }
 
   return (
-    <div className="viz-layout">
-      <div className="viz-stage">
+    <Workspace
+      playback={playback}
+      picker={(
         <OptionPills
           label="Algorithm"
           options={SORT_ALGORITHMS}
@@ -68,7 +69,8 @@ function SortingVisualizer() {
             playback.seek(0)
           }}
         />
-
+      )}
+      tools={(
         <div className="viz-toolbar">
           <OptionPills
             label="Starting order"
@@ -76,7 +78,7 @@ function SortingVisualizer() {
             value={preset}
             onChange={(id) => regenerate(id, size)}
           />
-          <label className="viz-slider">
+          <label className="viz-slider is-inline">
             <span>Size: {values.length}</span>
             <input
               type="range"
@@ -87,43 +89,49 @@ function SortingVisualizer() {
             />
           </label>
         </div>
-
-        <div className="viz-bars" role="img" aria-label={`Values: ${step.array.join(', ')}`}>
-          {step.array.map((value, index) => (
-            <div key={index} className={barClass(step, index)} style={{ height: `${(value / highest) * 100}%` }}>
-              {values.length <= 20 && <span>{value}</span>}
-            </div>
-          ))}
-        </div>
-
-        <StatusLine playing={playback.playing}>{step.note}</StatusLine>
-        <PlaybackControls playback={playback} />
-        <Legend items={LEGEND} />
-
-        <form className="viz-form" onSubmit={submitCustom}>
-          <label htmlFor="viz-custom-values">Sort your own numbers</label>
-          <div>
-            <input
-              id="viz-custom-values"
-              className="viz-input"
-              value={customText}
-              placeholder="42, 7, 19, 3, 88"
-              autoComplete="off"
-              aria-invalid={Boolean(customError)}
-              aria-describedby={customError ? 'viz-custom-error' : undefined}
-              onChange={(event) => setCustomText(event.target.value)}
-            />
-            <button type="submit" className="viz-button">Load</button>
+      )}
+      footer={(
+        <>
+          <StatusLine playing={playback.playing}>{step.note}</StatusLine>
+          <div className="viz-footer">
+            {customError
+              ? <p id="viz-custom-error" className="viz-error" role="alert">{customError}</p>
+              : <Legend items={LEGEND} />}
+            <form className="viz-form" onSubmit={submitCustom}>
+              <label className="viz-sr-only" htmlFor="viz-custom-values">Sort your own numbers</label>
+              <input
+                id="viz-custom-values"
+                className="viz-input"
+                value={customText}
+                placeholder="Your numbers: 42, 7, 19"
+                autoComplete="off"
+                aria-invalid={Boolean(customError)}
+                aria-describedby={customError ? 'viz-custom-error' : undefined}
+                onChange={(event) => {
+                  setCustomText(event.target.value)
+                  setCustomError('')
+                }}
+              />
+              <button type="submit" className="viz-button">Load</button>
+            </form>
           </div>
-          {customError && <p id="viz-custom-error" className="viz-error" role="alert">{customError}</p>}
-        </form>
+        </>
+      )}
+      info={(
+        <AlgorithmInfo algorithm={algorithm} activeLine={step.line}>
+          <h3>Work done so far</h3>
+          <Stats items={[['Comparisons', step.comparisons], ['Array writes', step.writes]]} />
+        </AlgorithmInfo>
+      )}
+    >
+      <div className="viz-bars" role="img" aria-label={`Values: ${step.array.join(', ')}`}>
+        {step.array.map((value, index) => (
+          <div key={index} className={barClass(step, index)} style={{ height: `${(value / highest) * 100}%` }}>
+            {values.length <= 20 && <span>{value}</span>}
+          </div>
+        ))}
       </div>
-
-      <AlgorithmInfo algorithm={algorithm} activeLine={step.line}>
-        <h3>Work done so far</h3>
-        <Stats items={[['Comparisons', step.comparisons], ['Array writes', step.writes]]} />
-      </AlgorithmInfo>
-    </div>
+    </Workspace>
   )
 }
 

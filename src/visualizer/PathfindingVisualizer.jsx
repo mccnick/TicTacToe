@@ -11,7 +11,7 @@ import {
   searchGrid,
   WALL,
 } from './pathfinding.js'
-import { AlgorithmInfo, Legend, OptionPills, PlaybackControls, StatusLine } from './shared.jsx'
+import { AlgorithmInfo, Legend, OptionPills, StatusLine, Workspace } from './shared.jsx'
 import { usePlayback } from './usePlayback.js'
 
 const COMPACT_QUERY = '(max-width: 640px)'
@@ -20,8 +20,8 @@ const TOOLS = [
   { id: 'wall', label: 'Wall' },
   { id: 'mud', label: 'Mud' },
   { id: 'erase', label: 'Erase' },
-  { id: 'start', label: 'Move start' },
-  { id: 'goal', label: 'Move goal' },
+  { id: 'start', label: 'Move S' },
+  { id: 'goal', label: 'Move G' },
 ]
 const TOOL_CELLS = { wall: WALL, mud: MUD, erase: EMPTY }
 
@@ -191,8 +191,9 @@ function GridBoard({ cols, rows }) {
   }
 
   return (
-    <div className="viz-layout">
-      <div className="viz-stage">
+    <Workspace
+      playback={playback}
+      picker={(
         <OptionPills
           label="Algorithm"
           options={PATH_ALGORITHMS}
@@ -202,7 +203,8 @@ function GridBoard({ cols, rows }) {
             playback.seek(0)
           }}
         />
-
+      )}
+      tools={(
         <div className="viz-toolbar">
           <OptionPills label="Drawing tool" options={TOOLS} value={tool} onChange={setTool} />
           <div className="viz-pills" role="group" aria-label="Grid presets">
@@ -211,62 +213,65 @@ function GridBoard({ cols, rows }) {
             <button type="button" className="viz-button" onClick={() => edit(createEmptyBoard(board))}>Clear</button>
           </div>
         </div>
-
-        <div
-          className="viz-grid"
-          style={{ '--cols': cols, '--rows': rows }}
-          role="application"
-          tabIndex={0}
-          aria-label="Search grid. Use the arrow keys to move and Enter to apply the selected tool."
-          aria-describedby="viz-grid-cursor"
-          onPointerDown={handlePointerDown}
-          onPointerMove={handlePointerMove}
-          onPointerUp={endDrag}
-          onPointerCancel={endDrag}
-          onKeyDown={handleKeyDown}
-        >
-          {board.cells.map((_, index) => (
-            <Cell key={index} className={cellClass(index)} label={cellLabel(index)} />
-          ))}
-        </div>
-        <p id="viz-grid-cursor" className="viz-sr-only" aria-live="polite">{describeCell(cursor)}</p>
-
-        <StatusLine playing={playing}>{status}</StatusLine>
-        <PlaybackControls playback={playback} />
-        <Legend items={LEGEND} />
-      </div>
-
-      <AlgorithmInfo algorithm={algorithm} activeLine={activeLine}>
-        <h3>On this exact grid</h3>
-        <table className="viz-table">
-          <thead>
-            <tr>
-              <th scope="col">Algorithm</th>
-              <th scope="col">Explored</th>
-              <th scope="col">Steps</th>
-              <th scope="col">Cost</th>
-            </tr>
-          </thead>
-          <tbody>
-            {PATH_ALGORITHMS.map(({ id, short }) => (
-              <tr key={id} className={id === algorithmId ? 'is-active' : undefined}>
-                <th scope="row">{short}</th>
-                <td>{results[id].visits.length}</td>
-                <td>{results[id].found ? results[id].path.length - 1 : '–'}</td>
-                <td>{results[id].cost ?? '–'}</td>
+      )}
+      footer={(
+        <>
+          <StatusLine playing={playing}>{status}</StatusLine>
+          <Legend items={LEGEND} />
+        </>
+      )}
+      info={(
+        <AlgorithmInfo algorithm={algorithm} activeLine={activeLine}>
+          <h3>On this exact grid</h3>
+          <table className="viz-table">
+            <thead>
+              <tr>
+                <th scope="col">Algorithm</th>
+                <th scope="col">Explored</th>
+                <th scope="col">Steps</th>
+                <th scope="col">Cost</th>
               </tr>
-            ))}
-          </tbody>
-        </table>
-      </AlgorithmInfo>
-    </div>
+            </thead>
+            <tbody>
+              {PATH_ALGORITHMS.map(({ id, short }) => (
+                <tr key={id} className={id === algorithmId ? 'is-active' : undefined}>
+                  <th scope="row">{short}</th>
+                  <td>{results[id].visits.length}</td>
+                  <td>{results[id].found ? results[id].path.length - 1 : '–'}</td>
+                  <td>{results[id].cost ?? '–'}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </AlgorithmInfo>
+      )}
+    >
+      <div
+        className="viz-grid"
+        style={{ '--cols': cols, '--rows': rows }}
+        role="application"
+        tabIndex={0}
+        aria-label="Search grid. Use the arrow keys to move and Enter to apply the selected tool."
+        aria-describedby="viz-grid-cursor"
+        onPointerDown={handlePointerDown}
+        onPointerMove={handlePointerMove}
+        onPointerUp={endDrag}
+        onPointerCancel={endDrag}
+        onKeyDown={handleKeyDown}
+      >
+        {board.cells.map((_, index) => (
+          <Cell key={index} className={cellClass(index)} label={cellLabel(index)} />
+        ))}
+      </div>
+      <p id="viz-grid-cursor" className="viz-sr-only" aria-live="polite">{describeCell(cursor)}</p>
+    </Workspace>
   )
 }
 
 function PathfindingVisualizer() {
   const compact = useSyncExternalStore(subscribeToCompact, () => window.matchMedia(COMPACT_QUERY).matches)
   return compact
-    ? <GridBoard key="compact" cols={13} rows={15} />
+    ? <GridBoard key="compact" cols={13} rows={13} />
     : <GridBoard key="wide" cols={25} rows={15} />
 }
 

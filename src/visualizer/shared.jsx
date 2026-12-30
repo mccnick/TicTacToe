@@ -18,7 +18,27 @@ export function OptionPills({ label, options, value, onChange }) {
   )
 }
 
-export function PlaybackControls({ playback }) {
+/** Shared page frame: selections and playback on top, then the drawing (children) beside the info column. */
+export function Workspace({ picker, playback, tools, footer, info, children }) {
+  return (
+    <div className="viz-workspace">
+      <div className="viz-controls">
+        {picker}
+        {playback && <PlaybackControls playback={playback} />}
+      </div>
+      <div className="viz-layout">
+        <div className="viz-stage">
+          {tools}
+          <div className="viz-canvas">{children}</div>
+          {footer}
+        </div>
+        {info}
+      </div>
+    </div>
+  )
+}
+
+function PlaybackControls({ playback }) {
   const { index, lastIndex, finished, playing, speed, speedIndex, setSpeedIndex, seek, toggle } = playback
   let playLabel = 'Play'
   if (playing) playLabel = 'Pause'
@@ -96,19 +116,23 @@ export function Legend({ items }) {
 export function AlgorithmInfo({ algorithm, activeLine = -1, children }) {
   return (
     <aside className="viz-info">
-      <h2>{algorithm.name}</h2>
-      <p>{algorithm.summary}</p>
-      <Stats items={algorithm.facts} />
-      {algorithm.code && (
-        <ol className="viz-code" aria-label="Pseudocode">
-          {algorithm.code.map((line, index) => (
-            <li key={line} className={index === activeLine ? 'is-active' : undefined}>
-              <code>{line}</code>
-            </li>
-          ))}
-        </ol>
-      )}
-      {children}
+      <div className="viz-info-body">
+        <div className="viz-info-about">
+          <h2>{algorithm.name}</h2>
+          <p>{algorithm.summary}</p>
+          <Stats items={algorithm.facts} />
+        </div>
+        {algorithm.code && (
+          <ol className="viz-code" aria-label="Pseudocode">
+            {algorithm.code.map((line, index) => (
+              <li key={line} className={index === activeLine ? 'is-active' : undefined}>
+                <code>{line}</code>
+              </li>
+            ))}
+          </ol>
+        )}
+        {children && <div className="viz-info-data">{children}</div>}
+      </div>
     </aside>
   )
 }
