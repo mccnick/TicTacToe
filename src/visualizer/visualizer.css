@@ -40,37 +40,6 @@
   white-space: nowrap;
 }
 
-.viz-tabs {
-  display: flex;
-  gap: 1.25rem;
-  overflow-x: auto;
-  scrollbar-width: none;
-}
-
-.viz-tabs button {
-  flex: 0 0 auto;
-  padding: 0.6rem 0.1rem;
-  border: 0;
-  border-bottom: 2px solid transparent;
-  background: none;
-  color: var(--text-muted);
-  cursor: pointer;
-  font-weight: 650;
-}
-
-.viz-tabs button:hover {
-  color: #fff;
-}
-
-.viz-tabs button:focus-visible {
-  outline-offset: -2px;
-}
-
-.viz-tabs button[aria-current="page"] {
-  border-bottom-color: var(--viz-accent);
-  color: #fff;
-}
-
 .viz-workspace,
 .viz-stage {
   display: flex;
@@ -86,8 +55,8 @@
 .viz-controls {
   display: flex;
   min-height: 2.15rem;
-  flex-wrap: wrap;
   align-items: center;
+  justify-content: flex-end;
   gap: 0.6rem 1.25rem;
 }
 
@@ -96,99 +65,187 @@
   gap: 1.25rem 1.75rem;
 }
 
-.viz-pills,
-.viz-toolbar {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.4rem;
-}
-
-.viz-toolbar {
-  justify-content: space-between;
-  gap: 0.5rem 1rem;
-}
-
-.viz-actions {
-  justify-content: flex-start;
-  gap: 0.4rem;
-}
-
-.viz-pill,
 .viz-button {
   min-height: 2.15rem;
   padding: 0.3rem 0.7rem;
   border: 1px solid var(--viz-line);
   border-radius: 8px;
   background: rgba(255, 255, 255, 0.04);
-  color: var(--text-muted);
+  color: var(--text-main);
   cursor: pointer;
+  font: inherit;
   font-size: 0.82rem;
   font-weight: 600;
 }
 
-.viz-pill:hover,
-.viz-button:hover:not(:disabled) {
+.viz-button:hover,
+.viz-button[aria-expanded="true"] {
   border-color: rgba(255, 255, 255, 0.4);
   color: #fff;
 }
 
-.viz-pill[aria-pressed="true"] {
-  border-color: var(--viz-accent);
-  background: rgba(196, 181, 253, 0.18);
+/* Dropdowns: native selects and the Actions menu share one look. */
+.viz-dropdown {
+  padding-right: 1.9rem;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8' fill='none' stroke='%23c4b5fd' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1.5 1.5 6 6l4.5-4.5'/%3E%3C/svg%3E");
+  background-position: right 0.7rem center;
+  background-repeat: no-repeat;
+  background-size: 0.65rem;
+  color-scheme: dark;
+}
+
+select.viz-dropdown:focus-visible {
+  outline: 2px solid var(--viz-accent);
+  outline-offset: 2px;
+}
+
+.viz-dropdown option,
+.viz-dropdown optgroup {
+  background: #17171d;
+  color: var(--text-main);
+}
+
+.viz-field {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--text-muted);
+  font-size: 0.82rem;
+}
+
+.viz-launch {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 0.7rem;
+}
+
+.viz-play-slot:empty {
+  display: none;
+}
+
+.viz-play {
+  display: flex;
+  min-width: 7rem;
+  min-height: 2.6rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.4rem 1.1rem;
+  border: 0;
+  border-radius: 999px;
+  background: var(--viz-accent);
+  color: #17102b;
+  cursor: pointer;
+  font-size: 0.98rem;
+  font-weight: 750;
+}
+
+.viz-play:hover {
+  background: #ddd6fe;
+}
+
+.viz-play svg {
+  width: 0.95rem;
+  height: 0.95rem;
+  fill: currentColor;
+}
+
+/* Nothing has run yet, so draw the eye here: a few pulses, then a steady glow. */
+.viz-play.is-waiting {
+  box-shadow: 0 0 1.1rem rgba(196, 181, 253, 0.5);
+  animation: viz-play-pulse 1.5s ease-out 3;
+}
+
+@keyframes viz-play-pulse {
+  from {
+    box-shadow: 0 0 0 0 rgba(196, 181, 253, 0.75), 0 0 1.1rem rgba(196, 181, 253, 0.5);
+  }
+
+  to {
+    box-shadow: 0 0 0 0.9rem rgba(196, 181, 253, 0), 0 0 1.1rem rgba(196, 181, 253, 0.5);
+  }
+}
+
+.viz-menu {
+  position: relative;
+}
+
+.viz-menu-list {
+  position: absolute;
+  z-index: 2;
+  top: calc(100% + 0.35rem);
+  right: 0;
+  overflow-y: auto;
+  width: max-content;
+  min-width: 11rem;
+  max-height: min(27rem, 75svh);
+  padding: 0.35rem;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  border-radius: 10px;
+  background: #17171d;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.6);
+}
+
+.viz-menu-list:focus {
+  outline: none;
+}
+
+.viz-menu-list [role="group"] + [role="group"] {
+  margin-top: 0.35rem;
+  padding-top: 0.35rem;
+  border-top: 1px solid var(--viz-line);
+}
+
+.viz-menu-list p {
+  margin: 0;
+  padding: 0.2rem 0.6rem;
+  color: #a1a1aa;
+  font-size: 0.72rem;
+}
+
+.viz-menu-list button {
+  display: block;
+  width: 100%;
+  padding: 0.35rem 0.6rem;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  color: var(--text-main);
+  cursor: pointer;
+  font-size: 0.85rem;
+  text-align: left;
+}
+
+.viz-menu-list button:hover,
+.viz-menu-list button:focus-visible {
+  background: rgba(196, 181, 253, 0.2);
   color: #fff;
 }
 
-.viz-button.is-primary {
-  min-width: 4.75rem;
-  border-color: var(--viz-accent);
-  background: var(--viz-accent);
-  color: #17102b;
+.viz-menu-list button:focus-visible {
+  outline-offset: -2px;
 }
 
-.viz-button.is-primary:hover:not(:disabled) {
-  background: #ddd6fe;
-  color: #17102b;
-}
-
-.viz-button:disabled {
-  cursor: default;
-  opacity: 0.4;
-}
-
-.viz-tip,
-.viz-status {
-  margin: 0;
+.viz-menu-list button[aria-disabled="true"] {
+  background: none;
   color: var(--text-muted);
-  font-size: 0.88rem;
-  line-height: 1.45;
-}
-
-.viz-tip {
-  flex: 1;
-  font-size: 0.8rem;
+  cursor: default;
+  opacity: 0.45;
 }
 
 .viz-status {
   min-height: 1.45em;
+  margin: 0;
   color: var(--text-main);
+  font-size: 0.88rem;
   font-variant-numeric: tabular-nums;
+  line-height: 1.45;
 }
 
 /* Playback */
-.viz-playback {
-  display: flex;
-  min-width: min-content;
-  flex: 1;
-  align-items: center;
-  gap: 0.6rem 1rem;
-}
-
-.viz-playback-buttons {
-  display: flex;
-  gap: 0.4rem;
-}
-
 .viz-slider {
   display: flex;
   flex-direction: column;
@@ -197,12 +254,6 @@
   font-size: 0.74rem;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
-}
-
-.viz-slider.is-inline {
-  flex-direction: row;
-  align-items: center;
-  gap: 0.6rem;
 }
 
 .viz-slider input {
@@ -773,6 +824,10 @@
     padding-block: 1.25rem;
   }
 
+  .viz-header {
+    flex-wrap: nowrap;
+  }
+
   .viz-workspace,
   .viz-layout,
   .viz-canvas {
@@ -815,23 +870,6 @@
   }
 }
 
-/* Keeps each row of selections on one line when the drawing column is narrow. */
-@media (min-width: 901px) and (max-width: 1100px), (min-width: 901px) and (max-height: 745px) {
-  .viz-pill,
-  .viz-button {
-    padding-inline: 0.5rem;
-    font-size: 0.78rem;
-  }
-
-  .viz-toolbar {
-    column-gap: 0.4rem;
-  }
-
-  .viz-slider:not(.viz-timeline) input {
-    width: 75px;
-  }
-}
-
 /* Short windows: the map shrinks, so the info column widens and puts the code beside the table. */
 @media (min-width: 901px) and (max-height: 745px) {
   .viz-panel {
@@ -850,7 +888,7 @@
   }
 
   .viz-layout {
-    grid-template-columns: minmax(0, max(490px, (var(--viz-height) - 255px) * 5 / 3)) minmax(400px, 1fr);
+    grid-template-columns: minmax(0, max(490px, (var(--viz-height) - 225px) * 5 / 3)) minmax(400px, 1fr);
   }
 }
 
@@ -888,51 +926,54 @@
     padding: 1rem 0.9rem;
   }
 
-  .viz-tabs {
-    width: 100%;
-    justify-content: space-between;
-    gap: 0.35rem;
-  }
-
-  .viz-tabs button {
-    padding-inline: 0;
-    font-size: clamp(0.76rem, 3.7vw, 0.9rem);
-  }
-
-  .viz-pills,
-  .viz-playback,
-  .viz-playback-buttons,
+  .viz-launch,
   .viz-form {
     width: 100%;
     flex: 1 1 100%;
   }
 
-  .viz-playback {
+  .viz-launch {
+    gap: 0.7rem;
+  }
+
+  .viz-launch .viz-field {
     min-width: 0;
-    flex-wrap: wrap;
-  }
-
-  .viz-pill,
-  .viz-button {
-    min-height: 2.4rem;
-    flex: 1 0 auto;
-    padding-inline: 0.5rem;
-  }
-
-  .viz-toolbar > .viz-button,
-  .viz-form .viz-button {
-    flex: 0 0 auto;
-  }
-
-  .viz-slider:not(.is-inline) {
     flex: 1;
   }
 
-  .viz-slider input {
+  .viz-launch select {
     width: 100%;
+    min-width: 0;
+    text-overflow: ellipsis;
   }
 
-  .viz-slider.is-inline {
+  /* The dropdown shares its row with Play here, so its label is for screen readers only. */
+  .viz-launch .viz-field span {
+    position: absolute;
+    overflow: hidden;
+    width: 1px;
+    height: 1px;
+    clip-path: inset(50%);
+  }
+
+  .viz-controls {
+    flex-wrap: wrap;
+  }
+
+  .viz-button,
+  .viz-menu-list button {
+    min-height: 2.6rem;
+  }
+
+  .viz-slider {
+    flex: 1 1 25%;
+  }
+
+  .viz-timeline {
+    flex-basis: 55%;
+  }
+
+  .viz-slider input {
     width: 100%;
   }
 
@@ -942,6 +983,7 @@
   }
 
   .viz-input {
+    min-height: 2.6rem;
     /* 16px keeps iOS from zooming in on focus. */
     font-size: 16px;
   }

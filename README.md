@@ -61,9 +61,11 @@ The Visualizer page (`/visualizer`) animates algorithms step by step, with play,
 pause, step, scrub, and speed controls. It covers grid pathfinding (BFS, DFS,
 Dijkstra, A*, greedy best-first), sorting (bubble, selection, insertion, merge,
 quick, heap), weighted graphs (Dijkstra, BFS, DFS, Prim), and data structures
-(stack, queue, binary search tree). Link straight to a section with `?view=` set to
-`pathfinding`, `sorting`, `graphs`, or `structures`. The code lives in
-`src/visualizer/`: each algorithm in the plain `.js` modules returns its full list
+(stack, queue, binary search tree). The header holds the Play button and the
+algorithm dropdown, and an Actions menu holds stepping and each view's own commands.
+Link straight to a section with `?view=` set to `pathfinding`, `sorting`, `graphs`, or
+`structures`, and add `&algorithm=` with an algorithm's `id` to open that one. The code
+lives in `src/visualizer/`: each algorithm in the plain `.js` modules returns its full list
 of steps up front, and the components only draw the current step.
 
 The Inquiries form sends submissions to `blankeyy_tech@outlook.com` through

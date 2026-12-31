@@ -2,7 +2,6 @@ export const GRAPH_ALGORITHMS = [
   {
     id: 'dijkstra',
     name: "Dijkstra's algorithm",
-    short: 'Dijkstra',
     frontier: 'Priority queue',
     measure: 'Distance',
     summary:
@@ -20,7 +19,6 @@ export const GRAPH_ALGORITHMS = [
   {
     id: 'bfs',
     name: 'Breadth-first search',
-    short: 'BFS',
     frontier: 'Queue',
     measure: 'Hops',
     summary:
@@ -38,7 +36,6 @@ export const GRAPH_ALGORITHMS = [
   {
     id: 'dfs',
     name: 'Depth-first search',
-    short: 'DFS',
     frontier: 'Stack',
     measure: 'Order',
     summary:
@@ -56,7 +53,6 @@ export const GRAPH_ALGORITHMS = [
   {
     id: 'prim',
     name: "Prim's algorithm",
-    short: 'Prim (MST)',
     frontier: 'Priority queue',
     measure: 'Edge cost',
     summary:
@@ -153,7 +149,7 @@ export function graphSteps(algorithmId, edges, start) {
     })
   }
 
-  record(0, `Press play to start from ${start}`)
+  record(0, `Press Play to start from ${start}`)
 
   while (open.length > 0) {
     const { id: current } = takeNext(algorithmId, open)

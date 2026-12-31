@@ -11,7 +11,7 @@ import {
   searchGrid,
   WALL,
 } from './pathfinding.js'
-import { AlgorithmInfo, Legend, OptionPills, StatusLine, Workspace } from './shared.jsx'
+import { AlgorithmInfo, Legend, Select, StatusLine, Workspace } from './shared.jsx'
 import { usePlayback } from './usePlayback.js'
 
 const COMPACT_QUERY = '(max-width: 640px)'
@@ -20,8 +20,8 @@ const TOOLS = [
   { id: 'wall', label: 'Wall' },
   { id: 'mud', label: 'Mud' },
   { id: 'erase', label: 'Erase' },
-  { id: 'start', label: 'Move S' },
-  { id: 'goal', label: 'Move G' },
+  { id: 'start', label: 'Move start' },
+  { id: 'goal', label: 'Move goal' },
 ]
 const TOOL_CELLS = { wall: WALL, mud: MUD, erase: EMPTY }
 
@@ -70,20 +70,18 @@ const Cell = memo(function Cell({ className, label }) {
   return <span className={className}>{label}</span>
 })
 
-function GridBoard({ cols, rows }) {
-  const [algorithmId, setAlgorithmId] = useState('bfs')
+function GridBoard({ algorithm, cols, rows }) {
   const [tool, setTool] = useState('wall')
   const [board, setBoard] = useState(() => createDefaultBoard(cols, rows))
   const [cursor, setCursor] = useState(board.start)
   const dragRef = useRef(null)
 
-  const algorithm = PATH_ALGORITHMS.find(({ id }) => id === algorithmId)
   const results = useMemo(
     () => Object.fromEntries(PATH_ALGORITHMS.map(({ id }) => [id, searchGrid(id, board)])),
     [board],
   )
-  const result = results[algorithmId]
-  const playback = usePlayback(result.stepCount, 30)
+  const result = results[algorithm.id]
+  const playback = usePlayback(result.stepCount, 30, algorithm.id)
   const { index: step, finished, playing } = playback
   const isSearching = step > 0 && step <= result.visits.length
 
@@ -172,7 +170,7 @@ function GridBoard({ cols, rows }) {
     return ''
   }
 
-  let status = 'Draw walls or mud on the grid, drag S and G anywhere, then press play.'
+  let status = 'Draw walls or mud on the grid, drag S and G anywhere, then press Play.'
   let activeLine = -1
   if (isSearching) {
     const reachedGoal = result.visits[step - 1] === board.goal
@@ -193,27 +191,19 @@ function GridBoard({ cols, rows }) {
   return (
     <Workspace
       playback={playback}
-      picker={(
-        <OptionPills
-          label="Algorithm"
-          options={PATH_ALGORITHMS}
-          value={algorithmId}
-          onChange={(id) => {
-            setAlgorithmId(id)
-            playback.seek(0)
-          }}
-        />
+      settings={(
+        <Select label="Draw" value={tool} onChange={setTool}>
+          {TOOLS.map(({ id, label }) => <option key={id} value={id}>{label}</option>)}
+        </Select>
       )}
-      tools={(
-        <div className="viz-toolbar">
-          <OptionPills label="Drawing tool" options={TOOLS} value={tool} onChange={setTool} />
-          <div className="viz-pills" role="group" aria-label="Grid presets">
-            <button type="button" className="viz-button" onClick={() => edit(createMazeBoard(board))}>Maze</button>
-            <button type="button" className="viz-button" onClick={() => edit(createTerrainBoard(board))}>Random</button>
-            <button type="button" className="viz-button" onClick={() => edit(createEmptyBoard(board))}>Clear</button>
-          </div>
-        </div>
-      )}
+      actions={[{
+        label: 'Grid',
+        items: [
+          { label: 'Maze', onSelect: () => edit(createMazeBoard(board)) },
+          { label: 'Random', onSelect: () => edit(createTerrainBoard(board)) },
+          { label: 'Clear', onSelect: () => edit(createEmptyBoard(board)) },
+        ],
+      }]}
       footer={(
         <>
           <StatusLine playing={playing}>{status}</StatusLine>
@@ -234,7 +224,7 @@ function GridBoard({ cols, rows }) {
             </thead>
             <tbody>
               {PATH_ALGORITHMS.map(({ id, short }) => (
-                <tr key={id} className={id === algorithmId ? 'is-active' : undefined}>
+                <tr key={id} className={id === algorithm.id ? 'is-active' : undefined}>
                   <th scope="row">{short}</th>
                   <td>{results[id].visits.length}</td>
                   <td>{results[id].found ? results[id].path.length - 1 : '–'}</td>
@@ -268,11 +258,11 @@ function GridBoard({ cols, rows }) {
   )
 }
 
-function PathfindingVisualizer() {
+function PathfindingVisualizer({ algorithm }) {
   const compact = useSyncExternalStore(subscribeToCompact, () => window.matchMedia(COMPACT_QUERY).matches)
   return compact
-    ? <GridBoard key="compact" cols={13} rows={13} />
-    : <GridBoard key="wide" cols={25} rows={15} />
+    ? <GridBoard key="compact" algorithm={algorithm} cols={13} rows={13} />
+    : <GridBoard key="wide" algorithm={algorithm} cols={25} rows={15} />
 }
 
 export default PathfindingVisualizer

@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { AlgorithmInfo, OptionPills, StatusLine, Workspace } from './shared.jsx'
+import { AlgorithmInfo, StatusLine, Workspace } from './shared.jsx'
 import {
   createRandomTree,
   insertSteps,
@@ -11,33 +11,6 @@ import {
 import { usePlayback } from './usePlayback.js'
 
 const CAPACITY = 8
-
-const STRUCTURES = [
-  {
-    id: 'stack',
-    name: 'Stack',
-    short: 'Stack',
-    summary:
-      'Last in, first out, like a pile of plates. You can only touch the top. Undo buttons, browser history, and function calls all work this way, and it is what drives depth-first search.',
-    facts: [['Push', 'O(1)'], ['Pop', 'O(1)'], ['Peek', 'O(1)'], ['Find', 'O(n)']],
-  },
-  {
-    id: 'queue',
-    name: 'Queue',
-    short: 'Queue',
-    summary:
-      'First in, first out, like a line at a store. Items join at the back and leave from the front. Print jobs and matchmaking lobbies work this way, and it is what drives breadth-first search.',
-    facts: [['Enqueue', 'O(1)'], ['Dequeue', 'O(1)'], ['Peek', 'O(1)'], ['Find', 'O(n)']],
-  },
-  {
-    id: 'tree',
-    name: 'Binary search tree',
-    short: 'Binary search tree',
-    summary:
-      'Smaller values go left and larger values go right, so each comparison can skip a whole branch. Try inserting 1, 2, 3, 4 into an empty tree to see how it becomes a slow, straight line.',
-    facts: [['Search', 'O(log n) avg'], ['Insert', 'O(log n) avg'], ['Worst', 'O(n)']],
-  },
-]
 
 const TREE_CODE = {
   search: [
@@ -67,24 +40,33 @@ function parseValue(text) {
   return /^\d+$/.test(text.trim()) && value >= 1 && value <= 99 ? value : null
 }
 
-function ValueInput({ id, value, onChange }) {
+/** Pressing Enter submits, which runs the structure's add action. */
+function ValueField({ value, onChange, onSubmit }) {
   return (
-    <>
-      <label className="viz-sr-only" htmlFor={id}>Value from 1 to 99</label>
-      <input
-        id={id}
-        className="viz-input viz-input-short"
-        inputMode="numeric"
-        maxLength={2}
-        autoComplete="off"
-        value={value}
-        onChange={(event) => onChange(event.target.value)}
-      />
-    </>
+    <form
+      onSubmit={(event) => {
+        event.preventDefault()
+        onSubmit()
+      }}
+    >
+      <label className="viz-field">
+        <span>Value</span>
+        <input
+          className="viz-input viz-input-short"
+          inputMode="numeric"
+          maxLength={2}
+          autoComplete="off"
+          aria-label="Value from 1 to 99"
+          value={value}
+          onChange={(event) => onChange(event.target.value)}
+        />
+      </label>
+    </form>
   )
 }
 
-function LinearStructure({ kind, picker, info }) {
+function LinearStructure({ info }) {
+  const kind = info.id
   const isStack = kind === 'stack'
   const [state, setState] = useState(() => ({
     items: [12, 47, 8].map((value, id) => ({ id, value })),
@@ -106,8 +88,7 @@ function LinearStructure({ kind, picker, info }) {
     setState((current) => ({ ...current, removed: null, peekedId: null, ...changes }))
   }
 
-  function add(event) {
-    event.preventDefault()
+  function add() {
     const value = parseValue(text)
     if (value === null) {
       update({ note: 'Enter a whole number from 1 to 99.' })
@@ -148,23 +129,20 @@ function LinearStructure({ kind, picker, info }) {
 
   return (
     <Workspace
-      picker={picker}
-      tools={(
-        <form className="viz-toolbar viz-actions" onSubmit={add}>
-          <ValueInput id={`viz-${kind}-value`} value={text} onChange={setText} />
-          <button type="submit" className="viz-button is-primary">{words.add}</button>
-          <button type="button" className="viz-button" disabled={!nextOut} onClick={remove}>{words.remove}</button>
-          <button type="button" className="viz-button" disabled={!nextOut} onClick={peek}>Peek</button>
-          <button
-            type="button"
-            className="viz-button"
-            disabled={!nextOut}
-            onClick={() => update({ items: [], note: `The ${kind} is empty.` })}
-          >
-            Clear
-          </button>
-        </form>
-      )}
+      settings={<ValueField value={text} onChange={setText} onSubmit={add} />}
+      actions={[{
+        label: info.name,
+        items: [
+          { label: words.add, keepOpen: true, onSelect: add },
+          { label: words.remove, disabled: !nextOut, keepOpen: true, onSelect: remove },
+          { label: 'Peek', disabled: !nextOut, keepOpen: true, onSelect: peek },
+          {
+            label: 'Clear',
+            disabled: !nextOut,
+            onSelect: () => update({ items: [], note: `The ${kind} is empty.` }),
+          },
+        ],
+      }]}
       footer={<StatusLine>{note}</StatusLine>}
       info={<AlgorithmInfo algorithm={info} />}
     >
@@ -241,11 +219,11 @@ function restingSteps(tree, note) {
   return [{ tree, path: [], line: -1, note }]
 }
 
-function TreeStructure({ picker, info }) {
+function TreeStructure({ info }) {
   const [tree, setTree] = useState(createRandomTree)
   const [mode, setMode] = useState('search')
   const [steps, setSteps] = useState(() => (
-    restingSteps(tree, 'Insert or search for a value to watch it move down the tree.')
+    restingSteps(tree, 'Press Play to walk the tree in order, or insert or search for a value from Actions.')
   ))
   const [text, setText] = useState(() => String(randomValue()))
   const playback = usePlayback(steps.length, 1)
@@ -270,8 +248,7 @@ function TreeStructure({ picker, info }) {
     else action(value)
   }
 
-  function insert(event) {
-    event.preventDefault()
+  function insert() {
     withValue((value) => {
       if (nodeCount >= MAX_TREE_NODES) {
         rest(tree, `This tree stops at ${MAX_TREE_NODES} values to stay readable. Clear it to start over.`)
@@ -284,39 +261,36 @@ function TreeStructure({ picker, info }) {
     })
   }
 
+  function walk() {
+    run('traverse', traversalSteps(tree))
+  }
+
   return (
     <Workspace
-      picker={picker}
       playback={steps.length > 1 ? playback : null}
-      tools={(
-        <form className="viz-toolbar viz-actions" onSubmit={insert}>
-          <ValueInput id="viz-tree-value" value={text} onChange={setText} />
-          <button type="submit" className="viz-button is-primary">Insert</button>
-          <button
-            type="button"
-            className="viz-button"
-            onClick={() => withValue((value) => run('search', searchSteps(tree, value)))}
-          >
-            Search
-          </button>
-          <button
-            type="button"
-            className="viz-button"
-            disabled={nodeCount === 0}
-            onClick={() => run('traverse', traversalSteps(tree))}
-          >
-            In-order walk
-          </button>
-          <button
-            type="button"
-            className="viz-button"
-            onClick={() => rest(createRandomTree(), 'Here is a fresh random tree.')}
-          >
-            Random
-          </button>
-          <button type="button" className="viz-button" onClick={() => rest(null, 'The tree is empty.')}>Clear</button>
-        </form>
-      )}
+      onIdlePlay={nodeCount > 0 ? walk : null}
+      settings={<ValueField value={text} onChange={setText} onSubmit={insert} />}
+      actions={[{
+        label: 'Tree',
+        items: [
+          { label: 'Insert', onSelect: insert },
+          {
+            label: 'Search',
+            onSelect: () => withValue((value) => run('search', searchSteps(tree, value))),
+          },
+          {
+            label: 'In-order walk',
+            disabled: nodeCount === 0,
+            onSelect: walk,
+          },
+          { label: 'Random', onSelect: () => rest(createRandomTree(), 'Here is a fresh random tree.') },
+          {
+            label: 'Clear',
+            disabled: nodeCount === 0,
+            onSelect: () => rest(null, 'The tree is empty.'),
+          },
+        ],
+      }]}
       footer={<StatusLine playing={playback.playing}>{step.note}</StatusLine>}
       info={<AlgorithmInfo algorithm={{ ...info, code: TREE_CODE[mode] }} activeLine={step.line} />}
     >
@@ -325,16 +299,10 @@ function TreeStructure({ picker, info }) {
   )
 }
 
-function StructuresVisualizer() {
-  const [structureId, setStructureId] = useState('stack')
-  const info = STRUCTURES.find(({ id }) => id === structureId)
-  const picker = (
-    <OptionPills label="Data structure" options={STRUCTURES} value={structureId} onChange={setStructureId} />
-  )
-
-  return structureId === 'tree'
-    ? <TreeStructure picker={picker} info={info} />
-    : <LinearStructure key={structureId} kind={structureId} picker={picker} info={info} />
+function StructuresVisualizer({ algorithm }) {
+  return algorithm.id === 'tree'
+    ? <TreeStructure info={algorithm} />
+    : <LinearStructure key={algorithm.id} info={algorithm} />
 }
 
 export default StructuresVisualizer

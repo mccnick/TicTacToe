@@ -6,7 +6,6 @@ export const SORT_ALGORITHMS = [
   {
     id: 'bubble',
     name: 'Bubble sort',
-    short: 'Bubble',
     summary:
       'Compares neighbors and swaps them if they are out of order. After each pass, the largest remaining value has "bubbled" to the end. Simple to understand, slow on big lists.',
     facts: [['Average', 'O(n²)'], ['Worst', 'O(n²)'], ['Memory', 'O(1)'], ['Stable', 'Yes']],
@@ -22,7 +21,6 @@ export const SORT_ALGORITHMS = [
   {
     id: 'selection',
     name: 'Selection sort',
-    short: 'Selection',
     summary:
       'Scans everything that is left to find the smallest value, then swaps it to the front. It always does the same number of comparisons, but very few swaps.',
     facts: [['Average', 'O(n²)'], ['Worst', 'O(n²)'], ['Memory', 'O(1)'], ['Stable', 'No']],
@@ -37,7 +35,6 @@ export const SORT_ALGORITHMS = [
   {
     id: 'insertion',
     name: 'Insertion sort',
-    short: 'Insertion',
     summary:
       'Works like sorting a hand of cards: take the next value and slide it left until it fits. It is very fast when the list is already nearly sorted, so try that preset.',
     facts: [['Average', 'O(n²)'], ['Worst', 'O(n²)'], ['Memory', 'O(1)'], ['Stable', 'Yes']],
@@ -51,7 +48,6 @@ export const SORT_ALGORITHMS = [
   {
     id: 'merge',
     name: 'Merge sort',
-    short: 'Merge',
     summary:
       'Splits the list in half until every piece has one value, then merges the pieces back together in order. Reliably fast on any input, but it needs extra memory to hold the halves.',
     facts: [['Average', 'O(n log n)'], ['Worst', 'O(n log n)'], ['Memory', 'O(n)'], ['Stable', 'Yes']],
@@ -68,7 +64,6 @@ export const SORT_ALGORITHMS = [
   {
     id: 'quick',
     name: 'Quick sort',
-    short: 'Quick',
     summary:
       'Picks a pivot, moves smaller values to its left and larger ones to its right, then repeats on each side. Usually very fast, but this last-value pivot struggles on reversed or sorted lists.',
     facts: [['Average', 'O(n log n)'], ['Worst', 'O(n²)'], ['Memory', 'O(log n)'], ['Stable', 'No']],
@@ -85,7 +80,6 @@ export const SORT_ALGORITHMS = [
   {
     id: 'heap',
     name: 'Heap sort',
-    short: 'Heap',
     summary:
       'Arranges the list into a max-heap, a tree where every parent beats its children, so the largest value is always first. Then it repeatedly moves that value to the end and repairs the heap.',
     facts: [['Average', 'O(n log n)'], ['Worst', 'O(n log n)'], ['Memory', 'O(1)'], ['Stable', 'No']],
@@ -261,7 +255,7 @@ const sorters = {
 
 export function sortSteps(algorithmId, values) {
   const recorder = createRecorder(values)
-  recorder.record(-1, 'Press play to start sorting')
+  recorder.record(-1, 'Press Play to start sorting')
   sorters[algorithmId](recorder)
   recorder.array.forEach((_, index) => recorder.sorted.add(index))
   recorder.record(-1, 'Sorted!')

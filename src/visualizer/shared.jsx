@@ -1,34 +1,75 @@
+import { useContext } from 'react'
+import { createPortal } from 'react-dom'
+import { ActionsMenu } from './ActionsMenu.jsx'
+import { PlaySlotContext } from './playSlot.js'
 import { SPEEDS } from './usePlayback.js'
 
-export function OptionPills({ label, options, value, onChange }) {
+export function Select({ label, value, onChange, children }) {
   return (
-    <div className="viz-pills" role="group" aria-label={label}>
-      {options.map((option) => (
-        <button
-          key={option.id}
-          type="button"
-          className="viz-pill"
-          aria-pressed={option.id === value}
-          onClick={() => onChange(option.id)}
-        >
-          {option.short ?? option.label}
-        </button>
-      ))}
-    </div>
+    <label className="viz-field">
+      <span>{label}</span>
+      <select className="viz-button viz-dropdown" value={value} onChange={(event) => onChange(event.target.value)}>
+        {children}
+      </select>
+    </label>
   )
 }
 
-/** Shared page frame: selections and playback on top, then the drawing (children) beside the info column. */
-export function Workspace({ picker, playback, tools, footer, info, children }) {
+const PLAY_ICONS = {
+  Play: 'M4 2.5v11l9.5-5.5z',
+  Pause: 'M3.5 2.5h3v11h-3zM9.5 2.5h3v11h-3z',
+  Replay: 'M8 3V.5L4 4l4 3.5V5a3.75 3.75 0 1 1-3.75 3.75h-2A5.75 5.75 0 1 0 8 3z',
+}
+
+function PlayButton({ playback, onIdlePlay }) {
+  const slot = useContext(PlaySlotContext)
+  if (!slot || (!playback && !onIdlePlay)) return null
+
+  let label = 'Play'
+  if (playback?.playing) label = 'Pause'
+  else if (playback?.finished) label = 'Replay'
+  const isWaiting = label === 'Play' && !playback?.index
+
+  return createPortal(
+    <button
+      type="button"
+      className={`viz-play${isWaiting ? ' is-waiting' : ''}`}
+      onClick={playback ? playback.toggle : onIdlePlay}
+    >
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path d={PLAY_ICONS[label]} /></svg>
+      {label}
+    </button>,
+    slot,
+  )
+}
+
+function playbackActions({ index, finished, seek }) {
+  return {
+    label: 'Playback',
+    items: [
+      { label: 'Step forward', disabled: finished, keepOpen: true, onSelect: () => seek(index + 1) },
+      { label: 'Step back', disabled: index === 0, keepOpen: true, onSelect: () => seek(index - 1) },
+      { label: 'Reset', disabled: index === 0, onSelect: () => seek(0) },
+    ],
+  }
+}
+
+/**
+ * Shared page frame: one row of controls on top, then the drawing (children) beside the info column.
+ * `actions` holds the view's own menu groups; playback actions are added in front of them.
+ * `onIdlePlay` is what the Play button does while there is no `playback`; without either, it is hidden.
+ */
+export function Workspace({ playback, onIdlePlay, settings, actions, footer, info, children }) {
   return (
     <div className="viz-workspace">
+      <PlayButton playback={playback} onIdlePlay={onIdlePlay} />
       <div className="viz-controls">
-        {picker}
-        {playback && <PlaybackControls playback={playback} />}
+        {playback && <PlaybackSliders playback={playback} />}
+        {settings}
+        <ActionsMenu groups={playback ? [playbackActions(playback), ...actions] : actions} />
       </div>
       <div className="viz-layout">
         <div className="viz-stage">
-          {tools}
           <div className="viz-canvas">{children}</div>
           {footer}
         </div>
@@ -38,26 +79,11 @@ export function Workspace({ picker, playback, tools, footer, info, children }) {
   )
 }
 
-function PlaybackControls({ playback }) {
-  const { index, lastIndex, finished, playing, speed, speedIndex, setSpeedIndex, seek, toggle } = playback
-  let playLabel = 'Play'
-  if (playing) playLabel = 'Pause'
-  else if (finished) playLabel = 'Replay'
+function PlaybackSliders({ playback }) {
+  const { index, lastIndex, speed, speedIndex, setSpeedIndex, seek } = playback
 
   return (
-    <div className="viz-playback">
-      <div className="viz-playback-buttons">
-        <button type="button" className="viz-button is-primary" onClick={toggle}>{playLabel}</button>
-        <button type="button" className="viz-button" disabled={index === 0} onClick={() => seek(index - 1)}>
-          Back
-        </button>
-        <button type="button" className="viz-button" disabled={finished} onClick={() => seek(index + 1)}>
-          Step
-        </button>
-        <button type="button" className="viz-button" disabled={index === 0} onClick={() => seek(0)}>
-          Reset
-        </button>
-      </div>
+    <>
       <label className="viz-slider viz-timeline">
         <span>Step {index} / {lastIndex}</span>
         <input
@@ -79,7 +105,7 @@ function PlaybackControls({ playback }) {
           onChange={(event) => setSpeedIndex(Number(event.target.value))}
         />
       </label>
-    </div>
+    </>
   )
 }
 

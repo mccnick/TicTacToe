@@ -2,11 +2,19 @@ import { useCallback, useEffect, useState } from 'react'
 
 export const SPEEDS = [0.5, 1, 2, 4, 8, 15, 30, 60, 120, 240]
 
-export function usePlayback(stepCount, initialSpeed) {
+/** Playback rewinds and stops whenever `runId` changes. */
+export function usePlayback(stepCount, initialSpeed, runId) {
   const lastIndex = stepCount - 1
   const [requestedIndex, setRequestedIndex] = useState(0)
   const [wantsToPlay, setWantsToPlay] = useState(false)
   const [speedIndex, setSpeedIndex] = useState(() => SPEEDS.indexOf(initialSpeed))
+  const [currentRunId, setCurrentRunId] = useState(runId)
+  if (runId !== currentRunId) {
+    setCurrentRunId(runId)
+    setWantsToPlay(false)
+    setRequestedIndex(0)
+  }
+
   const index = Math.min(requestedIndex, lastIndex)
   const finished = index === lastIndex
   const playing = wantsToPlay && !finished

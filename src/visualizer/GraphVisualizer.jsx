@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react'
-import { createDefaultEdges, createRandomEdges, GRAPH_ALGORITHMS, graphSteps, NODES, routeTo } from './graphs.js'
-import { AlgorithmInfo, Legend, OptionPills, StatusLine, Workspace } from './shared.jsx'
+import { createDefaultEdges, createRandomEdges, graphSteps, NODES, routeTo } from './graphs.js'
+import { AlgorithmInfo, Legend, StatusLine, Workspace } from './shared.jsx'
 import { usePlayback } from './usePlayback.js'
 
 const LEGEND = [
@@ -17,15 +17,14 @@ function activateOnKey(event, action) {
   action()
 }
 
-function GraphVisualizer() {
-  const [algorithmId, setAlgorithmId] = useState('dijkstra')
+function GraphVisualizer({ algorithm }) {
+  const algorithmId = algorithm.id
   const [start, setStart] = useState('A')
   const [edges, setEdges] = useState(createDefaultEdges)
 
-  const algorithm = GRAPH_ALGORITHMS.find(({ id }) => id === algorithmId)
   const usesWeights = algorithmId === 'dijkstra' || algorithmId === 'prim'
   const steps = useMemo(() => graphSteps(algorithmId, edges, start), [algorithmId, edges, start])
-  const playback = usePlayback(steps.length, 1)
+  const playback = usePlayback(steps.length, 1, algorithmId)
   const step = steps[playback.index]
   const openIds = step.open.map(({ id }) => id)
 
@@ -60,34 +59,16 @@ function GraphVisualizer() {
   return (
     <Workspace
       playback={playback}
-      picker={(
-        <OptionPills
-          label="Algorithm"
-          options={GRAPH_ALGORITHMS}
-          value={algorithmId}
-          onChange={(id) => {
-            setAlgorithmId(id)
-            playback.seek(0)
-          }}
-        />
-      )}
-      tools={(
-        <div className="viz-toolbar">
-          <p className="viz-tip">
-            Click a node to start there{usesWeights && ', or a number to change its weight'}.
-          </p>
-          <button
-            type="button"
-            className="viz-button"
-            onClick={() => {
-              setEdges(createRandomEdges())
-              playback.handleEdit()
-            }}
-          >
-            New graph
-          </button>
-        </div>
-      )}
+      actions={[{
+        label: 'Graph',
+        items: [{
+          label: 'Random',
+          onSelect: () => {
+            setEdges(createRandomEdges())
+            playback.handleEdit()
+          },
+        }],
+      }]}
       footer={(
         <>
           <div className="viz-frontier">
@@ -102,7 +83,10 @@ function GraphVisualizer() {
               <span className="viz-frontier-hint">{algorithmId === 'dfs' ? 'next out: right' : 'next out: left'}</span>
             )}
           </div>
-          <StatusLine playing={playback.playing}>{step.note}</StatusLine>
+          <StatusLine playing={playback.playing}>
+            {step.note}
+            {playback.index === 0 && `. Click a node to start there${usesWeights ? ', or a number to change its weight' : ''}.`}
+          </StatusLine>
           <Legend items={LEGEND} />
         </>
       )}
