@@ -10,7 +10,7 @@ const theColors = [
   'rgba(244, 244, 245, 0.64)',
   'rgba(212, 212, 216, 0.48)',
   'rgba(212, 212, 216, 0.36)',
-  'rgba(196, 181, 253, 0.32)',
+  'rgba(96, 205, 255, 0.32)',
 ]
 const flickerSymbols = Array.from('!@#$%^&*()-_=+[]{};:,.<>?/\\|~')
 const maxStripLength = 120

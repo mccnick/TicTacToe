@@ -27,7 +27,7 @@ a {
 
 button:focus-visible,
 a:focus-visible {
-  outline: 2px solid #c4b5fd;
+  outline: 2px solid #60cdff;
   outline-offset: 4px;
 }
 
@@ -228,7 +228,7 @@ a:focus-visible {
 }
 
 .brand span {
-  color: #c4b5fd;
+  color: #60cdff;
 }
 
 .top-nav {
@@ -408,7 +408,7 @@ a:focus-visible {
 }
 
 .social-icon:hover {
-  color: #c4b5fd;
+  color: #60cdff;
 }
 
 .dot {
@@ -445,7 +445,7 @@ a:focus-visible {
 }
 
 .playlist-link-label a:hover {
-  color: #c4b5fd;
+  color: #60cdff;
 }
 
 .page-panel {
@@ -500,7 +500,7 @@ a:focus-visible {
 
 .spotify-now-status {
   margin: 0 0 0.3rem;
-  color: #c4b5fd;
+  color: #60cdff;
   font-size: 0.78rem;
   font-weight: 700;
   letter-spacing: 0.04em;
@@ -697,7 +697,7 @@ a:focus-visible {
 
 .inquiry-field label span,
 .inquiry-fieldset legend span {
-  color: #c4b5fd;
+  color: #60cdff;
 }
 
 .inquiry-field input,
@@ -716,7 +716,7 @@ a:focus-visible {
 .inquiry-field input:focus-visible,
 .inquiry-field select:focus-visible,
 .inquiry-field textarea:focus-visible {
-  outline: 2px solid #c4b5fd;
+  outline: 2px solid #60cdff;
   outline-offset: 2px;
 }
 
@@ -785,7 +785,7 @@ a:focus-visible {
   height: 1rem;
   flex: 0 0 auto;
   margin: 0.12rem 0 0;
-  accent-color: #c4b5fd;
+  accent-color: #60cdff;
 }
 
 .inquiry-error,
@@ -958,7 +958,7 @@ a:focus-visible {
 
 .eyebrow {
   margin: 0 0 0.35rem;
-  color: #c4b5fd;
+  color: #60cdff;
   font-size: 0.76rem;
   font-weight: 750;
   letter-spacing: 0.14em;
@@ -1010,7 +1010,7 @@ a:focus-visible {
 
 .hobby-card span {
   margin-top: auto;
-  color: #c4b5fd;
+  color: #60cdff;
   font-size: 0.8rem;
   font-weight: 650;
 }

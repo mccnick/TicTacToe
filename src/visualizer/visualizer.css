@@ -1,5 +1,5 @@
 .viz-panel {
-  --viz-accent: #c4b5fd;
+  --viz-accent: #60cdff;
   --viz-open: #38bdf8;
   --viz-visited: #7c5cd6;
   --viz-path: #facc15;
@@ -88,7 +88,7 @@
 .viz-dropdown {
   padding-right: 1.9rem;
   appearance: none;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8' fill='none' stroke='%23c4b5fd' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1.5 1.5 6 6l4.5-4.5'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8' fill='none' stroke='%2360cdff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1.5 1.5 6 6l4.5-4.5'/%3E%3C/svg%3E");
   background-position: right 0.7rem center;
   background-repeat: no-repeat;
   background-size: 0.65rem;
@@ -144,7 +144,7 @@ select.viz-dropdown:focus-visible {
 }
 
 .viz-play:hover {
-  background: #ddd6fe;
+  background: #a6e3ff;
 }
 
 .viz-play svg {
@@ -155,17 +155,17 @@ select.viz-dropdown:focus-visible {
 
 /* Nothing has run yet, so draw the eye here: a few pulses, then a steady glow. */
 .viz-play.is-waiting {
-  box-shadow: 0 0 1.1rem rgba(196, 181, 253, 0.5);
+  box-shadow: 0 0 1.1rem rgba(96, 205, 255, 0.5);
   animation: viz-play-pulse 1.5s ease-out 3;
 }
 
 @keyframes viz-play-pulse {
   from {
-    box-shadow: 0 0 0 0 rgba(196, 181, 253, 0.75), 0 0 1.1rem rgba(196, 181, 253, 0.5);
+    box-shadow: 0 0 0 0 rgba(96, 205, 255, 0.75), 0 0 1.1rem rgba(96, 205, 255, 0.5);
   }
 
   to {
-    box-shadow: 0 0 0 0.9rem rgba(196, 181, 253, 0), 0 0 1.1rem rgba(196, 181, 253, 0.5);
+    box-shadow: 0 0 0 0.9rem rgba(96, 205, 255, 0), 0 0 1.1rem rgba(96, 205, 255, 0.5);
   }
 }
 
@@ -221,7 +221,7 @@ select.viz-dropdown:focus-visible {
 
 .viz-menu-list button:hover,
 .viz-menu-list button:focus-visible {
-  background: rgba(196, 181, 253, 0.2);
+  background: rgba(96, 205, 255, 0.2);
   color: #fff;
 }
 
@@ -384,7 +384,7 @@ select.viz-dropdown:focus-visible {
 }
 
 .viz-code li.is-active {
-  background: rgba(196, 181, 253, 0.24);
+  background: rgba(96, 205, 255, 0.24);
   color: #fff;
 }
 
@@ -423,7 +423,7 @@ select.viz-dropdown:focus-visible {
 }
 
 .viz-table tr.is-active > * {
-  background: rgba(196, 181, 253, 0.16);
+  background: rgba(96, 205, 255, 0.16);
   color: #fff;
 }
 
